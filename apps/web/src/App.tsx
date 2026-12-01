@@ -23,7 +23,7 @@ const PackagesPage = lazyWithRetry(() => import('./pages/packages/PackagesPage')
 const BlogPage = lazyWithRetry(() => import('./pages/blog/BlogPage'));
 const BlogPostPage = lazyWithRetry(() => import('./pages/blog/BlogPostPage'));
 const FaqPage = lazyWithRetry(() => import('./pages/faq/FaqPage'));
-const SupportPage = lazyWithRetry(() => import('./pages/support/SupportPage'));
+const SponsorPage = lazyWithRetry(() => import('./pages/sponsor/SponsorPage'));
 const NoticePage = lazyWithRetry(() => import('./pages/notice/NoticePage'));
 const NotFound = lazyWithRetry(() => import('./pages/not-found/NotFound'));
 const Terms = lazyWithRetry(() => import('./pages/terms/Terms'));
@@ -45,13 +45,13 @@ function ScrollToTop() {
 }
 
 const VALID_ROUTES = [
-  '/', '/icons', '/packages', '/blog', '/faq', '/support', '/notice', '/terms', '/privacy', '/license', '/brand',
+  '/', '/icons', '/packages', '/blog', '/faq', '/sponsor', '/notice', '/terms', '/privacy', '/license', '/brand',
   '/flags', '/brands', '/glass', '/file-icons'
 ];
 
 function isKnownRoute(pathname: string) {
   if (VALID_ROUTES.includes(pathname)) return true;
-  if (pathname === '/sponsor' || pathname === '/donate') return true;
+  if (pathname === '/support' || pathname === '/donate') return true;
   if (
     pathname.startsWith('/icon/') ||
     pathname.startsWith('/brands/') ||
@@ -103,10 +103,10 @@ function Layout() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/faq" element={<FaqPage />} />
-            <Route path="/support" element={<SupportPage />} />
+            <Route path="/sponsor" element={<SponsorPage />} />
             <Route path="/notice" element={<NoticePage />} />
-            <Route path="/sponsor" element={<Navigate to="/support" replace />} />
-            <Route path="/donate" element={<Navigate to="/support" replace />} />
+            <Route path="/support" element={<Navigate to="/sponsor" replace />} />
+            <Route path="/donate" element={<Navigate to="/sponsor" replace />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/license" element={<LicensePage />} />

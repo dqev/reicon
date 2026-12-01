@@ -118,8 +118,8 @@ const Header = forwardRef<HTMLElement, HeaderProps>(function Header({ className 
 
         <div className="site-nav-right">
           {/* Desktop Sponsor Button */}
-          <Link to="/support" className="sponsor-btn-desktop hidden md:inline-flex">
-            Support
+          <Link to="/sponsor" className="sponsor-btn-desktop hidden md:inline-flex">
+            Sponsor
           </Link>
 
           {/* GitHub Stars Count Pill */}
@@ -164,8 +164,8 @@ const Header = forwardRef<HTMLElement, HeaderProps>(function Header({ className 
               <Link className="tl-menu-item" to="/license" role="menuitem" onClick={() => setMoreOpen(false)}>
                 <span>License</span>
               </Link>
-              <Link className="tl-menu-item" to="/support" role="menuitem" onClick={() => setMoreOpen(false)}>
-                <span>Support</span>
+              <Link className="tl-menu-item" to="/sponsor" role="menuitem" onClick={() => setMoreOpen(false)}>
+                <span>Sponsor</span>
               </Link>
             </div>
           </div>

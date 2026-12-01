@@ -174,8 +174,8 @@ export default function MobileMenu({ stars }: MobileMenuProps) {
                   </Link>
                 </li>
                 <li>
-                  <Link className="mobile-menu-link mobile-menu-link--5" to="/support" onClick={closeMenu}>
-                    Support
+                  <Link className="mobile-menu-link mobile-menu-link--5" to="/sponsor" onClick={closeMenu}>
+                    Sponsor
                   </Link>
                 </li>
                 <li>

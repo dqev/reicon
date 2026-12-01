@@ -181,7 +181,7 @@ export default function SponsoredBy() {
       {/* Subtle Become a Sponsor Call-to-action */}
       <div className="mt-8 sm:mt-10 flex items-center justify-center">
         <Link
-          to="/support"
+          to="/sponsor"
           className="inline-flex items-center gap-1.5 text-[13px] text-[#8f8f8f] hover:text-[#ededed] transition-colors"
         >
           <span>Interested in sponsoring?</span>

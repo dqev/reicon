@@ -335,8 +335,8 @@ export default function NoticePage() {
               . If you cannot support it yourself, sharing this notice with someone who can also helps.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ClayButton to="/support" variant="secondary">
-                Support Reicon
+              <ClayButton to="/sponsor" variant="secondary">
+                Sponsor Reicon
               </ClayButton>
               <ClayButton href="mailto:hello@reicon.dev" variant="primary">
                 Email me

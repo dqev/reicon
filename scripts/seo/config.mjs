@@ -202,9 +202,9 @@ export const ROUTES = [
     changefreq: 'monthly',
   },
   {
-    path: '/support',
-    title: 'Sponsor Reicon - Dodo Payments',
-    description: 'Sponsor ongoing open-source development of Reicon via Dodo Payments. Keep 2,700+ handcrafted SVG icons free for everyone.',
+    path: '/sponsor',
+    title: 'Sponsor Reicon - Reicon',
+    description: 'Sponsor ongoing open-source development of Reicon and reach designers and developers across the homepage, hero, and README.',
     ogImage: og('support.png'),
     priority: '0.8',
     changefreq: 'monthly',
@@ -337,5 +337,5 @@ export const VOLATILE_ROUTES = new Set([
   '/', '/icons', '/docs', '/docs/react', '/docs/react-native',
   '/docs/vue', '/docs/svelte', '/docs/astro', '/docs/vanilla', '/docs/angular', '/docs/figma',
   '/docs/vscode', '/docs/mcp', '/docs/svg', '/docs/flutter', '/docs/compose',
-  '/packages', '/support', '/notice', '/file-icons',
+  '/packages', '/sponsor', '/notice', '/file-icons',
 ]);
