@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,29 +22,20 @@ object Coin {
                 addPath(
                     pathData = addPathNodes("M18.5 12.6499V16.3499C18.5 19.4699 15.59 21.9999 12 21.9999C8.41 21.9999 5.5 19.4699 5.5 16.3499V12.6499C5.5 15.7699 8.41 17.9999 12 17.9999C15.59 17.9999 18.5 15.7699 18.5 12.6499Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M18.5 7.65C18.5 8.56 18.25 9.4 17.81 10.12C16.74 11.88 14.54 13 12 13C9.46 13 7.26 11.88 6.19 10.12C5.75 9.4 5.5 8.56 5.5 7.65C5.5 6.09 6.22999 4.68 7.39999 3.66C8.57999 2.63 10.2 2 12 2C13.8 2 15.42 2.63 16.6 3.65C17.77 4.68 18.5 6.09 18.5 7.65Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M18.5 7.65V12.65C18.5 15.77 15.59 18 12 18C8.41 18 5.5 15.77 5.5 12.65V7.65C5.5 4.53 8.41 2 12 2C13.8 2 15.42 2.63 16.6 3.65C17.77 4.68 18.5 6.09 18.5 7.65Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

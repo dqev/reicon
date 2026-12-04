@@ -16,7 +16,7 @@
 
 <br/>
 
-**reicon-angular** provides 2676+ standalone Angular components generated from the Reicon icon dataset. It targets Angular 20 and newer, is fully TypeScript-ready, and ships with Outline and Filled weights.
+**reicon-angular** provides 2707+ standalone Angular components generated from the Reicon icon dataset. It targets Angular 20 and newer, is fully TypeScript-ready, and ships with Outline and Filled weights.
 
 ## Installation
 

@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,29 +22,20 @@ object SliderHorizontal2 {
                 addPath(
                     pathData = addPathNodes("M5 16.5V7.5C5 6.88 5.02 6.33 5.09 5.84C5.38 3.21 6.62 2.5 10 2.5H14C17.38 2.5 18.62 3.21 18.91 5.84C18.98 6.33 19 6.88 19 7.5V16.5C19 17.12 18.98 17.67 18.91 18.16C18.62 20.79 17.38 21.5 14 21.5H10C6.62 21.5 5.38 20.79 5.09 18.16C5.02 17.67 5 17.12 5 16.5Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M2 19.5V4.5"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M22 19V4"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

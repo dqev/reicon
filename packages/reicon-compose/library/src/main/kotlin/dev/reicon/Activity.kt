@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object Activity {
                 addPath(
                     pathData = addPathNodes("M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M7.33008 14.49L9.71008 11.4C10.0501 10.96 10.6801 10.88 11.1201 11.22L12.9501 12.66C13.3901 13 14.0201 12.92 14.3601 12.49L16.6701 9.51001"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

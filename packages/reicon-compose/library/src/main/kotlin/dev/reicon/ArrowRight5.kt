@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,21 +22,15 @@ object ArrowRight5 {
                 addPath(
                     pathData = addPathNodes("M14.4301 5.92993L20.5001 11.9999L14.4301 18.0699"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineMiter = 10f
                 )
                 addPath(
                     pathData = addPathNodes("M3.5 12H20.33"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineMiter = 10f
                 )
             }.build()

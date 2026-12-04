@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object MsgSmile {
                 addPath(
                     pathData = addPathNodes("M 12 2.3333 C 6.6613 2.3333 2.3333 6.6613 2.3333 12 c 0 1.7587 0.4773 3.4027 1.2973 4.8227 0.5733 1.0747 -0.0707 3.616 -1.2973 4.844 1.6667 0.0907 3.8627 -0.6627 4.844 -1.2973 0.652 0.376 1.6853 0.8747 3.0387 1.1307 0.5773 0.1093 1.1747 0.1667 1.784 0.1667 5.3387 0 9.6666 -4.328 9.6666 -9.6666 S 17.3386 2.3333 12 2.3333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 7.9893 16 c 1.0267 1.0293 2.4453 1.6667 4.0107 1.6667 s 2.9747 -0.6333 4 -1.656"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

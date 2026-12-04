@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,56 +22,38 @@ object Nodes {
                 addPath(
                     pathData = addPathNodes("M 14.664 5.1013 C 17.1469 5.939 19.106 7.9144 19.9212 10.4073"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 3.828 14.6413 C 3.3119 12.0728 4.0428 9.388 5.7941 7.4354"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 17.508 19.2573 C 15.54 20.9906 12.8479 21.699 10.2796 21.1566"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 12 7.6666 C 13.4733 7.6666 14.6666 6.4733 14.6666 5 C 14.6666 3.5267 13.4733 2.3333 12 2.3333 C 10.5266 2.3333 9.3333 3.5267 9.3333 5 C 9.3333 6.4733 10.5266 7.6666 12 7.6666 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 5.072 19.6666 C 6.5453 19.6666 7.7387 18.4733 7.7387 17 C 7.7387 15.5266 6.5453 14.3333 5.072 14.3333 C 3.5987 14.3333 2.4054 15.5266 2.4054 17 C 2.4054 18.4733 3.5987 19.6666 5.072 19.6666 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 18.928 19.6666 C 20.4013 19.6666 21.5946 18.4733 21.5946 17 C 21.5946 15.5266 20.4013 14.3333 18.928 14.3333 C 17.4546 14.3333 16.2613 15.5266 16.2613 17 C 16.2613 18.4733 17.4546 19.6666 18.928 19.6666 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

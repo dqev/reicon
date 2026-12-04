@@ -20,10 +20,11 @@ object ArrowUp2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M11.5119 8.43056C11.7928 8.18981 12.2072 8.18981 12.4881 8.43056L19.4881 14.4306C19.8026 14.7001 19.839 15.1736 19.5695 15.4881C19.2999 15.8026 18.8264 15.839 18.5119 15.5694L12 9.98781L5.48811 15.5694C5.17361 15.839 4.70014 15.8026 4.43057 15.4881C4.161 15.1736 4.19743 14.7001 4.51192 14.4306L11.5119 8.43056Z"),
-                    pathFillType = PathFillType.EvenOdd,
+                    pathData = addPathNodes("M19.9201 15.0501L13.4001 8.53014C12.6301 7.76014 11.3701 7.76014 10.6001 8.53014L4.08008 15.0501"),
+                    pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
-                    stroke = null
+                    stroke = null,
+                    strokeLineMiter = 10f
                 )
             }.build()
             return _outline!!
@@ -42,7 +43,7 @@ object ArrowUp2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M12.3704 8.16485L18.8001 14.7953C19.2013 15.2091 18.9581 16 18.4297 16H5.5703C5.04189 16 4.79869 15.2091 5.1999 14.7953L11.6296 8.16485C11.8427 7.94505 12.1573 7.94505 12.3704 8.16485Z"),
+                    pathData = addPathNodes("M18.6806 13.9783L15.4706 10.7683L13.5106 8.79828C12.6806 7.96828 11.3306 7.96828 10.5006 8.79828L5.32056 13.9783C4.64056 14.6583 5.13056 15.8183 6.08056 15.8183H11.6906H17.9206C18.8806 15.8183 19.3606 14.6583 18.6806 13.9783Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
                     stroke = null

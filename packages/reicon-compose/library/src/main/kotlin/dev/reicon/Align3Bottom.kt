@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object Align3Bottom {
                 addPath(
                     pathData = addPathNodes("M5.6667,3.6667H7.6667Q9.6667,3.6667 9.6667,5.6667V18.3333Q9.6667,20.3333 7.6667,20.3333H5.6667Q3.6667,20.3333 3.6667,18.3333V5.6667Q3.6667,3.6667 5.6667,3.6667Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M16.3333,11.6666H18.3333Q20.3333,11.6666 20.3333,13.6666V18.3332Q20.3333,20.3332 18.3333,20.3332H16.3333Q14.3333,20.3332 14.3333,18.3332V13.6666Q14.3333,11.6666 16.3333,11.6666Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

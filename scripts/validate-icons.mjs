@@ -24,12 +24,19 @@ const NAMES_PATH  = resolve(__dirname, 'icon-names.json');
 const iconData  = JSON.parse(readFileSync(DATA_PATH,  'utf-8'));
 const nameMap   = JSON.parse(readFileSync(NAMES_PATH, 'utf-8'));
 
-// Collect all icon slugs directly from the data file
-const dataIcons   = new Set();
-for (const cat of Object.values(iconData.categories || {})) {
-  for (const name of Object.keys(cat.icons || {})) {
+// Collect all icon & logo slugs directly from the data file
+const dataIcons = new Set();
+const iconCats = iconData.icons?.categories || iconData.categories || {};
+for (const cat of Object.values(iconCats)) {
+  const iconsObj = cat && typeof cat === 'object' && cat.icons ? cat.icons : cat;
+  if (!iconsObj || typeof iconsObj !== 'object') continue;
+  for (const name of Object.keys(iconsObj)) {
     dataIcons.add(name);
   }
+}
+for (const [logoKey, logo] of Object.entries(iconData.logos?.logos || {})) {
+  const slug = logo?.slug || logoKey;
+  dataIcons.add(dataIcons.has(slug) ? `${slug}-logo` : slug);
 }
 
 const scriptIcons = new Set(Object.keys(nameMap));

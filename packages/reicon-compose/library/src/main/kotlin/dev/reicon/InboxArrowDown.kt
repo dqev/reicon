@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,38 +22,26 @@ object InboxArrowDown {
                 addPath(
                     pathData = addPathNodes("M15.3333,7.6666L12,11L8.6666,7.6666"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M12,11L12,3.6667"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 21.6186 13 h -5.952 v 1.3333 c 0 0.736 -0.5973 1.3333 -1.3333 1.3333 h -4.6667 c -0.736 0 -1.3333 -0.5973 -1.3333 -1.3333 v -1.3333 H 2.3827"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 16 3.6667 h 0.1827 c 1.096 0 2.0813 0.6707 2.4827 1.692 l 2.8173 7.172 c 0.1227 0.3107 0.184 0.6413 0.184 0.9747 v 4.1613 c 0 1.4733 -1.1933 2.6667 -2.6667 2.6667 H 5 c -1.4733 0 -2.6667 -1.1933 -2.6667 -2.6667 v -4.1613 c 0 -0.3333 0.0627 -0.664 0.184 -0.9747 l 2.8173 -7.172 c 0.4013 -1.02 1.3853 -1.692 2.4827 -1.692 h 0.1827"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

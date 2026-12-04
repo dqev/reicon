@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,38 +22,26 @@ object GamepadButtons {
                 addPath(
                     pathData = addPathNodes("M 10.3333 3 h 3.3333 c 0.736 0 1.3333 0.5973 1.3333 1.3333 v 1.7813 c 0 0.3533 -0.14 0.6933 -0.3907 0.9427 l -2.1387 2.1387 c -0.26 0.26 -0.6827 0.26 -0.9427 0 l -2.1387 -2.1387 c -0.2507 -0.2507 -0.3907 -0.5893 -0.3907 -0.9427 v -1.7813 c 0 -0.736 0.5973 -1.3333 1.3333 -1.3333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 20.9999 10.3333 v 3.3333 c 0 0.736 -0.5973 1.3333 -1.3333 1.3333 h -1.7813 c -0.3533 0 -0.6933 -0.14 -0.9427 -0.3907 l -2.1387 -2.1387 c -0.26 -0.26 -0.26 -0.6827 0 -0.9427 l 2.1387 -2.1387 c 0.2507 -0.2507 0.5893 -0.3907 0.9427 -0.3907 h 1.7813 c 0.736 0 1.3333 0.5973 1.3333 1.3333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 13.6666 20.9999 h -3.3333 c -0.736 0 -1.3333 -0.5973 -1.3333 -1.3333 v -1.7813 c 0 -0.3533 0.14 -0.6933 0.3907 -0.9427 l 2.1387 -2.1387 c 0.26 -0.26 0.6827 -0.26 0.9427 0 l 2.1387 2.1387 c 0.2507 0.2507 0.3907 0.5893 0.3907 0.9427 v 1.7813 c 0 0.736 -0.5973 1.3333 -1.3333 1.3333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 3 13.6666 v -3.3333 c 0 -0.736 0.5973 -1.3333 1.3333 -1.3333 h 1.7813 c 0.3533 0 0.6933 0.14 0.9427 0.3907 l 2.1387 2.1387 c 0.26 0.26 0.26 0.6827 0 0.9427 l -2.1387 2.1387 c -0.2507 0.2507 -0.5893 0.3907 -0.9427 0.3907 h -1.7813 c -0.736 0 -1.3333 -0.5973 -1.3333 -1.3333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

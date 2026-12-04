@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useDeferredValue, useCallback, useRef } from 'react';
 import { useSemanticIconSearch } from '@/hooks/useIconSearch';
-import { useSearchParams, useLocation, useNavigate } from 'react-router-dom';
+import { useSearchParams, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import Sidebar from '@/components/layout/Sidebar';
 import IconsHelmet from './IconsHelmet';
 import IconSearchBar from './IconSearchBar';
@@ -12,15 +12,59 @@ import { waitForReicon } from '@/lib/reicon-loader';
 import { useDuotoneData } from '@/hooks/useDuotoneData';
 import { SortOption } from '@/components/ui/DesktopFilterDropdown';
 import type { CustomSvgIcon } from '@/components/ui/CustomSvgCard';
-import { loadGlassIcons } from '@/lib/glass-icons';
-import { loadFileIcons } from '@/lib/file-icons';
+import { getCachedGlassIcons, loadGlassIcons } from '@/lib/glass-icons';
+import { getCachedFileIcons, loadFileIcons } from '@/lib/file-icons';
 import { warmGlassCache } from '@/utils/glassCache';
 import { track } from '@/lib/analytics';
 
 const LS_ICONS = 'reicon-icons-cache';
 const LS_MAP = 'reicon-map-cache';
+const DRAFT_QUERY_KEY = 'reicon_last_query_draft';
+const SCROLL_STORAGE_KEY = 'reicon_last_icons_scroll';
+const SIDEBAR_COLLAPSED_KEY = 'reicon_sidebar_collapsed';
+const DEFAULT_GLASS_COLOR = '#9B8AFB';
+
+const STANDARD_SIZE_IDS = new Set(['24', '32', '40', '48']);
+const FLAG_SIZE_IDS = new Set(['32', '40', '48', '64']);
 
 const BATCH_SIZE = 144;
+
+let flagsDataCache: CustomSvgIcon[] | null = null;
+let brandsDataCache: CustomSvgIcon[] | null = null;
+
+function arraysEqual(a: string[], b: string[]): boolean {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
+function recordsEqual(a: Record<string, string>, b: Record<string, string>): boolean {
+  if (a === b) return true;
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  for (const key of keysA) {
+    if (a[key] !== b[key]) return false;
+  }
+  return true;
+}
+
+function getValidSizeId(raw: string | null, isFlags: boolean): string {
+  if (!raw) return 'all';
+  const validSet = isFlags ? FLAG_SIZE_IDS : STANDARD_SIZE_IDS;
+  return validSet.has(raw) ? raw : 'all';
+}
+
+function normalizeHexColor(raw: string | null): string {
+  if (!raw) return DEFAULT_GLASS_COLOR;
+  const trimmed = raw.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) return trimmed.toUpperCase();
+  if (/^[0-9a-fA-F]{6}$/.test(trimmed)) return `#${trimmed.toUpperCase()}`;
+  return DEFAULT_GLASS_COLOR;
+}
 
 function loadCache(): { icons: string[]; categoryMap: Record<string, string> } {
   try {
@@ -46,15 +90,27 @@ export default function IconsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const navType = useNavigationType();
+  const restoreScrollFlag = Boolean((location.state as { restoreScroll?: boolean } | null)?.restoreScroll);
+  const isBackReturn = navType === 'POP' || restoreScrollFlag;
+  const shouldRestoreScrollRef = useRef(isBackReturn);
 
   const cached = useMemo(() => loadCache(), []);
   const [allIcons, setAllIcons] = useState<string[]>(() => cached.icons);
-  const initialQuery = searchParams.get('q') || searchParams.get('search') || '';
-  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const urlInitialQuery = searchParams.get('q') || searchParams.get('search') || '';
+  const [searchQuery, setSearchQuery] = useState(() => {
+    if (isBackReturn) {
+      try {
+        const draft = sessionStorage.getItem(DRAFT_QUERY_KEY);
+        if (draft !== null) return draft;
+      } catch {}
+    }
+    return urlInitialQuery;
+  });
   const searchQueryRef = useRef(searchQuery);
   searchQueryRef.current = searchQuery;
-  const lastSyncedQRef = useRef(initialQuery);
-  
+  const lastSyncedQRef = useRef(urlInitialQuery);
+
   const getSetFromLocation = useCallback(() => {
     const p = location.pathname.toLowerCase();
     if (p === '/flags') return 'flags';
@@ -75,15 +131,46 @@ export default function IconsPage() {
 
   const [activeSet, setActiveSet] = useState(initialSet);
   const [activeStyle, setActiveStyle] = useState(initialStyle);
-  const [activeSize, setActiveSize] = useState('40');
-  const [glassColor, setGlassColor] = useState('#9B8AFB');
+  const [activeSize, setActiveSize] = useState(() =>
+    getValidSizeId(searchParams.get('size'), initialSet === 'flags')
+  );
+  const initialColor = normalizeHexColor(searchParams.get('color'));
+  const [glassColor, setGlassColor] = useState(initialColor);
+  const lastSyncedColorRef = useRef(initialColor);
   const [categoryMap, setCategoryMap] = useState<Record<string, string>>(() => cached.categoryMap);
   const [ready, setReady] = useState(() => cached.icons.length > 0);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(SIDEBAR_COLLAPSED_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const initialSort = (searchParams.get('sort')?.toLowerCase() === 'za' ? 'za' : 'az') as SortOption;
   const [sortBy, setSortBy] = useState<SortOption>(initialSort);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(sidebarCollapsed));
+    } catch {}
+  }, [sidebarCollapsed]);
+
+  const handleSidebarClose = useCallback(() => setSidebarOpen(false), []);
+
+  const handleSizeChange = useCallback((sizeId: string) => {
+    setActiveSize(sizeId);
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (sizeId === 'all') {
+        next.delete('size');
+      } else {
+        next.set('size', sizeId);
+      }
+      return next;
+    }, { replace: true });
+  }, [setSearchParams]);
 
   const handleSortChange = useCallback((newSort: SortOption) => {
     setSortBy(newSort);
@@ -98,11 +185,11 @@ export default function IconsPage() {
     }, { replace: true });
   }, [setSearchParams]);
 
-  // Custom icon sets (Flags, Brands, and Glass)
-  const [flagsData, setFlagsData] = useState<CustomSvgIcon[] | null>(null);
-  const [brandsData, setBrandsData] = useState<CustomSvgIcon[] | null>(null);
-  const [glassData, setGlassData] = useState<CustomSvgIcon[] | null>(null);
-  const [fileData, setFileData] = useState<CustomSvgIcon[] | null>(null);
+  // Custom icon sets (Flags, Brands, File Icons, and Glass) initialized from synchronous caches
+  const [flagsData, setFlagsData] = useState<CustomSvgIcon[] | null>(() => flagsDataCache);
+  const [brandsData, setBrandsData] = useState<CustomSvgIcon[] | null>(() => brandsDataCache);
+  const [glassData, setGlassData] = useState<CustomSvgIcon[] | null>(() => getCachedGlassIcons());
+  const [fileData, setFileData] = useState<CustomSvgIcon[] | null>(() => getCachedFileIcons());
   const [customLoading, setCustomLoading] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -153,47 +240,68 @@ export default function IconsPage() {
   };
 
   const handleSetChange = (set: string, source: 'ui' | 'glass' = isGlassRoute ? 'glass' : 'ui') => {
-    const currentQ = searchParams.get('q') || searchParams.get('search') || '';
-    const qParam = currentQ ? `?q=${encodeURIComponent(currentQ)}` : '';
+    const currentQ = searchQueryRef.current.trim();
+    lastSyncedQRef.current = currentQ;
 
-    if (set === 'flags') {
-      setActiveSet('flags');
-      navigate(`/flags${qParam}`);
-      return;
-    }
-    if (set === 'social-media') {
-      setActiveSet('social-media');
-      navigate(`/brands${qParam}`);
-      return;
-    }
-    if (set === 'file-icons') {
-      setActiveSet('file-icons');
-      navigate(`/file-icons${qParam}`);
-      return;
-    }
-    if (set === 'glass') {
-      setActiveSet('glass');
-      navigate(`/glass${qParam}`);
-      return;
-    }
+    const targetIsFlags = set === 'flags';
+    const targetIsBrands = set === 'social-media';
+    const targetIsFileIcons = set === 'file-icons';
+    const targetIsGlass =
+      set === 'glass' || (source === 'glass' && !targetIsFlags && !targetIsBrands && !targetIsFileIcons);
+    const targetIsCustom = targetIsFlags || targetIsBrands || targetIsFileIcons || targetIsGlass;
 
-    setActiveSet(set);
-    if (source === 'glass' && (set === 'all' || set === 'ui')) {
-      navigate(`/glass${qParam}`);
-      return;
+    const nextSize = getValidSizeId(activeSize, targetIsFlags);
+    if (nextSize !== activeSize) {
+      setActiveSize(nextSize);
     }
 
     const newParams = new URLSearchParams();
-    const w = searchParams.get('weight');
-    if (w) newParams.set('weight', w);
     if (currentQ) newParams.set('q', currentQ);
-    const sort = searchParams.get('sort');
-    if (sort) newParams.set('sort', sort);
-    if (set !== 'all' && set !== 'ui') {
-      newParams.set('category', set);
+    if (sortBy === 'za') newParams.set('sort', 'za');
+    if (nextSize !== 'all') newParams.set('size', nextSize);
+
+    if (!targetIsCustom) {
+      const w = searchParams.get('weight') || (activeStyle !== 'Outline' ? activeStyle.toLowerCase() : null);
+      if (w) newParams.set('weight', w);
     }
+
+    if (targetIsGlass) {
+      const normalizedColor = normalizeHexColor(glassColor);
+      if (normalizedColor !== DEFAULT_GLASS_COLOR) {
+        newParams.set('color', normalizedColor);
+      }
+    }
+
+    let basePath = '/icons';
+    if (targetIsFlags) {
+      basePath = '/flags';
+      setActiveSet('flags');
+    } else if (targetIsBrands) {
+      basePath = '/brands';
+      setActiveSet('social-media');
+    } else if (targetIsFileIcons) {
+      basePath = '/file-icons';
+      setActiveSet('file-icons');
+    } else if (targetIsGlass) {
+      basePath = '/glass';
+      setActiveSet(set === 'all' || set === 'ui' ? 'glass' : set);
+      if (set !== 'all' && set !== 'ui' && set !== 'glass') {
+        newParams.set('category', set);
+      }
+    } else {
+      basePath = '/icons';
+      setActiveSet(set);
+      if (set !== 'all' && set !== 'ui') {
+        newParams.set('category', set);
+      }
+    }
+
+    try {
+      sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+    } catch {}
+    window.scrollTo(0, 0);
+
     const query = newParams.toString();
-    const basePath = source === 'glass' ? '/glass' : '/icons';
     navigate(`${basePath}${query ? `?${query}` : ''}`);
   };
 
@@ -215,7 +323,51 @@ export default function IconsPage() {
 
     const urlSort = (searchParams.get('sort')?.toLowerCase() === 'za' ? 'za' : 'az') as SortOption;
     setSortBy((prev) => (prev !== urlSort ? urlSort : prev));
+
+    const urlSize = getValidSizeId(searchParams.get('size'), nextSet === 'flags');
+    setActiveSize((prev) => (prev !== urlSize ? urlSize : prev));
+
+    const urlColor = normalizeHexColor(searchParams.get('color'));
+    if (urlColor !== lastSyncedColorRef.current) {
+      lastSyncedColorRef.current = urlColor;
+      setGlassColor(urlColor);
+    }
   }, [searchParams, getSetFromLocation]);
+
+  // Persist unsynced draft query within the debounce window for back navigation
+  useEffect(() => {
+    try {
+      const trimmed = searchQuery.trim();
+      const urlQ = (searchParams.get('q') || searchParams.get('search') || '').trim();
+      if (trimmed !== urlQ) {
+        sessionStorage.setItem(DRAFT_QUERY_KEY, searchQuery);
+      } else {
+        sessionStorage.removeItem(DRAFT_QUERY_KEY);
+      }
+    } catch {}
+  }, [searchQuery, searchParams]);
+
+  // Debounced URL sync for Glass color (?color=)
+  useEffect(() => {
+    if (!isGlass) return;
+    const timer = window.setTimeout(() => {
+      const normalized = normalizeHexColor(glassColor);
+      const currentUrlColor = normalizeHexColor(searchParams.get('color'));
+      if (normalized !== currentUrlColor) {
+        lastSyncedColorRef.current = normalized;
+        setSearchParams((prev) => {
+          const next = new URLSearchParams(prev);
+          if (normalized === DEFAULT_GLASS_COLOR) {
+            next.delete('color');
+          } else {
+            next.set('color', normalized);
+          }
+          return next;
+        }, { replace: true });
+      }
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [glassColor, isGlass, searchParams, setSearchParams]);
 
   // Persist current route with full query in sessionStorage for detail back navigation
   useEffect(() => {
@@ -224,27 +376,19 @@ export default function IconsPage() {
       const q = searchQuery.trim();
       if (q) p.set('q', q);
       else { p.delete('q'); p.delete('search'); }
-      sessionStorage.setItem('reicon_last_icons_url', `${location.pathname}?${p.toString()}`);
+      if (activeSize && activeSize !== 'all') p.set('size', activeSize);
+      else p.delete('size');
+      if (isGlass) {
+        const normalized = normalizeHexColor(glassColor);
+        if (normalized !== DEFAULT_GLASS_COLOR) p.set('color', normalized);
+        else p.delete('color');
+      } else {
+        p.delete('color');
+      }
+      const qs = p.toString();
+      sessionStorage.setItem('reicon_last_icons_url', qs ? `${location.pathname}?${qs}` : location.pathname);
     } catch {}
-  }, [searchQuery, location.pathname, searchParams]);
-
-  // Flush pending query to browser history entry right before unmounting
-  useEffect(() => {
-    return () => {
-      const trimmed = searchQueryRef.current.trim();
-      try {
-        const url = new URL(window.location.href);
-        if (trimmed) {
-          url.searchParams.set('q', trimmed);
-          url.searchParams.delete('search');
-        } else {
-          url.searchParams.delete('q');
-          url.searchParams.delete('search');
-        }
-        window.history.replaceState(window.history.state, '', url.toString());
-      } catch {}
-    };
-  }, []);
+  }, [searchQuery, activeSize, glassColor, isGlass, location.pathname, searchParams]);
 
   // Redirect legacy or query-based /icons?category=flags to /flags, social-media to /brands, glass to /glass
   useEffect(() => {
@@ -274,15 +418,17 @@ export default function IconsPage() {
         if (window.Reicon?.categoryMap) {
           Object.assign(newCatMap, window.Reicon.categoryMap);
         }
-        setCategoryMap(newCatMap);
+        setCategoryMap((prev) => (recordsEqual(prev, newCatMap) ? prev : newCatMap));
 
-        if (window.Reicon?.icons && window.Reicon.icons.length > 0) {
-          setAllIcons(window.Reicon.icons);
-          saveCache(window.Reicon.icons, newCatMap);
-        } else if (iconData?.searchIndex) {
-          const names = iconData.searchIndex.map((e) => e.n);
-          setAllIcons(names);
-          saveCache(names, newCatMap);
+        const nextIcons =
+          window.Reicon?.icons && window.Reicon.icons.length > 0
+            ? window.Reicon.icons
+            : iconData?.searchIndex
+            ? iconData.searchIndex.map((e) => e.n)
+            : null;
+        if (nextIcons) {
+          setAllIcons((prev) => (arraysEqual(prev, nextIcons) ? prev : nextIcons));
+          saveCache(nextIcons, newCatMap);
         }
         setReady(true);
       } catch {
@@ -292,13 +438,18 @@ export default function IconsPage() {
     return () => { cancelled = true; };
   }, []);
 
-  // Lazy-load custom datasets (Flags / Brands) on demand
+  // Lazy-load custom datasets (Flags / Brands / File Icons / Glass) on demand
   useEffect(() => {
     if (activeSet === 'flags' && !flagsData) {
+      if (flagsDataCache) {
+        setFlagsData(flagsDataCache);
+        return;
+      }
       setCustomLoading(true);
       import('@/data/flag.json')
         .then((mod) => {
           const list = (mod.default?.icons || (mod as any).icons || []) as CustomSvgIcon[];
+          flagsDataCache = list;
           setFlagsData(list);
           setCustomLoading(false);
         })
@@ -307,10 +458,15 @@ export default function IconsPage() {
           setCustomLoading(false);
         });
     } else if (activeSet === 'social-media' && !brandsData) {
+      if (brandsDataCache) {
+        setBrandsData(brandsDataCache);
+        return;
+      }
       setCustomLoading(true);
       import('@/data/brands.json')
         .then((mod) => {
           const list = (mod.default?.icons || (mod as any).icons || []) as CustomSvgIcon[];
+          brandsDataCache = list;
           setBrandsData(list);
           setCustomLoading(false);
         })
@@ -329,7 +485,7 @@ export default function IconsPage() {
           console.error('Failed to load file icons:', err);
           setCustomLoading(false);
         });
-    } else if (isGlassRoute && !glassData) {
+    } else if (isGlass && !glassData) {
       setCustomLoading(true);
       loadGlassIcons()
         .then((list) => {
@@ -342,33 +498,7 @@ export default function IconsPage() {
           setCustomLoading(false);
         });
     }
-  }, [activeSet, isGlassRoute, flagsData, brandsData, fileData, glassData]);
-
-  const getSectionGroup = (set: string, isGlass: boolean) => {
-    if (isGlass || set === 'glass') return 'glass';
-    if (set === 'flags') return 'flags';
-    if (set === 'social-media') return 'social-media';
-    if (set === 'file-icons') return 'file-icons';
-    return 'ui';
-  };
-
-  // Grid-only loading loop when switching top-level sections (sidebar/search stay visible).
-  const [sectionLoading, setSectionLoading] = useState(false);
-  const sectionTimer = useRef(0);
-  const prevSectionGroupRef = useRef<string>(getSectionGroup(initialSet, isGlassRoute));
-
-  useEffect(() => {
-    const currentGroup = getSectionGroup(activeSet, isGlassRoute);
-    if (prevSectionGroupRef.current === currentGroup) {
-      return;
-    }
-    prevSectionGroupRef.current = currentGroup;
-
-    setSectionLoading(true);
-    window.clearTimeout(sectionTimer.current);
-    sectionTimer.current = window.setTimeout(() => setSectionLoading(false), 200);
-    return () => window.clearTimeout(sectionTimer.current);
-  }, [activeSet, isGlassRoute]);
+  }, [activeSet, isGlass, flagsData, brandsData, fileData, glassData]);
 
   const deferredQuery = useDeferredValue(searchQuery);
   const { results: searchResults, predictions } = useSemanticIconSearch(deferredQuery, 500);
@@ -480,7 +610,7 @@ export default function IconsPage() {
     }
   }, [sortedIcons, isCustomSet]);
 
-  const displaySize = parseInt(activeSize) || 32;
+  const displaySize = activeSize === 'all' ? 40 : (parseInt(activeSize, 10) || 40);
   const displayWeight = activeStyle === 'Filled' ? 'filled' : 'outline';
 
   const customDataReady = isGlass
@@ -496,6 +626,48 @@ export default function IconsPage() {
   const currentCount = isCustomSet
     ? (filteredCustomIcons ? filteredCustomIcons.length : 0)
     : sortedIcons.length;
+  const gridFilterKey = `${isGlass ? 'glass' : 'ui'}:${activeSet}:${activeStyle}:${sortBy}:${deferredQuery.trim()}`;
+
+  // Save window scroll while browsing icons
+  useEffect(() => {
+    let rafId: number | null = null;
+    const handleScroll = () => {
+      if (shouldRestoreScrollRef.current) return;
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (shouldRestoreScrollRef.current) return;
+        try {
+          sessionStorage.setItem(
+            SCROLL_STORAGE_KEY,
+            JSON.stringify({ path: location.pathname, y: window.scrollY || 0 })
+          );
+        } catch {}
+      });
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [location.pathname]);
+
+  // Restore window scroll once isReady is true on POP / restoreScroll return
+  useEffect(() => {
+    if (!isReady || !shouldRestoreScrollRef.current) return;
+    shouldRestoreScrollRef.current = false;
+    try {
+      const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as { path?: string; y?: number };
+      if (parsed.path === location.pathname && typeof parsed.y === 'number' && parsed.y > 0) {
+        const targetY = parsed.y;
+        requestAnimationFrame(() => {
+          window.scrollTo(0, targetY);
+        });
+      }
+    } catch {}
+  }, [isReady, location.pathname]);
 
   if (loadError) {
     return (
@@ -521,11 +693,11 @@ export default function IconsPage() {
           activeStyle={activeStyle}
           onStyleChange={handleStyleChange}
           activeSize={activeSize}
-          onSizeChange={setActiveSize}
+          onSizeChange={handleSizeChange}
           activeColor={glassColor}
           onColorChange={setGlassColor}
           isOpen={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
+          onClose={handleSidebarClose}
           collapsed={sidebarCollapsed}
           glassRoute={isGlassRoute}
         />
@@ -544,7 +716,7 @@ export default function IconsPage() {
               onSelectPrediction={handleSelectPrediction}
             />
 
-            <IconCount count={currentCount} ready={isReady && !sectionLoading} />
+            <IconCount count={currentCount} ready={isReady} />
           </div>
 
           <IconGrid
@@ -564,7 +736,7 @@ export default function IconsPage() {
             displaySize={displaySize}
             displayWeight={displayWeight}
             ready={isReady}
-            sectionLoading={sectionLoading}
+            filterKey={gridFilterKey}
             searchQuery={searchQuery}
             onSearchClear={handleSearchClear}
             duotoneMap={duotoneMap}

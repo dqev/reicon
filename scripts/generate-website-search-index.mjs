@@ -12,9 +12,9 @@ const data = JSON.parse(readFileSync(DATA_PATH, 'utf-8'));
 const entries = [];
 const seenNames = new Set();
 
-const categories = data.categories || {};
+const categories = data.icons?.categories || data.categories || {};
 for (const [catKey, catData] of Object.entries(categories)) {
-  const icons = catData.icons || catData;
+  const icons = catData && typeof catData === 'object' && catData.icons ? catData.icons : catData;
   if (!icons || typeof icons !== 'object') continue;
 
   for (const [iconKey, icon] of Object.entries(icons)) {
@@ -40,6 +40,34 @@ for (const [catKey, catData] of Object.entries(categories)) {
       t: [...tags],
     });
   }
+}
+
+for (const [logoKey, logo] of Object.entries(data.logos?.logos || {})) {
+  let slug = logo?.slug || logoKey;
+  if (seenNames.has(slug)) {
+    slug = `${slug}-logo`;
+  }
+  if (seenNames.has(slug)) continue;
+  seenNames.add(slug);
+
+  const tags = new Set();
+  tags.add(slug);
+  if (logo?.name) tags.add(String(logo.name).toLowerCase());
+  if (logo?.slug) tags.add(String(logo.slug).toLowerCase());
+  tags.add('logo');
+  tags.add('brand');
+  if (Array.isArray(logo?.description)) {
+    for (const t of logo.description) tags.add(t);
+  }
+  for (const part of slug.split('-')) {
+    if (part.length > 1) tags.add(part);
+  }
+
+  entries.push({
+    n: slug,
+    c: 'logos',
+    t: [...tags],
+  });
 }
 
 entries.sort((a, b) => a.n.localeCompare(b.n));

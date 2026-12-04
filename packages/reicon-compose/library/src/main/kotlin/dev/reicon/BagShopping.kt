@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object BagShopping {
                 addPath(
                     pathData = addPathNodes("M 9 6.3333 v -2.3333 c 0 -1.6573 1.3427 -3 3 -3 h 0 c 1.6573 0 3 1.3427 3 3 v 2.3333"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 7.112 6.3333 h 9.7773 c 1.3827 0 2.5373 1.0573 2.656 2.436 l 0.8693 10 c 0.136 1.5587 -1.0933 2.8973 -2.656 2.8973 H 6.2413 c -1.564 0 -2.792 -1.34 -2.656 -2.8973 l 0.8693 -10 c 0.12 -1.3787 1.2733 -2.436 2.656 -2.436 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

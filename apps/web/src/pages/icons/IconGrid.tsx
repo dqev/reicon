@@ -15,6 +15,7 @@ const STEP_BATCH = 144;
 // is within 1600px of the bottom (approx. 1.5 - 2 screen heights ahead) so scrolling
 // is completely seamless and never interrupted.
 const RUNWAY_THRESHOLD = 1600;
+const VISIBLE_STATE_KEY = 'reicon_last_visible_state';
 
 interface IconGridProps {
   filteredIcons: string[];
@@ -26,6 +27,7 @@ interface IconGridProps {
   displayWeight: string;
   ready: boolean;
   sectionLoading?: boolean;
+  filterKey?: string;
   searchQuery: string;
   onSearchClear: () => void;
   duotoneMap?: Record<string, DuotoneIconInfo> | null;
@@ -43,18 +45,27 @@ export default function IconGrid({
   displayWeight,
   ready,
   sectionLoading = false,
+  filterKey,
   searchQuery,
   onSearchClear,
   duotoneMap,
   duotoneLoading,
   onIconCopy,
 }: IconGridProps) {
+  const resolvedFilterKey = filterKey ?? `${customIcons ? customSetType : 'ui'}:${activeStyle}:${searchQuery.trim()}`;
+
   const [visibleCount, setVisibleCount] = useState(() => {
     try {
-      const saved = sessionStorage.getItem('reicon_last_visible_count');
+      const saved = sessionStorage.getItem(VISIBLE_STATE_KEY);
       if (saved) {
-        const parsed = parseInt(saved, 10);
-        if (parsed > INITIAL_BATCH) return parsed;
+        const parsed = JSON.parse(saved) as { key?: string; count?: number };
+        if (
+          parsed.key === resolvedFilterKey &&
+          typeof parsed.count === 'number' &&
+          parsed.count > INITIAL_BATCH
+        ) {
+          return parsed.count;
+        }
       }
     } catch {}
     return INITIAL_BATCH;
@@ -62,9 +73,12 @@ export default function IconGrid({
 
   useEffect(() => {
     try {
-      sessionStorage.setItem('reicon_last_visible_count', String(visibleCount));
+      sessionStorage.setItem(
+        VISIBLE_STATE_KEY,
+        JSON.stringify({ key: resolvedFilterKey, count: visibleCount })
+      );
     } catch {}
-  }, [visibleCount]);
+  }, [resolvedFilterKey, visibleCount]);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   // Stabilize callbacks with useRef to avoid breaking React.memo on cards
@@ -86,14 +100,10 @@ export default function IconGrid({
 
   const totalCards = customIcons ? customIcons.length : effectiveIcons.length;
 
-  // Synchronous state adjustment during render when filteredIcons/customIcons/activeStyle changes
-  const [prevIcons, setPrevIcons] = useState(effectiveIcons);
-  const [prevCustomIcons, setPrevCustomIcons] = useState(customIcons);
-  const [prevStyle, setPrevStyle] = useState(activeStyle);
-  if (prevIcons !== effectiveIcons || prevCustomIcons !== customIcons || prevStyle !== activeStyle) {
-    setPrevIcons(effectiveIcons);
-    setPrevCustomIcons(customIcons);
-    setPrevStyle(activeStyle);
+  // Synchronous state adjustment during render when the stable filter key changes
+  const [prevFilterKey, setPrevFilterKey] = useState(resolvedFilterKey);
+  if (prevFilterKey !== resolvedFilterKey) {
+    setPrevFilterKey(resolvedFilterKey);
     setVisibleCount(INITIAL_BATCH);
   }
 

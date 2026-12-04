@@ -29,9 +29,17 @@ def to_camel(kebab: str) -> str:
 def strip_svg(code: str) -> str:
     if not code:
         return ''
-    code = re.sub(r'^<svg[^>]*>', '', code)
-    code = re.sub(r'</svg>\s*$', '', code)
-    return code.strip()
+    open_match = re.match(r'^<svg([^>]*)>', code, flags=re.IGNORECASE)
+    outer_fill = None
+    if open_match:
+        fill_match = re.search(r'\bfill="([^"]+)"', open_match.group(1), flags=re.IGNORECASE)
+        if fill_match:
+            outer_fill = fill_match.group(1).strip()
+    inner = re.sub(r'^<svg[^>]*>', '', code)
+    inner = re.sub(r'</svg>\s*$', '', inner).strip()
+    if outer_fill and outer_fill.lower() != 'none':
+        inner = f'<g fill="{outer_fill}">{inner}</g>'
+    return inner
 
 
 def generate():
@@ -39,30 +47,48 @@ def generate():
     with open(DATA_PATH, 'r') as f:
         data = json.load(f)
 
-    categories = data.get('categories', {})
+    categories = (data.get('icons') or {}).get('categories') or data.get('categories', {})
+    logos = (data.get('logos') or {}).get('logos', {})
 
     outline_map = {}
     filled_map = {}
+    seen_kebab = set()
     seen = set()
 
+    def collect_entry(cat_key, raw_key, item, is_logo=False):
+        kebab = raw_key
+        if is_logo and kebab in seen_kebab:
+            kebab = f'{kebab}-logo'
+        if kebab in seen_kebab:
+            return
+        seen_kebab.add(kebab)
+
+        weights = item.get('weights', {})
+        name = to_camel(kebab)
+
+        if name in seen:
+            name = name + to_camel(cat_key).capitalize()
+        seen.add(name)
+
+        ow = weights.get('Outline', {})
+        osvg = strip_svg(ow.get('code', ''))
+        fw = weights.get('Filled', {})
+        fsvg = strip_svg(fw.get('code', ''))
+
+        if osvg or fsvg:
+            outline_map[name] = osvg or fsvg
+            filled_map[name] = fsvg or osvg
+
     for cat_key, cat_data in categories.items():
-        for icon_key, icon in cat_data.get('icons', {}).items():
-            weights = icon.get('weights', {})
-            name = to_camel(icon_key)
+        icons_obj = cat_data.get('icons', cat_data) if isinstance(cat_data, dict) else {}
+        if not isinstance(icons_obj, dict):
+            continue
+        for icon_key, icon in icons_obj.items():
+            collect_entry(cat_key, icon_key, icon, False)
 
-            if name in seen:
-                name = name + to_camel(cat_key).capitalize()
-            seen.add(name)
-
-            ow = weights.get('Outline', {})
-            osvg = strip_svg(ow.get('code', ''))
-            if osvg:
-                outline_map[name] = osvg
-
-            fw = weights.get('Filled', {})
-            fsvg = strip_svg(fw.get('code', ''))
-            if fsvg:
-                filled_map[name] = fsvg
+    for logo_key, logo in logos.items():
+        slug = logo.get('slug') or logo_key if isinstance(logo, dict) else logo_key
+        collect_entry('logos', slug, logo, True)
 
     all_names = sorted(outline_map.keys())
     print(f'  Outline: {len(outline_map)}  Filled: {len(filled_map)}')

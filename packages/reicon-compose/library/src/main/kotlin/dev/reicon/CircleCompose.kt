@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object CircleCompose {
                 addPath(
                     pathData = addPathNodes("M 12.9461 2.3977 C 12.633 2.3672 12.3206 2.3333 12 2.3333 C 6.6613 2.3333 2.3333 6.6615 2.3333 12 C 2.3333 17.3385 6.6613 21.6666 12 21.6666 C 17.3386 21.6666 21.6666 17.3385 21.6666 12 C 21.6666 11.6793 21.6326 11.3668 21.6023 11.054"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 10.3333 13.6666 C 10.3333 13.6666 13.445 13.5549 14.5453 12.4546 L 21.0453 5.9547 C 21.8737 5.1263 21.8737 3.7831 21.0453 2.9547 C 20.2169 2.1263 18.8737 2.1263 18.0453 2.9547 L 11.5453 9.4547 C 10.5078 10.4921 10.3333 13.6666 10.3333 13.6666 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

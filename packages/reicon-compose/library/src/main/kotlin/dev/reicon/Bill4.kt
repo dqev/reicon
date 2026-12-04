@@ -24,26 +24,23 @@ object Bill4 {
                 addPath(
                     pathData = addPathNodes("M3.67004 2.5V14.47C3.67004 15.45 4.13004 16.38 4.92004 16.97L10.13 20.87C11.24 21.7 12.77 21.7 13.88 20.87L19.09 16.97C19.88 16.38 20.34 15.45 20.34 14.47V2.5H3.67004Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineMiter = 10f
                 )
                 addPath(
                     pathData = addPathNodes("M2 2.5H22"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round,
                     strokeLineMiter = 10f
                 )
                 addPath(
                     pathData = addPathNodes("M8 8H16"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round,
                     strokeLineJoin = StrokeJoin.Round,
                     strokeLineMiter = 10f
@@ -51,9 +48,8 @@ object Bill4 {
                 addPath(
                     pathData = addPathNodes("M8 13H16"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round,
                     strokeLineJoin = StrokeJoin.Round,
                     strokeLineMiter = 10f

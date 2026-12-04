@@ -15,6 +15,10 @@ const VIEW_BOX = '0 0 1024 1024';
 let fileIconsPromise: Promise<CustomSvgIcon[]> | null = null;
 let fileIconsCache: CustomSvgIcon[] | null = null;
 
+export function getCachedFileIcons(): CustomSvgIcon[] | null {
+  return fileIconsCache;
+}
+
 export function toFileSvg(pathData: string, viewBox = VIEW_BOX): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="${viewBox}" fill="currentColor" aria-hidden="true"><path d="${pathData}" fill="currentColor"/></svg>`;
 }

@@ -24,75 +24,66 @@ object SunFog {
                 addPath(
                     pathData = addPathNodes("M8 22H16"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round,
                     strokeLineJoin = StrokeJoin.Round
                 )
                 addPath(
                     pathData = addPathNodes("M5 19H19"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round,
                     strokeLineJoin = StrokeJoin.Round
                 )
                 addPath(
                     pathData = addPathNodes("M2 16H22"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round,
                     strokeLineJoin = StrokeJoin.Round
                 )
                 addPath(
                     pathData = addPathNodes("M12 6C8.68629 6 6 8.68629 6 12C6 13.5217 6.56645 14.911 7.5 15.9687H16.5C17.4335 14.911 18 13.5217 18 12C18 8.68629 15.3137 6 12 6Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M12 2V3"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round
                 )
                 addPath(
                     pathData = addPathNodes("M22 12L21 12"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round
                 )
                 addPath(
                     pathData = addPathNodes("M3 12L2 12"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round
                 )
                 addPath(
                     pathData = addPathNodes("M19.0708 4.92969L18.678 5.32252"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round
                 )
                 addPath(
                     pathData = addPathNodes("M5.32178 5.32227L4.92894 4.92943"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
                     strokeLineCap = StrokeCap.Round
                 )
             }.build()

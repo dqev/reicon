@@ -10,6 +10,10 @@ let glassIconsPromise: Promise<CustomSvgIcon[]> | null = null;
 let glassIconsCache: CustomSvgIcon[] | null = null;
 let glassDetailMap: Map<string, GlassIconItem> | null = null;
 
+export function getCachedGlassIcons(): CustomSvgIcon[] | null {
+  return glassIconsCache;
+}
+
 /**
  * Loads filled.json metadata instantaneously in <5ms without blocking the UI.
  * Does NOT convert all SVGs synchronously at once; icons convert lazily on-demand.

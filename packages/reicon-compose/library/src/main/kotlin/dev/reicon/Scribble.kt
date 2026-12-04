@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,11 +22,8 @@ object Scribble {
                 addPath(
                     pathData = addPathNodes("M 2.3333 13.1746 S 7.7653 7.5653 10.856 5.1333 c 2.0667 -1.6253 3.284 -1.7853 4.0333 -1.0373 1.3667 1.3613 -0.5427 3.8907 -3.144 7.3493 s -4.484 5.4427 -3.0587 6.788 c 1.4067 1.328 4.316 -1.6427 5.4 -2.8533 s 3.5587 -3.896 4.7707 -2.7667 c 1.0733 1 -0.52 3.416 -1.084 4.496 s -1.2573 2.1947 -0.4333 2.94 c 1.1653 1.0547 2.9933 -1.168 2.9933 -1.168"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

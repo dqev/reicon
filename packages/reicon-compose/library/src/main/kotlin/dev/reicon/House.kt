@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object House {
                 addPath(
                     pathData = addPathNodes("M 12 21.3333 V 17"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 4.1933 7.9333 L 11.1933 2.6133 C 11.6706 2.2507 12.3306 2.2507 12.8066 2.6133 L 19.8066 7.9333 C 20.1386 8.1853 20.3333 8.5786 20.3333 8.9946 V 19 C 20.3333 20.4733 19.14 21.6666 17.6666 21.6666 H 6.3333 C 4.86 21.6666 3.6667 20.4733 3.6667 19 V 8.9946 C 3.6667 8.5773 3.8613 8.1853 4.1933 7.9333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

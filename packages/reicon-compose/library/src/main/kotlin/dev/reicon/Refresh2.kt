@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -22,40 +20,10 @@ object Refresh2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M 11.3333 17 L 14.3333 19.9999 L 11.3333 22.9999"),
+                    pathData = addPathNodes("M22 12C22 17.52 17.52 22 12 22C6.48 22 3.11 16.44 3.11 16.44M3.11 16.44H7.63M3.11 16.44V21.44M2 12C2 6.48 6.44 2 12 2C18.67 2 22 7.56 22 7.56M22 7.56V2.56M22 7.56H17.56"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
-                )
-                addPath(
-                    pathData = addPathNodes("M 6.2067 6.0067 C 4.6365 7.5217 3.6667 9.6478 3.6667 12 C 3.6667 16.6026 7.4 20.3333 12 20.3333 C 12.8 20.3333 13.56 20.2213 14.2933 20.0133"),
-                    pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
-                )
-                addPath(
-                    pathData = addPathNodes("M 12.6666 7 L 9.6666 4 L 12.6666 1"),
-                    pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
-                )
-                addPath(
-                    pathData = addPathNodes("M 17.7925 17.9916 C 19.3528 16.4766 20.3333 14.3512 20.3333 12 C 20.3333 7.3973 16.6 3.6667 12 3.6667 C 11.2267 3.6667 10.48 3.7719 9.7733 3.9679"),
-                    pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!
@@ -74,13 +42,7 @@ object Refresh2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M 12.0404 16.2929 C 11.6498 15.9022 11.017 15.9022 10.6264 16.2929 C 10.2359 16.6836 10.2358 17.3164 10.6264 17.7069 L 12.2366 19.3169 C 12.1571 19.3196 12.0803 19.3332 12.0002 19.3332 C 7.9566 19.3332 4.6668 16.0434 4.6668 11.9998 C 4.6668 9.9894 5.4605 8.1164 6.9012 6.7257 C 7.2984 6.3423 7.3095 5.7094 6.926 5.3117 C 6.5433 4.9152 5.9098 4.9035 5.5121 5.2869 C 3.6774 7.0577 2.667 9.4418 2.667 11.9998 C 2.667 17.0136 6.6432 21.1046 11.6062 21.313 L 10.6266 22.2929 C 10.2359 22.6835 10.2359 23.3163 10.6266 23.7069 C 10.8219 23.9022 11.0778 23.9998 11.3336 23.9998 C 11.5895 23.9998 11.8454 23.9022 12.0407 23.7069 L 15.0406 20.7069 C 15.4313 20.3162 15.4313 19.6834 15.0406 19.2929 L 12.0404 16.2929 Z"),
-                    pathFillType = PathFillType.NonZero,
-                    fill = SolidColor(Color.Black),
-                    stroke = null
-                )
-                addPath(
-                    pathData = addPathNodes("M 12.394 2.6868 L 13.3736 1.7068 C 13.7642 1.3162 13.7642 0.6835 13.3736 0.2929 C 12.983 -0.0976 12.3502 -0.0977 11.9596 0.2929 L 8.9596 3.2929 C 8.569 3.6836 8.569 4.3163 8.9596 4.7068 L 11.9596 7.7068 C 12.155 7.9022 12.4108 7.9998 12.6667 7.9998 C 12.9226 7.9998 13.1784 7.9022 13.3738 7.7068 C 13.7645 7.3162 13.7645 6.6835 13.3738 6.2929 L 11.7634 4.6823 C 11.8426 4.6796 11.9206 4.6666 12.0002 4.6666 C 16.0437 4.6666 19.3334 7.9564 19.3334 12 C 19.3334 14 18.5385 15.873 17.0958 17.2741 C 16.6993 17.6589 16.6902 18.2917 17.075 18.6881 C 17.271 18.89 17.5314 18.9914 17.7925 18.9914 C 18.0438 18.9914 18.2952 18.8977 18.4892 18.7089 C 20.3231 16.9284 21.3335 14.5454 21.3335 12 C 21.3335 6.9862 17.3569 2.8952 12.394 2.6868 Z"),
+                    pathData = addPathNodes("M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2ZM12 18.25C10.21 18.25 8.81 17.36 7.86 16.48V17.19C7.86 17.6 7.52 17.94 7.11 17.94C6.7 17.94 6.36 17.6 6.36 17.19V14.44C6.36 14.03 6.7 13.69 7.11 13.69H9.59C10 13.69 10.34 14.03 10.34 14.44C10.34 14.85 10 15.19 9.59 15.19H8.69C9.43 15.93 10.58 16.75 12 16.75C14.62 16.75 16.75 14.62 16.75 12C16.75 11.59 17.09 11.25 17.5 11.25C17.91 11.25 18.25 11.59 18.25 12C18.25 15.45 15.45 18.25 12 18.25ZM18.25 9.54C18.25 9.57 18.25 9.6 18.25 9.62C18.24 9.73 18.21 9.83 18.16 9.92C18.11 10.01 18.04 10.09 17.95 10.16C17.88 10.21 17.8 10.25 17.71 10.28C17.64 10.3 17.57 10.31 17.5 10.31H15.07C14.66 10.31 14.32 9.97 14.32 9.56C14.32 9.15 14.66 8.81 15.07 8.81H15.9C15.1 8.07 13.81 7.25 12.02 7.25C9.4 7.25 7.27 9.38 7.27 12C7.27 12.41 6.93 12.75 6.52 12.75C6.11 12.75 5.75 12.41 5.75 12C5.75 8.55 8.55 5.75 12 5.75C14.15 5.75 15.73 6.68 16.75 7.57V6.81C16.75 6.4 17.09 6.06 17.5 6.06C17.91 6.06 18.25 6.4 18.25 6.81V9.54Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
                     stroke = null

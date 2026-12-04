@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object Headset {
                 addPath(
                     pathData = addPathNodes("M 17.3333 17.6666 l -0.456 1.9293 c -0.2773 1.212 -1.356 2.0707 -2.5987 2.0707 h -2.612"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 5 9.804 l -1.4973 0.756 c -1.084 0.548 -1.6613 1.7587 -1.404 2.9453 l 0.4467 2.06 c 0.2653 1.2267 1.3507 2.1013 2.6067 2.1013 h 1.516 s -1.4453 -6.6666 -1.4453 -6.6666 c -0.132 -0.5373 -0.2213 -1.0893 -0.2213 -1.6667 0 -3.8653 3.1347 -7 7 -7 s 7 3.1347 7 7 c 0 0.5773 -0.0893 1.1293 -0.2213 1.6667 l -1.4453 6.6666 h 1.516 c 1.2547 0 2.34 -0.8747 2.6067 -2.1013 l 0.4467 -2.06 c 0.2573 -1.1867 -0.32 -2.3987 -1.404 -2.9453 l -1.4973 -0.756"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

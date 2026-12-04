@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object HeartHand {
                 addPath(
                     pathData = addPathNodes("m 14.8102 6.8148 c 0.1101 -0.4711 0.1897 -0.956 0.1897 -1.4736 0.008 -2.0185 -1.6227 -3.6624 -3.644 -3.6745 -1.216 0.016 -2.3467 0.6279 -3.0227 1.6387 -0.676 -1.0095 -1.8067 -1.6227 -3.0227 -1.6387 -2.0213 0.012 -3.652 1.6559 -3.644 3.6745 0 2.7891 1.7371 4.9147 3.4387 6.3372"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("m 22.3333 19.6333 c 0 -2.7453 -0.3147 -4.852 -1.3333 -5.6307 -1.1667 -0.892 -4.2027 -1.1173 -7.06 -0.3093 l -1.7733 -3.7693 c -0.3907 -0.8347 -1.3827 -1.1947 -2.2173 -0.804 h 0 c -0.8333 0.3893 -1.1947 1.3813 -0.8053 2.2147 l 3.4147 7.2746 -3.632 -0.668 c -0.7827 -0.144 -1.556 0.2987 -1.828 1.0467 h 0 c -0.3093 0.8493 0.1307 1.7867 0.9813 2.092 l 3.488 1.2547"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

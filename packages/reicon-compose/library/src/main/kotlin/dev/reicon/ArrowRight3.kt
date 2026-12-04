@@ -20,7 +20,19 @@ object ArrowRight3 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M15.4697 7.53033C15.1768 7.23744 15.1768 6.76256 15.4697 6.46967C15.7626 6.17678 16.2374 6.17678 16.5303 6.46967L21.5303 11.4697C21.8232 11.7626 21.8232 12.2374 21.5303 12.5303L16.5303 17.5303C16.2374 17.8232 15.7626 17.8232 15.4697 17.5303C15.1768 17.2374 15.1768 16.7626 15.4697 16.4697L19.1893 12.75H3C2.58579 12.75 2.25 12.4142 2.25 12C2.25 11.5858 2.58579 11.25 3 11.25H19.1893L15.4697 7.53033Z"),
+                    pathData = addPathNodes("M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"),
+                    pathFillType = PathFillType.NonZero,
+                    fill = SolidColor(Color.Black),
+                    stroke = null
+                )
+                addPath(
+                    pathData = addPathNodes("M8.5 12H14.5"),
+                    pathFillType = PathFillType.NonZero,
+                    fill = SolidColor(Color.Black),
+                    stroke = null
+                )
+                addPath(
+                    pathData = addPathNodes("M12.5 15L15.5 12L12.5 9"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
                     stroke = null
@@ -42,7 +54,7 @@ object ArrowRight3 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M15.2929 7.70711C14.9024 7.31658 14.9024 6.68342 15.2929 6.29289C15.6834 5.90237 16.3166 5.90237 16.7071 6.29289L21.7071 11.2929C22.0976 11.6834 22.0976 12.3166 21.7071 12.7071L16.7071 17.7071C16.3166 18.0976 15.6834 18.0976 15.2929 17.7071C14.9024 17.3166 14.9024 16.6834 15.2929 16.2929L18.5858 13H3C2.44772 13 2 12.5523 2 12C2 11.4477 2.44772 11 3 11H18.5858L15.2929 7.70711Z"),
+                    pathData = addPathNodes("M15.1997 10.4919L13.2297 8.52188L10.0197 5.31188C9.33969 4.64188 8.17969 5.12188 8.17969 6.08188V12.3119V17.9219C8.17969 18.8819 9.33969 19.3619 10.0197 18.6819L15.1997 13.5019C16.0297 12.6819 16.0297 11.3219 15.1997 10.4919Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
                     stroke = null

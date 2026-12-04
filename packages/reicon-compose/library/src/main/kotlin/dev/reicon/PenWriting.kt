@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object PenWriting {
                 addPath(
                     pathData = addPathNodes("M 5.114 13.6666 H 4.3333 C 3.2293 13.6666 2.3333 14.5626 2.3333 15.6666 C 2.3333 16.7706 3.2293 17.6666 4.3333 17.6666 H 19.6666 C 20.7706 17.6666 21.6666 18.5626 21.6666 19.6666 C 21.6666 20.7706 20.7706 21.6666 19.6666 21.6666 H 17"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 9 13.6666 C 9 13.6666 12.1117 13.5549 13.212 12.4546 L 19.712 5.9547 C 20.5403 5.1263 20.5403 3.7831 19.712 2.9547 C 18.8836 2.1263 17.5404 2.1263 16.712 2.9547 L 10.212 9.4547 C 9.1745 10.4921 9 13.6666 9 13.6666 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

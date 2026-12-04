@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -25,19 +23,13 @@ object Battery {
                     pathData = addPathNodes("M5,5.6667H18.3332Q20.9999,5.6667 20.9999,8.3334V15.6666Q20.9999,18.3333 18.3332,18.3333H5Q2.3333,18.3333 2.3333,15.6666V8.3334Q2.3333,5.6667 5,5.6667Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M20.9999,10.3333H22.9999Q22.9999,10.3333 22.9999,10.3333V13.6666Q22.9999,13.6666 22.9999,13.6666H20.9999Q20.9999,13.6666 20.9999,13.6666V10.3333Q20.9999,10.3333 20.9999,10.3333Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    stroke = null
                 )
             }.build()
             return _outline!!

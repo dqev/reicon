@@ -20,22 +20,32 @@ object Menu2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M22.75 4C22.75 4.41421 22.4142 4.75 22 4.75H2C1.58579 4.75 1.25 4.41421 1.25 4C1.25 3.58579 1.58579 3.25 2 3.25H22C22.4142 3.25 22.75 3.58579 22.75 4Z"),
+                    pathData = addPathNodes("M17.5399 8.30989C18.8986 8.30989 20 7.20851 20 5.84989C20 4.49127 18.8986 3.38989 17.5399 3.38989C16.1813 3.38989 15.08 4.49127 15.08 5.84989C15.08 7.20851 16.1813 8.30989 17.5399 8.30989Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
-                    stroke = null
+                    stroke = null,
+                    strokeLineMiter = 10f
                 )
                 addPath(
-                    pathData = addPathNodes("M22.75 12C22.75 12.4142 22.4142 12.75 22 12.75H2C1.58579 12.75 1.25 12.4142 1.25 12C1.25 11.5858 1.58579 11.25 2 11.25H22C22.4142 11.25 22.75 11.5858 22.75 12Z"),
+                    pathData = addPathNodes("M6.46001 8.30989C7.81863 8.30989 8.92 7.20851 8.92 5.84989C8.92 4.49127 7.81863 3.38989 6.46001 3.38989C5.10139 3.38989 4 4.49127 4 5.84989C4 7.20851 5.10139 8.30989 6.46001 8.30989Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
-                    stroke = null
+                    stroke = null,
+                    strokeLineMiter = 10f
                 )
                 addPath(
-                    pathData = addPathNodes("M22 20.75C22.4142 20.75 22.75 20.4142 22.75 20C22.75 19.5858 22.4142 19.25 22 19.25H2C1.58579 19.25 1.25 19.5858 1.25 20C1.25 20.4142 1.58579 20.75 2 20.75H22Z"),
+                    pathData = addPathNodes("M17.5399 20.6099C18.8986 20.6099 20 19.5086 20 18.1499C20 16.7913 18.8986 15.6899 17.5399 15.6899C16.1813 15.6899 15.08 16.7913 15.08 18.1499C15.08 19.5086 16.1813 20.6099 17.5399 20.6099Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
-                    stroke = null
+                    stroke = null,
+                    strokeLineMiter = 10f
+                )
+                addPath(
+                    pathData = addPathNodes("M6.46001 20.6099C7.81863 20.6099 8.92 19.5086 8.92 18.1499C8.92 16.7913 7.81863 15.6899 6.46001 15.6899C5.10139 15.6899 4 16.7913 4 18.1499C4 19.5086 5.10139 20.6099 6.46001 20.6099Z"),
+                    pathFillType = PathFillType.NonZero,
+                    fill = SolidColor(Color.Black),
+                    stroke = null,
+                    strokeLineMiter = 10f
                 )
             }.build()
             return _outline!!
@@ -54,19 +64,7 @@ object Menu2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M23 4C23 4.55228 22.5523 5 22 5H2C1.44772 5 1 4.55228 1 4C1 3.44772 1.44772 3 2 3H22C22.5523 3 23 3.44772 23 4Z"),
-                    pathFillType = PathFillType.NonZero,
-                    fill = SolidColor(Color.Black),
-                    stroke = null
-                )
-                addPath(
-                    pathData = addPathNodes("M23 12C23 12.5523 22.5523 13 22 13H2C1.44772 13 1 12.5523 1 12C1 11.4477 1.44772 11 2 11H22C22.5523 11 23 11.4477 23 12Z"),
-                    pathFillType = PathFillType.NonZero,
-                    fill = SolidColor(Color.Black),
-                    stroke = null
-                )
-                addPath(
-                    pathData = addPathNodes("M22 21C22.5523 21 23 20.5523 23 20C23 19.4477 22.5523 19 22 19H2C1.44772 19 1 19.4477 1 20C1 20.5523 1.44772 21 2 21H22Z"),
+                    pathData = addPathNodes("M16.19 2H7.81C4.17 2 2 4.17 2 7.81V16.18C2 19.83 4.17 22 7.81 22H16.18C19.82 22 21.99 19.83 21.99 16.19V7.81C22 4.17 19.83 2 16.19 2ZM17 17.25H7C6.59 17.25 6.25 16.91 6.25 16.5C6.25 16.09 6.59 15.75 7 15.75H17C17.41 15.75 17.75 16.09 17.75 16.5C17.75 16.91 17.41 17.25 17 17.25ZM17 12.75H7C6.59 12.75 6.25 12.41 6.25 12C6.25 11.59 6.59 11.25 7 11.25H17C17.41 11.25 17.75 11.59 17.75 12C17.75 12.41 17.41 12.75 17 12.75ZM17 8.25H7C6.59 8.25 6.25 7.91 6.25 7.5C6.25 7.09 6.59 6.75 7 6.75H17C17.41 6.75 17.75 7.09 17.75 7.5C17.75 7.91 17.41 8.25 17 8.25Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
                     stroke = null

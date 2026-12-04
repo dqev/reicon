@@ -20,35 +20,72 @@ try {
   const rawData = JSON.parse(fs.readFileSync(DATA_PATH, 'utf-8'));
   const compactData = {};
   const categoriesList = [];
+  const seenKebab = new Set();
 
-  if (rawData.categories) {
-    for (const [catKey, catData] of Object.entries(rawData.categories)) {
-      categoriesList.push({
-        id: catKey,
-        name: catData.name || catKey.charAt(0).toUpperCase() + catKey.slice(1)
-      });
+  const iconCats = rawData.icons?.categories || rawData.categories || {};
+  for (const [catKey, catData] of Object.entries(iconCats)) {
+    categoriesList.push({
+      id: catKey,
+      name: (catData && catData.name) || catKey.charAt(0).toUpperCase() + catKey.slice(1)
+    });
 
-      for (const [iconKey, icon] of Object.entries(catData.icons || {})) {
-        const weights = {};
-        if (icon.weights) {
-          if (icon.weights.Outline && icon.weights.Outline.code) {
-            weights.Outline = icon.weights.Outline.code.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
-          }
-          if (icon.weights.Filled && icon.weights.Filled.code) {
-            weights.Filled = icon.weights.Filled.code.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
-          }
+    const iconsObj = catData && typeof catData === 'object' && catData.icons ? catData.icons : catData;
+    if (!iconsObj || typeof iconsObj !== 'object') continue;
+
+    for (const [iconKey, icon] of Object.entries(iconsObj)) {
+      if (seenKebab.has(iconKey)) continue;
+      seenKebab.add(iconKey);
+
+      const weights = {};
+      if (icon.weights) {
+        if (icon.weights.Outline && icon.weights.Outline.code) {
+          weights.Outline = icon.weights.Outline.code.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
         }
-
-        if (Object.keys(weights).length > 0) {
-          const entry = {
-            category: catKey,
-            weights: weights
-          };
-          if (icon.description && icon.description.length > 0) {
-            entry.description = icon.description;
-          }
-          compactData[iconKey] = entry;
+        if (icon.weights.Filled && icon.weights.Filled.code) {
+          weights.Filled = icon.weights.Filled.code.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
         }
+      }
+
+      if (Object.keys(weights).length > 0) {
+        const entry = {
+          category: catKey,
+          weights: weights
+        };
+        if (icon.description && icon.description.length > 0) {
+          entry.description = icon.description;
+        }
+        compactData[iconKey] = entry;
+      }
+    }
+  }
+
+  const logosObj = rawData.logos?.logos || {};
+  const logoEntries = Object.entries(logosObj);
+  if (logoEntries.length > 0) {
+    categoriesList.push({ id: 'logos', name: 'Logos' });
+    for (const [logoKey, logo] of logoEntries) {
+      let kebab = logo?.slug || logoKey;
+      if (seenKebab.has(kebab)) kebab = `${kebab}-logo`;
+      if (seenKebab.has(kebab)) continue;
+      seenKebab.add(kebab);
+
+      const weights = {};
+      if (logo?.weights?.Outline?.code) {
+        weights.Outline = logo.weights.Outline.code.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+      }
+      if (logo?.weights?.Filled?.code) {
+        weights.Filled = logo.weights.Filled.code.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+      }
+
+      if (Object.keys(weights).length > 0) {
+        const desc = Array.isArray(logo.description) ? [...logo.description] : [];
+        if (logo.name) desc.push(String(logo.name).toLowerCase());
+        desc.push('logo', 'brand');
+        compactData[kebab] = {
+          category: 'logos',
+          weights: weights,
+          description: [...new Set(desc)]
+        };
       }
     }
   }

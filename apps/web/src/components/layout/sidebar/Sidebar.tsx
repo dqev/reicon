@@ -1,8 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
 import { subscribeIcons } from '@/utils/iconDataLoader';
 import { loadIconData } from '@/lib/icon-data';
 import './sidebar.css';
+
+const SIDEBAR_EXPANDED_KEY = 'reicon_sidebar_expanded';
+const SIDEBAR_SCROLL_KEY = 'reicon_sidebar_scroll';
 
 interface SidebarProps {
   activeSet: string;
@@ -44,12 +47,12 @@ const DEFAULT_UI_CATEGORIES = [
   'it',
   'like',
   'list',
+  'logos',
   'map',
   'medicine',
   'messages',
   'money',
   'nature',
-  'newicons',
   'notes',
   'notifications',
   'parts',
@@ -62,6 +65,7 @@ const DEFAULT_UI_CATEGORIES = [
   'text-formatting',
   'time',
   'tools',
+  'transport',
   'ui',
   'users',
   'video',
@@ -97,7 +101,7 @@ interface SizeOptionItem {
 }
 
 const SIZE_OPTIONS_LIST: SizeOptionItem[] = [
-  { id: 'all', label: 'All', value: '40' },
+  { id: 'all', label: 'All', value: 'all' },
   { id: '24', label: '24px', value: '24' },
   { id: '32', label: '32px', value: '32' },
   { id: '40', label: '40px', value: '40' },
@@ -105,7 +109,7 @@ const SIZE_OPTIONS_LIST: SizeOptionItem[] = [
 ];
 
 const FLAG_SIZE_OPTIONS_LIST: SizeOptionItem[] = [
-  { id: 'all', label: 'All', value: '40' },
+  { id: 'all', label: 'All', value: 'all' },
   { id: '32', label: '32px', value: '32' },
   { id: '40', label: '40px', value: '40' },
   { id: '48', label: '48px', value: '48' },
@@ -141,29 +145,101 @@ function Sidebar({
 }: SidebarProps) {
   const [uiCategories, setUiCategories] = useState<string[]>(DEFAULT_UI_CATEGORIES);
   const [expandedSets, setExpandedSets] = useState<Record<string, boolean>>(() => {
+    try {
+      const saved = sessionStorage.getItem(SIDEBAR_EXPANDED_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {}
     if (glassRoute || activeSet === 'glass') {
       return { glass: true };
     }
     return { ui: true };
   });
   const [isColorPickerOpen, setIsColorPickerOpen] = useState(false);
+  const [hexInput, setHexInput] = useState(activeColor || '#9B8AFB');
+  const desktopScrollRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
-    if (glassRoute || activeSet === 'glass') {
-      setExpandedSets((prev) => (prev.glass ? prev : { ...prev, glass: true }));
-    } else if (activeSet === 'ui' || activeSet === 'all' || uiCategories.includes(activeSet)) {
-      setExpandedSets((prev) => (prev.ui ? prev : { ...prev, ui: true }));
+    setHexInput(activeColor || '#9B8AFB');
+  }, [activeColor]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(SIDEBAR_EXPANDED_KEY, JSON.stringify(expandedSets));
+    } catch {}
+  }, [expandedSets]);
+
+  const currentGroup: 'ui' | 'glass' | 'other' =
+    glassRoute || activeSet === 'glass'
+      ? 'glass'
+      : activeSet === 'ui' || activeSet === 'all' || uiCategories.includes(activeSet)
+      ? 'ui'
+      : 'other';
+  const prevGroupRef = useRef(currentGroup);
+
+  useEffect(() => {
+    if (prevGroupRef.current !== currentGroup) {
+      prevGroupRef.current = currentGroup;
+      if (currentGroup === 'glass') {
+        setExpandedSets((prev) => (prev.glass ? prev : { ...prev, glass: true }));
+      } else if (currentGroup === 'ui') {
+        setExpandedSets((prev) => (prev.ui ? prev : { ...prev, ui: true }));
+      }
     }
-  }, [activeSet, glassRoute, uiCategories]);
+  }, [currentGroup]);
+
+  // Restore desktop sidebar scroll position on mount
+  useEffect(() => {
+    const el = desktopScrollRef.current;
+    if (!el) return;
+    try {
+      const saved = sessionStorage.getItem(SIDEBAR_SCROLL_KEY);
+      if (saved) {
+        const parsed = parseInt(saved, 10);
+        if (!Number.isNaN(parsed) && parsed > 0) {
+          el.scrollTop = parsed;
+        }
+      }
+    } catch {}
+  }, []);
+
+  // Mobile drawer Escape key & body scroll lock
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCloseRef.current?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
+  // Close color picker popover on Escape
+  useEffect(() => {
+    if (!isColorPickerOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsColorPickerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isColorPickerOpen]);
 
   const isFlagsSet = activeSet === 'flags';
   const sizeOptions = isFlagsSet ? FLAG_SIZE_OPTIONS_LIST : SIZE_OPTIONS_LIST;
-
-  const [selectedSizeId, setSelectedSizeId] = useState<string>(() => {
-    const list = activeSet === 'flags' ? FLAG_SIZE_OPTIONS_LIST : SIZE_OPTIONS_LIST;
-    const found = list.find((s) => s.value === activeSize && s.id !== 'all');
-    return found ? found.id : 'all';
-  });
+  const resolvedSizeId = sizeOptions.some((s) => s.id === activeSize) ? activeSize : 'all';
 
   useEffect(() => {
     function loadCategories() {
@@ -189,25 +265,6 @@ function Sidebar({
     return () => unsub();
   }, []);
 
-  useEffect(() => {
-    // Reset to the list default when the current selection isn't in it
-    // (e.g. switching to/from the flags page).
-    if (!sizeOptions.some((s) => s.id === selectedSizeId)) {
-      setSelectedSizeId('all');
-      const fallback = sizeOptions.find((s) => s.id === 'all');
-      if (fallback && activeSize !== fallback.value) {
-        onSizeChange(fallback.value);
-      }
-      return;
-    }
-    if (activeSize && selectedSizeId !== 'all') {
-      const match = sizeOptions.find((s) => s.value === activeSize && s.id !== 'all');
-      if (match && match.id !== selectedSizeId) {
-        setSelectedSizeId(match.id);
-      }
-    }
-  }, [activeSize, selectedSizeId, sizeOptions, onSizeChange]);
-
   const toggleExpand = (setId: string) => {
     setExpandedSets((prev) => ({
       ...prev,
@@ -217,10 +274,6 @@ function Sidebar({
 
   const handleSetClick = (set: SetDefinition) => {
     if (set.expandable) {
-      setExpandedSets((prev) => ({
-        ...prev,
-        [set.id]: !prev[set.id],
-      }));
       const source = set.id === 'glass' ? 'glass' : 'ui';
       onSetChange(set.id === 'ui' ? 'all' : 'glass', source);
     } else {
@@ -240,8 +293,13 @@ function Sidebar({
   };
 
   const handleSizeSelect = (item: SizeOptionItem) => {
-    setSelectedSizeId(item.id);
-    onSizeChange(item.value);
+    onSizeChange(item.id);
+  };
+
+  const handleDesktopSidebarScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    try {
+      sessionStorage.setItem(SIDEBAR_SCROLL_KEY, String(e.currentTarget.scrollTop));
+    } catch {}
   };
 
   // Reusable subcomponents for scrollable sets and fixed tools
@@ -254,40 +312,51 @@ function Sidebar({
 
           return (
             <div key={set.id} className="flex flex-col">
-              <button
-                type="button"
-                onClick={() => handleSetClick(set)}
-                className={`sidebar-set-btn ${isSelected ? 'active' : ''}`}
-              >
+              <div className={`sidebar-set-btn ${isSelected ? 'active' : ''}`}>
                 {/* Expand / Collapse Icon or Spacer */}
                 {set.expandable ? (
-                  <span
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleExpand(set.id);
-                    }}
-                    className={`w-5 h-5 flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(set.id)}
+                    aria-expanded={isExpanded}
+                    aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${set.label}`}
+                    className={`w-5 h-5 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 p-0 transition-colors ${
                       isExpanded || isSelected ? 'text-white' : 'text-[#8f8f8f] hover:text-white'
                     }`}
                     title={isExpanded ? 'Collapse' : 'Expand'}
                   >
-                    <re-icon
-                      icon="chevron-down"
-                      size="12"
-                      color="currentColor"
-                      className="sidebar-chevron-icon"
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
                       style={{
                         transform: isExpanded ? 'none' : 'rotate(-90deg)',
                         transition: 'transform 150ms ease',
                       }}
-                    />
-                  </span>
+                    >
+                      <path
+                        d="M3 4.5L6 7.5L9 4.5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
                 ) : (
                   <span className="w-5 h-5 shrink-0" aria-hidden="true" />
                 )}
 
-                <span className="text-[13px] leading-tight truncate">{set.label}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => handleSetClick(set)}
+                  className="flex-1 min-w-0 self-stretch flex items-center text-left text-[13px] leading-tight truncate bg-transparent border-0 p-0 text-inherit font-inherit cursor-pointer"
+                >
+                  <span className="truncate">{set.label}</span>
+                </button>
+              </div>
 
               {/* Subcategories (Indented Accordion Content - Accent text only, NO background card) */}
               {set.expandable && isExpanded && (
@@ -491,14 +560,35 @@ function Sidebar({
                   <span className="text-[10px] text-white/40 font-mono">HEX</span>
                   <input
                     type="text"
-                    value={activeColor || '#9B8AFB'}
+                    value={hexInput}
                     aria-label="Hex color"
                     onChange={(e) => {
-                      const val = e.target.value;
-                      if (val.startsWith('#')) {
-                        if (val.length <= 7) onColorChange?.(val);
+                      const raw = e.target.value;
+                      const cleaned = raw.replace(/[^#0-9a-fA-F]/g, '');
+                      const withHash = cleaned.startsWith('#') ? cleaned : `#${cleaned}`;
+                      const clamped = withHash.slice(0, 7);
+                      setHexInput(clamped);
+                      if (/^#[0-9a-fA-F]{6}$/.test(clamped)) {
+                        onColorChange?.(clamped.toUpperCase());
+                      }
+                    }}
+                    onBlur={() => {
+                      if (/^#[0-9a-fA-F]{6}$/.test(hexInput)) {
+                        const upper = hexInput.toUpperCase();
+                        setHexInput(upper);
+                        onColorChange?.(upper);
+                      } else if (/^#[0-9a-fA-F]{3}$/.test(hexInput)) {
+                        const [, r, g, b] = hexInput;
+                        const expanded = `#${r}${r}${g}${g}${b}${b}`.toUpperCase();
+                        setHexInput(expanded);
+                        onColorChange?.(expanded);
                       } else {
-                        if (val.length <= 6) onColorChange?.('#' + val);
+                        setHexInput(activeColor || '#9B8AFB');
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.currentTarget.blur();
                       }
                     }}
                     className="w-full bg-[#121212] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-mono text-white text-center focus:outline-none focus:border-[#9B8AFB]/60 uppercase"
@@ -514,7 +604,7 @@ function Sidebar({
       <div className="flex flex-col">
         <div className="sidebar-tool-card">
           {sizeOptions.map((item) => {
-            const isChecked = selectedSizeId === item.id;
+            const isChecked = resolvedSizeId === item.id;
             return (
               <button
                 key={item.id}
@@ -560,7 +650,11 @@ function Sidebar({
         className={`hidden lg:flex flex-col ${collapsed ? 'is-collapsed' : ''}`}
         data-lenis-prevent
       >
-        <div className="sidebar-scrollable-sets">
+        <div
+          ref={desktopScrollRef}
+          onScroll={handleDesktopSidebarScroll}
+          className="sidebar-scrollable-sets"
+        >
           {renderSetsList()}
         </div>
 
@@ -583,16 +677,27 @@ function Sidebar({
           </span>
           {onClose && (
             <button
+              type="button"
               onClick={onClose}
               className="reicon-sidebar-close"
               aria-label="Close sidebar"
             >
-              <re-icon
-                icon="x"
-                size="16"
-                color="currentColor"
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
                 style={{ color: 'var(--text-muted)' }}
-              />
+              >
+                <path
+                  d="M12 4L4 12M4 4L12 12"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
           )}
         </div>

@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,11 +22,8 @@ object PuzzlePiece {
                 addPath(
                     pathData = addPathNodes("M 19.6666 11 c 0.496 0 0.9547 0.1573 1.3333 0.4227 v -3.0893 c 0 -1.472 -1.1933 -2.6667 -2.6667 -2.6667 h -3.0893 c 0.264 -0.3787 0.4227 -0.836 0.4227 -1.3333 0 -1.2893 -1.0453 -2.3333 -2.3333 -2.3333 s -2.3333 1.044 -2.3333 2.3333 c 0 0.4973 0.1573 0.9547 0.4227 1.3333 h -3.0893 c -1.4733 0 -2.6667 1.1947 -2.6667 2.6667 v 3.0893 c -0.3787 -0.264 -0.8373 -0.4227 -1.3333 -0.4227 -1.288 0 -2.3333 1.044 -2.3333 2.3333 s 1.0453 2.3333 2.3333 2.3333 c 0.496 0 0.9547 -0.1573 1.3333 -0.4227 v 3.0893 c 0 1.472 1.1933 2.6667 2.6667 2.6667 h 3.0893 c -0.264 -0.3787 -0.4227 -0.836 -0.4227 -1.3333 0 -1.2893 1.0453 -2.3333 2.3333 -2.3333 s 2.3333 1.044 2.3333 2.3333 c 0 0.4973 -0.1573 0.9547 -0.4227 1.3333 h 3.0893 c 1.4733 0 2.6667 -1.1947 2.6667 -2.6667 v -3.0893 c -0.3787 0.264 -0.8373 0.4227 -1.3333 0.4227 -1.288 0 -2.3333 -1.044 -2.3333 -2.3333 s 1.0453 -2.3333 2.3333 -2.3333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

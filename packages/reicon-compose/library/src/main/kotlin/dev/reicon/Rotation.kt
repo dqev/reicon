@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,29 +22,20 @@ object Rotation {
                 addPath(
                     pathData = addPathNodes("M9.6667,12a2.3333,2.3333 0 1,0 4.6666,0a2.3333,2.3333 0 1,0 -4.6666,0"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("m 14.0033 21.4011 c -0.6248 0.3875 -1.2992 0.5988 -2.0033 0.5988 -3.2373 0 -5.8627 -4.4773 -5.8627 -10 S 8.7626 2 12 2 s 5.8627 4.4773 5.8627 10 c 0 1.8453 -0.2933 3.5747 -0.804 5.0573"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("m 11.4313 6.1479 c 0.1884 -0.0061 0.3781 -0.0092 0.5687 -0.0092 5.5227 0 10 2.624 10 5.8627 s -4.4773 5.8627 -10 5.8627 -10 -2.6267 -10 -5.864 c 0 -2.156 1.9853 -4.04 4.9427 -5.0587"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

@@ -1,6 +1,6 @@
 {
   "name": "reicon-react-native",
-  "version": "1.0.104",
+  "version": "1.1.0",
   "type": "module",
   "description": "React Native icon components for Reicon.",
   "scripts": {

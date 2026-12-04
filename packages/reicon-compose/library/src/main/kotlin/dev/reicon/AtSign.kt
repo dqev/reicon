@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object AtSign {
                 addPath(
                     pathData = addPathNodes("M8,11.8333a3.8333,4.1667 0 1,0 7.6666,0a3.8333,4.1667 0 1,0 -7.6666,0"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 15.6666 7.6666 v 6.9106 c 0 2.072 3.1147 2.4293 4.7627 -0.372 1.3973 -2.3707 1.0547 -5.9867 -0.6907 -8.3653 -2.568 -3.5027 -8.5053 -4.812 -12.8173 -1.9173 -3.964 2.6613 -5.3747 8.044 -3.1853 12.3946 2.1667 4.3053 7.2533 6.392 11.8573 4.8347"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

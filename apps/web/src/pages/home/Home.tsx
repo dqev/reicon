@@ -4,7 +4,6 @@ import Hero from './Hero';
 import Playground from './Playground';
 import HowItWorks from './HowItWorks';
 import Testimonials from './Testimonials';
-import SponsoredBy from './SponsoredBy';
 import FAQ from './FAQ';
 import FrameworksMarquee from './FrameworksMarquee';
 
@@ -81,8 +80,6 @@ export default function HomePage() {
       <Playground />
 
       <Testimonials />
-
-      <SponsoredBy />
 
       <FAQ />
 

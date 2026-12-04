@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,38 +22,26 @@ object GlobePointer {
                 addPath(
                     pathData = addPathNodes("M 12.5652 21.589 C 12.1617 21.6402 11.7505 21.6666 11.3333 21.6666 C 5.9947 21.6666 1.6667 17.3386 1.6667 12 C 1.6667 6.6613 5.9947 2.3333 11.3333 2.3333 C 16.672 2.3333 20.9999 6.6613 20.9999 12 C 20.9999 12.1168 20.9979 12.233 20.9938 12.3488"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 14.8346 14.3573 L 22.7546 17.2506 C 23.0879 17.372 23.0786 17.848 22.7399 17.956 L 19.1146 19.116 L 17.9546 22.7413 C 17.8466 23.0799 17.3706 23.0893 17.2493 22.7559 L 14.356 14.836 C 14.2466 14.5386 14.536 14.2493 14.8346 14.3573 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 20.9999 12 C 20.9999 9.7906 16.672 8 11.3333 8 C 5.9947 8 1.6667 9.7906 1.6667 12 C 1.6667 14.0957 5.5633 15.8157 10.5239 15.9862"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 15.2773 10.3769 C 14.9578 5.8113 13.3134 2.3333 11.3333 2.3333 C 9.124 2.3333 7.3333 6.6613 7.3333 12 C 7.3333 17.3386 9.124 21.6666 11.3333 21.6666"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

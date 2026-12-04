@@ -13,7 +13,7 @@
   z-index: 30;
   background-color: var(--bg-base);
   flex-shrink: 0;
-  overflow: hidden;
+  overflow: visible;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.3s ease, padding 0.3s ease;
 }
 #nd-sidebar.is-collapsed {
@@ -63,13 +63,6 @@
   color: #8f8f8f;
   padding: 0 0.35rem 0.5rem 0.35rem;
   user-select: none;
-}
-
-/* Sets expand chevron: plain re-icon, no pill behind it.
- * The icon renders in shadow DOM, so stroke width is pinned via the
- * --ri-stroke-width custom property (inherited through shadow roots). */
-.sidebar-chevron-icon {
-  --ri-stroke-width: 1.5;
 }
 
 /* ─── Clay-styled Active Set Button matching website hero buttons ─── */

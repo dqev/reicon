@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,11 +22,8 @@ object BoltLightning {
                 addPath(
                     pathData = addPathNodes("M 9.6666 21.6666 l 2.6667 -9.3333 H 5.9547 c -0.464 0 -0.7853 -0.4613 -0.6253 -0.896 L 8.5066 2.7707 c 0.096 -0.2627 0.3467 -0.4373 0.6253 -0.4373 h 5.56 c 0.4693 0 0.7907 0.4707 0.6213 0.908 l -1.98 5.092 h 5 c 0.5493 0 0.8627 0.6267 0.5333 1.0667 l -9.2 12.2666 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

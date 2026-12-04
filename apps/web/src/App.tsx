@@ -32,14 +32,15 @@ const LicensePage = lazyWithRetry(() => import('./pages/license/LicensePage'));
 const BrandPage = lazyWithRetry(() => import('./pages/brand/BrandPage'));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const navType = useNavigationType();
 
   useEffect(() => {
-    if (navType !== 'POP') {
+    const restoreScroll = Boolean((state as { restoreScroll?: boolean } | null)?.restoreScroll);
+    if (navType !== 'POP' && !restoreScroll) {
       window.scrollTo(0, 0);
     }
-  }, [pathname, navType]);
+  }, [pathname, navType, state]);
 
   return null;
 }

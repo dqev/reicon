@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,56 +22,38 @@ object Cryptography {
                 addPath(
                     pathData = addPathNodes("M 11 10.3333 C 12.1045 10.3333 13 9.4373 13 8.3333 C 13 7.2293 12.1045 6.3333 11 6.3333 C 9.8954 6.3333 9 7.2293 9 8.3333 C 9 9.4373 9.8954 10.3333 11 10.3333 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 5 19 L 6.7226 16.9666 C 6.9026 16.7333 7 16.4466 7 16.152 V 12.5826 C 7 12.2106 7.1546 11.856 7.428 11.604 L 9.5145 9.6721"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 8.2721 20.9999 H 15.1757 C 15.5293 20.9999 15.8685 20.8594 16.1185 20.6094 L 20.6095 16.1184 C 20.8595 15.8684 21.0001 15.5292 21.0001 15.1756 V 8.272"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 15.7278 3 H 8.8243 C 8.4707 3 8.1315 3.1405 7.8815 3.3905 L 3.3904 7.8816 C 3.1404 8.1316 2.9999 8.4708 2.9999 8.8244 V 15.728"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 13 13.6666 C 11.8954 13.6666 11 14.5626 11 15.6666 C 11 16.7706 11.8954 17.6666 13 17.6666 C 14.1045 17.6666 15 16.7706 15 15.6666 C 15 14.5626 14.1045 13.6666 13 13.6666 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M 19 5 L 17.2773 7.0333 C 17.0973 7.2666 17 7.5533 17 7.848 V 11.4173 C 17 11.7893 16.8453 12.144 16.572 12.396 L 14.4854 14.3278"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!

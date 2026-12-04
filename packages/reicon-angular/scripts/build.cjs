@@ -35,7 +35,14 @@ function toPascalCase(value) {
 
 function stripSvgWrapper(code) {
   if (!code) return '';
-  return code.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+  const openMatch = code.match(/^<svg([^>]*)>/i);
+  const fillMatch = openMatch && openMatch[1].match(/\bfill="([^"]+)"/i);
+  const outerFill = fillMatch ? fillMatch[1].trim() : null;
+  let inner = code.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+  if (outerFill && outerFill.toLowerCase() !== 'none') {
+    inner = `<g fill="${outerFill}">${inner}</g>`;
+  }
+  return inner;
 }
 
 function rewriteColors(svg) {
@@ -46,34 +53,57 @@ function collectIcons() {
   const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
   const tags = fs.existsSync(TAGS_PATH) ? JSON.parse(fs.readFileSync(TAGS_PATH, 'utf8')) : {};
   const icons = [];
+  const seenKebab = new Set();
   const usedNames = new Set(RESERVED_EXPORT_NAMES);
 
-  for (const [category, categoryData] of Object.entries(data.categories || {})) {
-    for (const [kebab, icon] of Object.entries(categoryData.icons || {})) {
-      let pascal = toPascalCase(kebab);
-      if (usedNames.has(pascal.toLowerCase())) {
-        pascal += toPascalCase(category);
-      }
-      usedNames.add(pascal.toLowerCase());
+  function collectEntry(category, rawKey, icon, isLogo = false) {
+    let kebab = rawKey;
+    if (isLogo && seenKebab.has(kebab)) {
+      kebab = `${kebab}-logo`;
+    }
+    if (seenKebab.has(kebab)) return;
+    seenKebab.add(kebab);
 
-      const weights = {};
-      for (const [weightName, weightData] of Object.entries(icon.weights || {})) {
-        const key = WEIGHT_KEYS[weightName];
-        if (key && weightData.code) {
-          weights[key] = rewriteColors(stripSvgWrapper(weightData.code));
-        }
-      }
+    let pascal = toPascalCase(kebab);
+    if (usedNames.has(pascal.toLowerCase())) {
+      pascal += toPascalCase(category);
+    }
+    usedNames.add(pascal.toLowerCase());
 
-      if (Object.keys(weights).length > 0) {
-        icons.push({
-          kebab,
-          pascal,
-          category,
-          weights,
-          tags: tags[kebab] || icon.description || [],
-        });
+    const weights = {};
+    for (const [weightName, weightData] of Object.entries(icon.weights || {})) {
+      const key = WEIGHT_KEYS[weightName];
+      if (key && weightData.code) {
+        weights[key] = rewriteColors(stripSvgWrapper(weightData.code));
       }
     }
+
+    if (Object.keys(weights).length > 0) {
+      icons.push({
+        kebab,
+        pascal,
+        category,
+        weights,
+        tags: tags[kebab] || icon.description || [],
+      });
+    }
+  }
+
+  const iconCats = data.icons?.categories || data.categories || {};
+  for (const [category, categoryData] of Object.entries(iconCats)) {
+    const iconsObj =
+      categoryData && typeof categoryData === 'object' && categoryData.icons
+        ? categoryData.icons
+        : categoryData;
+    if (!iconsObj || typeof iconsObj !== 'object') continue;
+    for (const [kebab, icon] of Object.entries(iconsObj)) {
+      collectEntry(category, kebab, icon, false);
+    }
+  }
+
+  const logosObj = data.logos?.logos || {};
+  for (const [logoKey, logo] of Object.entries(logosObj)) {
+    collectEntry('logos', logo?.slug || logoKey, logo, true);
   }
 
   icons.sort((a, b) => a.pascal.localeCompare(b.pascal));

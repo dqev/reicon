@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -22,31 +20,22 @@ object Wallet2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M 3 8.6666 C 3 6.356 4.6653 4.3826 6.9426 3.9933 L 15.692 2.5 C 16.2706 2.4013 16.8466 2.6933 17.1093 3.2186"),
+                    pathData = addPathNodes("M13 9H7"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
-                    pathData = addPathNodes("M 20.9999 15.6666 V 17.6666 C 20.9999 19.14 19.8066 20.3333 18.3333 20.3333 H 5.6667 C 4.1933 20.3333 3 19.14 3 17.6666 V 9 C 3 7.5266 4.1933 6.3333 5.6667 6.3333 H 18.3333 C 19.8066 6.3333 20.9999 7.5266 20.9999 9 V 11"),
+                    pathData = addPathNodes("M22 10.9699V13.03C22 13.58 21.56 14.0299 21 14.0499H19.0399C17.9599 14.0499 16.97 13.2599 16.88 12.1799C16.82 11.5499 17.0599 10.9599 17.4799 10.5499C17.8499 10.1699 18.36 9.94995 18.92 9.94995H21C21.56 9.96995 22 10.4199 22 10.9699Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
-                    pathData = addPathNodes("M 20.9999 15.6666 H 17.3333 C 16.0453 15.6666 15 14.6213 15 13.3333 C 15 12.044 16.0453 11 17.3333 11 H 20.9999 C 21.7359 11 22.3333 11.5973 22.3333 12.3333 V 14.3333 C 22.3333 15.0693 21.7359 15.6666 20.9999 15.6666 Z"),
+                    pathData = addPathNodes("M17.48 10.55C17.06 10.96 16.82 11.55 16.88 12.18C16.97 13.26 17.96 14.05 19.04 14.05H21V15.5C21 18.5 19 20.5 16 20.5H7C4 20.5 2 18.5 2 15.5V8.5C2 5.78 3.64 3.88 6.19 3.56C6.45 3.52 6.72 3.5 7 3.5H16C16.26 3.5 16.51 3.50999 16.75 3.54999C19.33 3.84999 21 5.76 21 8.5V9.95001H18.92C18.36 9.95001 17.85 10.17 17.48 10.55Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!
@@ -65,19 +54,13 @@ object Wallet2 {
                 viewportHeight = 24f
             ).apply {
                 addPath(
-                    pathData = addPathNodes("M 15.8602 3.4857 C 16.0045 3.4612 16.149 3.5343 16.2149 3.6658 L 15.8602 3.4857 Z M 15.8602 3.4857 L 7.1112 4.979 C 7.1111 4.979 7.1112 4.979 7.1112 4.979 C 5.3141 5.2863 4 6.8435 4 8.6666 C 4 9.2189 3.5523 9.6666 3 9.6666 C 2.4477 9.6666 2 9.2189 2 8.6666 C 2 5.8685 4.0167 3.479 6.7741 3.0076 L 15.5237 1.5142 C 16.5366 1.3415 17.5442 1.8524 18.0037 2.7714 C 18.2508 3.2654 18.0505 3.8661 17.5565 4.1131 C 17.0625 4.36 16.4618 4.1598 16.2149 3.6658"),
-                    pathFillType = PathFillType.EvenOdd,
-                    fill = SolidColor(Color.Black),
-                    stroke = null
-                )
-                addPath(
-                    pathData = addPathNodes("M 21.9999 15.3333 H 18.6666 C 17.5626 15.3333 16.6666 14.4373 16.6666 13.3333 C 16.6666 12.2293 17.5626 11.3333 18.6666 11.3333 H 21.9999 C 22.7359 11.3333 23.3333 11.9306 23.3333 12.6666 V 14 C 23.3333 14.736 22.7359 15.3333 21.9999 15.3333 Z"),
+                    pathData = addPathNodes("M22.0002 10.9692V13.0292C22.0002 13.5792 21.5602 14.0292 21.0002 14.0492H19.0402C17.9602 14.0492 16.9702 13.2592 16.8802 12.1792C16.8202 11.5492 17.0602 10.9592 17.4802 10.5492C17.8502 10.1692 18.3602 9.94922 18.9202 9.94922H21.0002C21.5602 9.96922 22.0002 10.4192 22.0002 10.9692Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
                     stroke = null
                 )
                 addPath(
-                    pathData = addPathNodes("M 21.9999 17.3333 H 18.6666 C 16.4581 17.3333 14.6666 15.5418 14.6666 13.3333 C 14.6666 11.1247 16.4581 9.3333 18.6666 9.3333 H 21.9999 V 9 C 21.9999 6.9773 20.3559 5.3333 18.3333 5.3333 H 5.6667 C 3.644 5.3333 2 6.9773 2 9 V 17.6666 C 2 19.6893 3.644 21.3333 5.6667 21.3333 H 18.3333 C 20.3559 21.3333 21.9999 19.6893 21.9999 17.6666 V 17.3333 Z"),
+                    pathData = addPathNodes("M20.47 15.55H19.04C17.14 15.55 15.54 14.12 15.38 12.3C15.29 11.26 15.67 10.22 16.43 9.48C17.07 8.82 17.96 8.45 18.92 8.45H20.47C20.76 8.45 21 8.21 20.97 7.92C20.75 5.49 19.14 3.83 16.75 3.55C16.51 3.51 16.26 3.5 16 3.5H7C6.72 3.5 6.45 3.52 6.19 3.56C3.64 3.88 2 5.78 2 8.5V15.5C2 18.26 4.24 20.5 7 20.5H16C18.8 20.5 20.73 18.75 20.97 16.08C21 15.79 20.76 15.55 20.47 15.55ZM13 9.75H7C6.59 9.75 6.25 9.41 6.25 9C6.25 8.59 6.59 8.25 7 8.25H13C13.41 8.25 13.75 8.59 13.75 9C13.75 9.41 13.41 9.75 13 9.75Z"),
                     pathFillType = PathFillType.NonZero,
                     fill = SolidColor(Color.Black),
                     stroke = null

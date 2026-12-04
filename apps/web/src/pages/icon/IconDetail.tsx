@@ -25,17 +25,19 @@ export default function IconDetail() {
 
   const backUrl = (() => {
     try {
-      return sessionStorage.getItem('reicon_last_icons_url') || '/icons';
-    } catch {
-      return '/icons';
-    }
+      const saved = sessionStorage.getItem('reicon_last_icons_url');
+      if (saved && (saved === '/icons' || saved.startsWith('/icons?'))) {
+        return saved;
+      }
+    } catch {}
+    return '/icons';
   })();
 
   const handleBack = () => {
     if (window.history.state && window.history.state.idx > 0) {
       navigate(-1);
     } else {
-      navigate(backUrl);
+      navigate(backUrl, { state: { restoreScroll: true } });
     }
   };
 
@@ -72,7 +74,7 @@ export default function IconDetail() {
             </button>
 
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-mono text-white/40 min-w-0">
-              <Link to={backUrl} className="hover:text-white/70 transition-colors shrink-0">icon</Link>
+              <Link to={backUrl} state={{ restoreScroll: true }} className="hover:text-white/70 transition-colors shrink-0">icon</Link>
               <span className="text-white/20 shrink-0" aria-hidden="true">/</span>
               <span className="text-white/90 font-medium truncate" aria-current="page">{name}</span>
             </nav>

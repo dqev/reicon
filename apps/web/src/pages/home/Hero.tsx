@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import ClayButton from '@/components/ui/Button';
-import HeroIsometric from './HeroIsometric';
 import { formatCount, useNpmDownloads } from '@/hooks/useNpmDownloads';
 import promptMarkdown from '@/docs/PROMPT.md?raw';
 
@@ -43,65 +42,48 @@ export default function Hero(_props: Props = {}) {
 
   return (
     <section className="hero-section relative w-full flex flex-col items-center px-4 sm:px-6">
-      {/* Precision Drafting Canvas background */}
-      <div className="hero-blueprint-grid" aria-hidden="true" />
-      <div className="hero-vector-stage-bg" aria-hidden="true">
-        <div className="vector-ring-1" />
-        <div className="vector-ring-2" />
-      </div>
-
       <div className="w-full max-w-[1160px] mx-auto flex flex-col flex-1 relative z-[1]">
         {/* Flex-1 wrapper: centers hero content in available space */}
-        <div className="flex-1 flex flex-col justify-center pt-4 pb-8">
-          {/* Main 2-column hero: Left text/actions, Right isometric illustration */}
-          <div className="w-full grid grid-cols-1 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] gap-8 md:gap-6 items-center">
-            {/* Left Column */}
-            <div className="hero-left-col order-2 md:order-1 flex flex-col items-center md:items-start text-center md:text-left">
-              {/* Top hero badge */}
-              <div className="hero-badge flex items-center justify-center gap-1.5 leading-none font-sans font-normal text-[13px] self-center md:self-start">
-                <span className="leading-none font-sans font-normal tabular-nums">
-                  {total === null ? 'npm downloads' : `${formatCount(total)} downloads`}
-                </span>
-              </div>
-
-              {/* Main title */}
-              <h1 className="hero-title">
-                The icon library designers actually want.
-              </h1>
-
-              {/* Subtitle */}
-              <p className="hero-subtitle">
-                Free, open-source SVG icons. 2,700+ pixel-perfect icons in Outline and Filled, built for designers and developers.
-              </p>
-
-              {/* Primary & Secondary skill CTA row - simple & clean */}
-              <div className="skill-cta-row">
-                <ClayButton to="/icons" variant="primary" className="skill-btn skill-btn--primary">
-                  <span>Browse</span>
-                </ClayButton>
-
-                <ClayButton to="/docs" variant="secondary" className="skill-btn skill-btn--secondary">
-                  <span>Get Started</span>
-                </ClayButton>
-
-                <button
-                  type="button"
-                  onClick={copyPrompt}
-                  className="clay-btn clay-primary skill-btn skill-btn--primary"
-                  aria-label="Copy prompt"
-                >
-                  <span className="prompt-copy-label">
-                    <span className={copied ? 'prompt-copy-hidden' : undefined}>Prompt</span>
-                    <span className={copied ? undefined : 'prompt-copy-hidden'}>Copied!</span>
-                  </span>
-                </button>
-              </div>
+        <div className="flex-1 flex flex-col items-center justify-center py-10 sm:py-14">
+          <div className="w-full max-w-[820px] mx-auto flex flex-col items-center text-center">
+            {/* Top hero badge */}
+            <div className="hero-badge flex items-center justify-center gap-1.5 leading-none font-sans font-normal text-[13px] self-center">
+              <span className="leading-none font-sans font-normal tabular-nums">
+                {total === null ? 'npm downloads' : `${formatCount(total)} downloads`}
+              </span>
             </div>
 
-            {/* Right Column: Isometric Illustration */}
-            <div className="w-full order-1 md:order-2 flex items-center justify-center lg:justify-end relative">
-              <div className="hero-isometric-glow" aria-hidden="true" />
-              <HeroIsometric />
+            {/* Main title */}
+            <h1 className="home-hero-title">
+              The icon library designers actually want.
+            </h1>
+
+            {/* Subtitle */}
+            <p className="home-hero-subtitle">
+              Free, open-source SVG icons. 2,700+ pixel-perfect icons in Outline and Filled, built for designers and developers.
+            </p>
+
+            {/* Primary & Secondary skill CTA row */}
+            <div className="skill-cta-row justify-center">
+              <ClayButton to="/icons" variant="primary" className="skill-btn skill-btn--primary">
+                <span>Browse</span>
+              </ClayButton>
+
+              <ClayButton to="/docs" variant="secondary" className="skill-btn skill-btn--secondary">
+                <span>Get Started</span>
+              </ClayButton>
+
+              <button
+                type="button"
+                onClick={copyPrompt}
+                className="clay-btn clay-primary skill-btn skill-btn--primary"
+                aria-label="Copy prompt"
+              >
+                <span className="prompt-copy-label">
+                  <span className={copied ? 'prompt-copy-hidden' : undefined}>Prompt</span>
+                  <span className={copied ? undefined : 'prompt-copy-hidden'}>Copied!</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>{/* end flex-1 centering wrapper */}

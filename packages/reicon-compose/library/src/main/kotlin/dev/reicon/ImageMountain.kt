@@ -4,8 +4,6 @@ package dev.reicon
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
@@ -24,20 +22,14 @@ object ImageMountain {
                 addPath(
                     pathData = addPathNodes("M 21.7719 16.8773 l -5.6973 -7.7493 c -0.5333 -0.724 -1.616 -0.724 -2.148 0 l -4.4253 6.0187 -1.9253 -2.6187 c -0.5333 -0.7253 -1.616 -0.7253 -2.148 0 l -3.1973 4.3493 c -0.648 0.88 -0.0187 2.1227 1.0747 2.1227 H 20.6973 c 1.0933 0 1.7213 -1.2427 1.0747 -2.1227 Z"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
                 addPath(
                     pathData = addPathNodes("M5,5.3333a2.3333,2.3333 0 1,0 4.6666,0a2.3333,2.3333 0 1,0 -4.6666,0"),
                     pathFillType = PathFillType.NonZero,
-                    fill = null,
-                    stroke = SolidColor(Color.Black),
-                    strokeLineWidth = 1.5f,
-                    strokeLineCap = StrokeCap.Round,
-                    strokeLineJoin = StrokeJoin.Round
+                    fill = SolidColor(Color.Black),
+                    stroke = null
                 )
             }.build()
             return _outline!!
