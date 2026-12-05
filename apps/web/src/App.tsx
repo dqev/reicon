@@ -24,7 +24,6 @@ const BlogPage = lazyWithRetry(() => import('./pages/blog/BlogPage'));
 const BlogPostPage = lazyWithRetry(() => import('./pages/blog/BlogPostPage'));
 const FaqPage = lazyWithRetry(() => import('./pages/faq/FaqPage'));
 const SponsorPage = lazyWithRetry(() => import('./pages/sponsor/SponsorPage'));
-const NoticePage = lazyWithRetry(() => import('./pages/notice/NoticePage'));
 const NotFound = lazyWithRetry(() => import('./pages/not-found/NotFound'));
 const Terms = lazyWithRetry(() => import('./pages/terms/Terms'));
 const Privacy = lazyWithRetry(() => import('./pages/privacy/Privacy'));
@@ -46,7 +45,7 @@ function ScrollToTop() {
 }
 
 const VALID_ROUTES = [
-  '/', '/icons', '/packages', '/blog', '/faq', '/sponsor', '/notice', '/terms', '/privacy', '/license', '/brand',
+  '/', '/icons', '/packages', '/blog', '/faq', '/sponsor', '/terms', '/privacy', '/license', '/brand',
   '/flags', '/brands', '/glass', '/file-icons'
 ];
 
@@ -105,7 +104,6 @@ function Layout() {
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/sponsor" element={<SponsorPage />} />
-            <Route path="/notice" element={<NoticePage />} />
             <Route path="/support" element={<Navigate to="/sponsor" replace />} />
             <Route path="/donate" element={<Navigate to="/sponsor" replace />} />
             <Route path="/terms" element={<Terms />} />

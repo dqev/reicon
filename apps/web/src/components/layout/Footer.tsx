@@ -62,7 +62,6 @@ export default function Footer() {
             <Link to="/blog">Blog</Link>
             <Link to="/brand">Brand</Link>
             <Link to="/sponsor">Sponsor</Link>
-            <Link to="/notice">Notice</Link>
             <Link to="/faq">FAQs</Link>
           </div>
 
