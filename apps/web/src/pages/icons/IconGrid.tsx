@@ -68,6 +68,7 @@ function buildProCardPositions(totalCards: number, seedKey: string, sessionSeed:
 
 interface IconGridProps {
   filteredIcons: string[];
+  categoryMap?: Record<string, string>;
   activeStyle: string;
   displaySize: number;
   displayWeight: string;
@@ -79,6 +80,7 @@ interface IconGridProps {
 
 export default function IconGrid({
   filteredIcons,
+  categoryMap,
   activeStyle,
   displaySize,
   displayWeight,
@@ -142,10 +144,18 @@ export default function IconGrid({
         items.push(<ReiconProCard key={`reicon-pro-${promoSlot}`} id={promoSlot} />);
       }
       const name = slice[i];
-      items.push(<IconCard key={name} name={name} weight={displayWeight} size={displaySize} />);
+      items.push(
+        <IconCard
+          key={name}
+          name={name}
+          category={categoryMap?.[name]}
+          weight={displayWeight}
+          size={displaySize}
+        />
+      );
     }
     return items;
-  }, [filteredIcons, visibleCount, proPositions, displayWeight, displaySize]);
+  }, [filteredIcons, visibleCount, proPositions, categoryMap, displayWeight, displaySize]);
 
   const hasMore = visibleCount < totalCards;
 

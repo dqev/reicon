@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { subscribeIcons } from '@/utils/iconDataLoader';
 import { loadIconData } from '@/lib/icon-data';
+import { PRO_VARIANTS, formatVariantLabel } from '@/lib/proApi';
 import './sidebar.css';
 
 const SIDEBAR_EXPANDED_KEY = 'reicon_sidebar_expanded';
@@ -75,12 +76,17 @@ interface StyleOptionItem {
   id: string;
   label: string;
   value: string;
-  iconType: 'circle' | 'fill';
+  iconType?: 'circle' | 'fill';
+  isPro?: boolean;
 }
 
 const STYLE_OPTIONS_LIST: StyleOptionItem[] = [
   { id: 'Outline', label: 'Outline', value: 'Outline', iconType: 'circle' },
   { id: 'Filled', label: 'Filled', value: 'Filled', iconType: 'fill' },
+  ...PRO_VARIANTS.map((variant) => {
+    const label = formatVariantLabel(variant);
+    return { id: label, label, value: label, isPro: true };
+  }),
 ];
 
 interface SizeOptionItem {
@@ -360,6 +366,11 @@ function Sidebar({
                 </span>
 
                 <span className="ml-auto flex items-center justify-center shrink-0">
+                  {item.isPro && (
+                    <span className="px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider rounded-full bg-[var(--pro-tint-bg)] text-[var(--pro-tint-ink)] leading-none select-none">
+                      PRO
+                    </span>
+                  )}
                   {item.iconType === 'circle' && (
                     <span className="w-3.5 h-3.5 rounded-full border border-white/40 shrink-0" />
                   )}

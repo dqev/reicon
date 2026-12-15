@@ -9,6 +9,8 @@ import IconGrid from './IconGrid';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 import { loadIconData } from '@/lib/icon-data';
 import { waitForReicon } from '@/lib/reicon-loader';
+import { formatVariantLabel, isProVariant, normalizeProVariant } from '@/lib/proApi';
+import { preloadProPreviews } from '@/lib/proPreviewPreload';
 import { SortOption } from '@/components/ui/DesktopFilterDropdown';
 import { track } from '@/lib/analytics';
 
@@ -96,10 +98,17 @@ export default function IconsPage() {
   }, [searchParams]);
 
   const initialSet = getSetFromLocation();
-  const initialStyle = useMemo(() => {
-    const w = searchParams.get('weight')?.toLowerCase();
-    return w === 'filled' ? 'Filled' : 'Outline';
-  }, [searchParams]);
+  const resolveStyleFromWeight = useCallback((rawWeight: string | null) => {
+    const w = rawWeight?.toLowerCase();
+    if (w === 'filled') return 'Filled';
+    if (w && isProVariant(w)) return formatVariantLabel(w);
+    return 'Outline';
+  }, []);
+
+  const initialStyle = useMemo(
+    () => resolveStyleFromWeight(searchParams.get('weight')),
+    [searchParams, resolveStyleFromWeight]
+  );
 
   const [activeSet, setActiveSet] = useState(initialSet);
   const [activeStyle, setActiveStyle] = useState(initialStyle);
@@ -195,12 +204,13 @@ export default function IconsPage() {
     if (sortBy === 'za') newParams.set('sort', 'za');
     if (nextSize !== 'all') newParams.set('size', nextSize);
 
-    const w = searchParams.get('weight')?.toLowerCase() === 'filled'
-      ? 'filled'
-      : activeStyle === 'Filled'
-      ? 'filled'
+    const w = searchParams.get('weight')?.toLowerCase();
+    const weightParam = w === 'filled' || (w && isProVariant(w))
+      ? w
+      : activeStyle !== 'Outline'
+      ? activeStyle.toLowerCase()
       : null;
-    if (w) newParams.set('weight', w);
+    if (weightParam) newParams.set('weight', weightParam);
 
     setActiveSet(set);
     if (set !== 'all' && set !== 'ui') {
@@ -217,8 +227,7 @@ export default function IconsPage() {
   };
 
   useEffect(() => {
-    const w = searchParams.get('weight')?.toLowerCase();
-    const newStyle = w === 'filled' ? 'Filled' : 'Outline';
+    const newStyle = resolveStyleFromWeight(searchParams.get('weight'));
     setActiveStyle((prev) => (prev !== newStyle ? newStyle : prev));
 
     const nextSet = getSetFromLocation();
@@ -373,8 +382,15 @@ export default function IconsPage() {
   }, [sortedIcons]);
 
   const displaySize = activeSize === 'all' ? 40 : (parseInt(activeSize, 10) || 40);
-  const displayWeight = activeStyle === 'Filled' ? 'filled' : 'outline';
+  const displayWeight = activeStyle.toLowerCase();
   const gridFilterKey = `ui:${activeSet}:${activeStyle}:${sortBy}:${deferredQuery.trim()}`;
+
+  useEffect(() => {
+    const proVariant = normalizeProVariant(activeStyle);
+    if (proVariant) {
+      preloadProPreviews(proVariant, activeSet).catch(() => {});
+    }
+  }, [activeStyle, activeSet]);
 
   // Save window scroll while browsing icons
   useEffect(() => {
@@ -466,6 +482,7 @@ export default function IconsPage() {
 
           <IconGrid
             filteredIcons={sortedIcons}
+            categoryMap={categoryMap}
             activeStyle={activeStyle}
             displaySize={displaySize}
             displayWeight={displayWeight}

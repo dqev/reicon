@@ -1,7 +1,8 @@
 import { memo } from 'react';
 import { HighlightItem } from './Highlight';
+import { PRO_PRICING_URL } from '@/lib/proApi';
 
-const PRO_FEATURES = ['7 variants', 'Private package', 'MCP'] as const;
+const PRO_FEATURES = ['All Pro variants', 'Private package', 'MCP'] as const;
 
 interface ReiconProCardProps {
   id?: string | number;
@@ -14,9 +15,9 @@ function ReiconProCard({ id = 0 }: ReiconProCardProps) {
       className="col-span-3 row-span-2 w-full h-full"
     >
       <a
-        href="https://pro.reicon.dev"
+        href={PRO_PRICING_URL}
         className="group flex flex-col w-full h-full min-h-[200px] overflow-hidden bg-[#181818] hover:bg-[#1c1c1c] border border-white/[0.06] hover:border-[#9B8AFB]/35 rounded-2xl sm:rounded-[18px] transition-all duration-150 cursor-pointer no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B8AFB]/60"
-        aria-label="Reicon Pro — 7 variants, private package, and MCP. 30% off until Jan 1 with code LAUNCH30"
+        aria-label="Reicon Pro — All variants, private package, and MCP for $19 one-time payment"
       >
         <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#121212] border-b border-white/[0.06]">
           <img
@@ -35,12 +36,12 @@ function ReiconProCard({ id = 0 }: ReiconProCardProps) {
                 Reicon Pro
               </span>
               <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-[#9B8AFB]/15 border border-[#9B8AFB]/30 text-[#c9bffe] text-[10px] font-mono font-semibold tracking-[0.04em] whitespace-nowrap shrink-0">
-                30% OFF
+                $19 ONE-TIME
               </span>
             </div>
 
             <span className="inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-medium text-[#9B8AFB] group-hover:text-[#b4a7fc] transition-colors duration-150 whitespace-nowrap shrink-0">
-              <span>Explore</span>
+              <span>Unlock</span>
               <span
                 className="transition-transform duration-150 group-hover:translate-x-0.5"
                 aria-hidden="true"

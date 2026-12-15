@@ -120,8 +120,8 @@ const Header = forwardRef<HTMLElement, HeaderProps>(function Header({ className 
         href="https://pro.reicon.dev/pricing"
         className="pro-announcement-bar"
       >
-        <span>30% off Reicon Pro until Jan 1</span>
-        <span className="pro-announcement-code">LAUNCH30</span>
+        <span>Unlock all Pro variants for $19</span>
+        <span className="pro-announcement-code">ONE-TIME</span>
         <span aria-hidden="true">→</span>
       </a>
 

@@ -1775,3 +1775,60 @@ re-icon {
   max-height: 100%;
   display: block;
 }
+
+/* ─── Pro WebP Sprite Preview & Lock/Blur Overlay ─── */
+.pro-webp-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  user-select: none;
+}
+
+.pro-webp-sprite {
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pro-webp-box-locked > .pro-webp-sprite,
+.pro-webp-box-locked > .pro-webp-fallback {
+  filter: blur(var(--pro-blur, 9px));
+  opacity: 0.38;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pro-webp-placeholder {
+  display: block;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: pro-webp-pulse 1.4s ease-in-out infinite;
+}
+
+.pro-webp-fallback {
+  display: block;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, rgba(155, 138, 251, 0.32), rgba(255, 255, 255, 0.08) 70%);
+}
+
+@keyframes pro-webp-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.8; }
+}
+
+.pro-lock-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
+  pointer-events: none;
+}

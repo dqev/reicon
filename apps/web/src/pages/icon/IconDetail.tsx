@@ -12,8 +12,8 @@ import { EASE } from './utils';
 export default function IconDetail() {
   const navigate = useNavigate();
   const {
-    name, copiedField, activeWeight, previewSize, toast, exportSize,
-    codeTab, setCodeTab, iconCategory, contributorGithub, useCustomColor, customColor,
+    name, copiedField, activeWeight, isProWeight, previewSize, toast, exportSize,
+    codeTab, setCodeTab, iconCategory, iconCategorySlug, contributorGithub, useCustomColor, customColor,
     isColorPickerOpen, pascalName, fw, relatedIcons,
     setCopiedField, setActiveWeight, setPreviewSize,
     setExportSize, setUseCustomColor, setCustomColor, setIsColorPickerOpen,
@@ -86,6 +86,7 @@ export default function IconDetail() {
             <IconPreview
               pascalName={pascalName}
               iconCategory={iconCategory}
+              iconCategorySlug={iconCategorySlug}
               contributorGithub={contributorGithub}
               name={name}
               activeWeight={activeWeight}
@@ -123,27 +124,31 @@ export default function IconDetail() {
                 onSetIsColorPickerOpen={setIsColorPickerOpen}
               />
 
-              <CodeTabs
-                codeTab={codeTab}
-                setCodeTab={setCodeTab}
-                copiedField={copiedField}
-                handleCopy={handleCopy}
-                CODE_TABS={CODE_TABS}
-                activeTab={activeTab}
-                pascalName={pascalName}
-                name={name || ''}
-                fw={fw}
-              />
+              {!isProWeight && (
+                <>
+                  <CodeTabs
+                    codeTab={codeTab}
+                    setCodeTab={setCodeTab}
+                    copiedField={copiedField}
+                    handleCopy={handleCopy}
+                    CODE_TABS={CODE_TABS}
+                    activeTab={activeTab}
+                    pascalName={pascalName}
+                    name={name || ''}
+                    fw={fw}
+                  />
 
-              <div>
-                <h3 className="text-[11px] font-mono tracking-[0.1em] text-white/40 uppercase mb-2">Props</h3>
-                <TypeTable rows={[
-                  { prop: 'size', type: 'number | string', default: '24', description: 'Icon size in pixels' },
-                  { prop: 'color', type: 'string', default: 'currentColor', description: 'Any valid CSS color' },
-                  { prop: 'weight', type: '"Outline" | "Filled"', default: 'Outline', description: 'Icon weight' },
-                  { prop: 'className?', type: 'string', default: null, description: 'Extra CSS classes' },
-                ]} />
-              </div>
+                  <div>
+                    <h3 className="text-[11px] font-mono tracking-[0.1em] text-white/40 uppercase mb-2">Props</h3>
+                    <TypeTable rows={[
+                      { prop: 'size', type: 'number | string', default: '24', description: 'Icon size in pixels' },
+                      { prop: 'color', type: 'string', default: 'currentColor', description: 'Any valid CSS color' },
+                      { prop: 'weight', type: '"Outline" | "Filled"', default: 'Outline', description: 'Icon weight' },
+                      { prop: 'className?', type: 'string', default: null, description: 'Extra CSS classes' },
+                    ]} />
+                  </div>
+                </>
+              )}
             </motion.div>
           </div>
         </div>

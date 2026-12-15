@@ -1,27 +1,36 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { EASE } from './utils';
+import ProWebpPreview from '@/components/ui/ProWebpPreview';
+import { PRO_VARIANTS, isProVariant, type IconVariant } from '@/lib/proApi';
 
-const AVAILABLE_WEIGHTS = ['outline', 'filled'] as const;
+const AVAILABLE_WEIGHTS: readonly IconVariant[] = [
+  'outline',
+  'filled',
+  ...PRO_VARIANTS,
+];
 
 interface IconPreviewProps {
   pascalName: string;
   iconCategory: string;
+  iconCategorySlug?: string;
   contributorGithub: string | null;
   name?: string;
-  activeWeight: 'outline' | 'filled';
+  activeWeight: IconVariant;
   previewSize: number;
   useCustomColor: boolean;
   customColor: string;
-  onSetActiveWeight: (w: 'outline' | 'filled') => void;
+  onSetActiveWeight: (w: IconVariant) => void;
   onSetPreviewSize: (s: number) => void;
   onReset: () => void;
 }
 
 export default function IconPreview({
-  pascalName, iconCategory, contributorGithub, name,
+  pascalName, iconCategory, iconCategorySlug, contributorGithub, name,
   activeWeight, previewSize, useCustomColor, customColor,
   onSetActiveWeight, onSetPreviewSize, onReset,
 }: IconPreviewProps) {
+  const isPro = isProVariant(activeWeight);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -46,13 +55,24 @@ export default function IconPreview({
             transition={{ duration: 0.22, ease: EASE }}
             className="flex items-center justify-center"
           >
-            <re-icon
-              icon={name}
-              weight={activeWeight}
-              size={previewSize}
-              color={useCustomColor ? customColor : '#ffffff'}
-              aria-label={`${pascalName} icon preview`}
-            />
+            {isPro ? (
+              <ProWebpPreview
+                name={name}
+                category={iconCategorySlug}
+                variant={activeWeight}
+                size={previewSize}
+                color={useCustomColor ? customColor : '#ffffff'}
+                locked
+              />
+            ) : (
+              <re-icon
+                icon={name}
+                weight={activeWeight}
+                size={previewSize}
+                color={useCustomColor ? customColor : '#ffffff'}
+                aria-label={`${pascalName} icon preview`}
+              />
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -98,16 +118,35 @@ export default function IconPreview({
 
         <div>
           <label className="text-xs text-white/50 mb-2 block font-medium">Weight</label>
-          <div className="flex gap-2">
-            {AVAILABLE_WEIGHTS.map((w) => (
-              <button
-                key={w}
-                onClick={() => onSetActiveWeight(w)}
-                className={`flex-1 px-3 py-2 rounded-full text-xs font-medium transition-all cursor-pointer flex items-center justify-center gap-1.5 ${activeWeight === w ? 'bg-[#9B8AFB] text-white border border-[#9B8AFB]' : 'bg-[#2a2a2a] text-white/50 border border-white/10 hover:text-white hover:bg-[#323232]'}`}
-              >
-                <span>{w.charAt(0).toUpperCase() + w.slice(1)}</span>
-              </button>
-            ))}
+          <div className="grid grid-cols-2 gap-1.5">
+            {AVAILABLE_WEIGHTS.map((w) => {
+              const pro = isProVariant(w);
+              const isSelected = activeWeight === w;
+              return (
+                <button
+                  key={w}
+                  onClick={() => onSetActiveWeight(w)}
+                  className={`px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
+                    isSelected
+                      ? 'bg-[#9B8AFB] text-white border border-[#9B8AFB]'
+                      : 'bg-[#2a2a2a] text-white/65 border border-white/10 hover:text-white hover:bg-[#323232]'
+                  }`}
+                >
+                  <span className="truncate">{w.charAt(0).toUpperCase() + w.slice(1)}</span>
+                  {pro && (
+                    <span
+                      className={`text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-full leading-none shrink-0 ${
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[var(--pro-tint-bg)] text-[var(--pro-tint-ink)]'
+                      }`}
+                    >
+                      PRO
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 

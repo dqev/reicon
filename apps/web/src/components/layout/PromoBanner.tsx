@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const PROMO_URL = 'https://pro.reicon.dev';
+const PROMO_URL = 'https://pro.reicon.dev/pricing';
 const DISMISS_KEY = 'reicon:pro-promo-dismissed';
 
 function getDismissed(): boolean {
@@ -52,8 +52,8 @@ export default function PromoBanner() {
 
         <div className="flex items-center justify-between gap-3 p-3.5">
           <div className="min-w-0">
-            <p className="truncate text-[13px] font-medium text-[#ededed]">Explore Reicon Pro</p>
-            <p className="truncate text-[12px] text-[#737373]">pro.reicon.dev · LAUNCH30</p>
+            <p className="truncate text-[13px] font-medium text-[#ededed]">Unlock Reicon Pro</p>
+            <p className="truncate text-[12px] text-[#737373]">$19 one-time · All variants</p>
           </div>
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-[#c9c9c9] transition-colors group-hover:bg-white/[0.1] group-hover:text-white">
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="1.8">

@@ -43,12 +43,19 @@
 /* ─── Fixed Bottom Toolbar for Style & Size ─── */
 .sidebar-fixed-tools {
   flex-shrink: 0;
+  max-height: 58%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   background-color: var(--bg-base);
   position: relative;
   z-index: 10;
   padding-top: 4px;
   padding-bottom: 1.5rem;
   box-shadow: 0 -14px 18px -4px rgba(18, 18, 18, 0.96);
+}
+.sidebar-fixed-tools::-webkit-scrollbar {
+  display: none;
 }
 
 .sidebar-tools-divider {

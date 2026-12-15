@@ -8,6 +8,8 @@ import { VueLogo, FlutterLogo, ComposeLogo, AstroLogo, CdnLogo } from './Snippet
 import { loadIconData } from '@/lib/icon-data';
 import { waitForReicon } from '@/lib/reicon-loader';
 import { track } from '@/lib/analytics';
+import { isProVariant, normalizeProVariant, type IconVariant } from '@/lib/proApi';
+import { preloadProPreviews } from '@/lib/proPreviewPreload';
 import {
   copyToClipboard as copyUtils,
   copySvg as copySvgUtils,
@@ -16,16 +18,25 @@ import {
   downloadAsWebp as downloadWebpUtils,
 } from './utils';
 
+function resolveWeightParam(raw: string | null): IconVariant {
+  const lower = raw?.toLowerCase();
+  if (lower === 'filled') return 'filled';
+  if (lower) {
+    const pro = normalizeProVariant(lower);
+    if (pro) return pro;
+  }
+  return 'outline';
+}
+
 export default function useIconDetail() {
   const { name } = useParams<{ name: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [activeWeight, setActiveWeightState] = useState<'outline' | 'filled'>(() => {
-    const w = searchParams.get('weight')?.toLowerCase();
-    return w === 'filled' ? 'filled' : 'outline';
-  });
+  const [activeWeight, setActiveWeightState] = useState<IconVariant>(() =>
+    resolveWeightParam(searchParams.get('weight'))
+  );
 
-  const setActiveWeight = useCallback((w: 'outline' | 'filled') => {
+  const setActiveWeight = useCallback((w: IconVariant) => {
     setActiveWeightState(w);
     const newParams = new URLSearchParams(searchParams);
     newParams.set('weight', w);
@@ -37,6 +48,7 @@ export default function useIconDetail() {
   const [exportSize, setExportSize] = useState(24);
   const [codeTab, setCodeTab] = useState<'vanilla' | 'cdn' | 'react' | 'angular' | 'react-native' | 'vue' | 'svelte' | 'astro' | 'flutter' | 'compose' | 'direct'>('vanilla');
   const [iconCategory, setIconCategory] = useState('');
+  const [iconCategorySlug, setIconCategorySlug] = useState('');
   const [contributorGithub, setContributorGithub] = useState<string | null>(null);
   const [useCustomColor, setUseCustomColor] = useState(false);
   const [customColor, setCustomColor] = useState('#9B8AFB');
@@ -67,21 +79,25 @@ export default function useIconDetail() {
   }, [name, flashToast]);
 
   const handleCopySvg = useCallback(async () => {
+    if (isProVariant(activeWeight)) return;
     await copySvgUtils(name || '', activeWeight, useCustomColor, customColor, setCopiedField, flashToast, exportSize);
     if (name) track('icon_copy', { icon_name: name, format: 'svg' });
   }, [name, activeWeight, useCustomColor, customColor, flashToast, exportSize]);
 
   const handleDownloadSvg = useCallback(async () => {
+    if (isProVariant(activeWeight)) return;
     await downloadSvgUtils(name || '', activeWeight, exportSize, useCustomColor, customColor, flashToast);
     if (name) track('icon_download', { icon_name: name, format: 'svg' });
   }, [name, activeWeight, exportSize, useCustomColor, customColor, flashToast]);
 
   const handleDownloadPng = useCallback(async () => {
+    if (isProVariant(activeWeight)) return;
     await downloadPngUtils(name || '', activeWeight, exportSize, useCustomColor, customColor, flashToast);
     if (name) track('icon_download', { icon_name: name, format: 'png' });
   }, [name, activeWeight, exportSize, useCustomColor, customColor, flashToast]);
 
   const handleDownloadWebp = useCallback(async () => {
+    if (isProVariant(activeWeight)) return;
     await downloadWebpUtils(name || '', activeWeight, exportSize, useCustomColor, customColor, flashToast);
     if (name) track('icon_download', { icon_name: name, format: 'webp' });
   }, [name, activeWeight, exportSize, useCustomColor, customColor, flashToast]);
@@ -95,6 +111,7 @@ export default function useIconDetail() {
   }, [setActiveWeight]);
 
   const fw = activeWeight === 'filled';
+  const isProWeight = isProVariant(activeWeight);
 
   const vanillaRaw = `import { ${pascalName} } from 'reicon';\n\nconst icon = ${pascalName}({ size: 24${fw ? ", weight: 'Filled'" : ''} });\ndocument.body.appendChild(icon);`;
   const cdnRaw = `<script src="https://unpkg.com/reicon@latest/cdn/reicon.js"><\/script>\n<re-icon icon="${name}"${fw ? ' weight="filled"' : ''}></re-icon>`;
@@ -125,20 +142,34 @@ export default function useIconDetail() {
   const activeTab = CODE_TABS.find((t) => t.id === codeTab) || CODE_TABS[0];
 
   useEffect(() => {
-    const w = searchParams.get('weight')?.toLowerCase();
-    setActiveWeightState(w === 'filled' ? 'filled' : 'outline');
+    setActiveWeightState(resolveWeightParam(searchParams.get('weight')));
   }, [name, searchParams]);
+
+  useEffect(() => {
+    const proVariant = normalizeProVariant(activeWeight);
+    if (proVariant) {
+      preloadProPreviews(proVariant, iconCategorySlug || undefined).catch(() => {});
+    }
+  }, [activeWeight, iconCategorySlug]);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const data = await loadIconData();
-        if (!cancelled) setIconNames(data.iconNames);
+        if (cancelled) return;
+        setIconNames(data.iconNames);
+        if (name && data.searchIndex) {
+          const entry = data.searchIndex.find((item) => item.n === name);
+          if (entry?.c) {
+            setIconCategorySlug(entry.c);
+            setIconCategory(entry.c.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+          }
+        }
       } catch {}
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [name]);
 
   useEffect(() => {
     if (!name) return;
@@ -148,7 +179,10 @@ export default function useIconDetail() {
         await waitForReicon();
         if (cancelled) return;
         const cat = window.Reicon?.categoryOf?.(name);
-        if (cat) setIconCategory(cat.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+        if (cat) {
+          setIconCategorySlug(cat);
+          setIconCategory(cat.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+        }
       } catch {}
     })();
     return () => { cancelled = true; };
@@ -179,7 +213,6 @@ export default function useIconDetail() {
     const related = allNames.filter(
       (n) => n !== name && (n.startsWith(prefix + '-') || n.startsWith(prefix) || name.startsWith(n.replace(/-?\d+$/, '')))
     );
-    // Deterministic pseudo-random shuffle per icon name for pure memoization
     const getHash = (str: string) => {
       let h = 0;
       for (let i = 0; i < str.length; i++) h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
@@ -188,11 +221,10 @@ export default function useIconDetail() {
     return related.sort((a, b) => getHash(a + name) - getHash(b + name)).slice(0, 14);
   }, [name, iconNames]);
 
-
   return {
     name,
-    copiedField, activeWeight, previewSize, toast, exportSize,
-    codeTab, iconCategory, contributorGithub, useCustomColor, customColor,
+    copiedField, activeWeight, isProWeight, previewSize, toast, exportSize,
+    codeTab, iconCategory, iconCategorySlug, contributorGithub, useCustomColor, customColor,
     isColorPickerOpen, pascalName, fw, relatedIcons,
     setCopiedField, setActiveWeight, setPreviewSize, setExportSize,
     setCodeTab, setUseCustomColor, setCustomColor, setIsColorPickerOpen,
