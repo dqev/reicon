@@ -2,9 +2,9 @@
 
 #nd-sidebar {
   width: 14.5rem;
-  height: calc(100vh - var(--site-header-height, 102px));
+  height: calc(100vh - var(--site-header-height, 108px));
   position: sticky;
-  top: var(--site-header-height, 102px);
+  top: var(--site-header-height, 108px);
   align-self: flex-start;
   display: flex;
   flex-direction: column;
@@ -187,12 +187,12 @@
 }
 
 .reicon-sidebar-backdrop {
-  position: fixed; top: var(--site-header-height, 102px); left: 0; right: 0; bottom: 0; z-index: 200;
+  position: fixed; top: var(--site-header-height, 108px); left: 0; right: 0; bottom: 0; z-index: 200;
   background: rgba(18, 18, 18, 0.85); backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 .reicon-sidebar-drawer {
-  position: fixed; top: var(--site-header-height, 102px); left: 0; bottom: 0; z-index: 201; width: 17rem;
+  position: fixed; top: var(--site-header-height, 108px); left: 0; bottom: 0; z-index: 201; width: 17rem;
   background: #121212; border-right: 1px solid rgba(255, 255, 255, 0.06);
   padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column;
   overflow: hidden; transform: translateX(-100%);

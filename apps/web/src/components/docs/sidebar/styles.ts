@@ -2,9 +2,9 @@
 export const docsSidebarStyles = `
   #docs-sidebar {
     width: 14rem;
-    height: calc(100vh - var(--site-header-height, 102px));
+    height: calc(100vh - var(--site-header-height, 108px));
     position: sticky;
-    top: var(--site-header-height, 102px);
+    top: var(--site-header-height, 108px);
     align-self: flex-start;
     overflow-y: auto;
     padding: 0.25rem 0.5rem 2rem 0;
@@ -103,9 +103,9 @@ export const docsSidebarStyles = `
   /* ── RIGHT SIDEBAR: ON THIS PAGE ── */
   #otp-sidebar {
     width: 14rem;
-    height: calc(100vh - var(--site-header-height, 102px));
+    height: calc(100vh - var(--site-header-height, 108px));
     position: sticky;
-    top: var(--site-header-height, 102px);
+    top: var(--site-header-height, 108px);
     align-self: flex-start;
     overflow-y: auto;
     padding: 0.25rem 0 2rem 0.5rem;

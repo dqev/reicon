@@ -36,7 +36,7 @@ export default function IconPreview({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: EASE }}
-      className="lg:sticky lg:top-24 lg:self-start flex flex-col gap-5 bg-[#181818] border border-white/[0.06] rounded-3xl p-5 md:p-6 shadow-none card-inset"
+      className="lg:sticky lg:top-[calc(var(--site-header-height,108px)+1rem)] lg:self-start flex flex-col gap-5 bg-[#181818] border border-white/[0.06] rounded-3xl p-5 md:p-6 shadow-none card-inset"
     >
       <div
         className="relative w-full aspect-square border border-white/[0.08] rounded-2xl flex items-center justify-center overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"
