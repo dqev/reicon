@@ -17,7 +17,7 @@ export default function McpDocs({ markdownContent, copiedField, onCopy }: Props)
     <section id="mcp" data-section className="mb-16 scroll-mt-24">
       <SectionHeader
         id="mcp"
-        title="MCP Server"
+        title="MCP"
         level="h2"
         markdownContent={markdownContent}
         icon={<McpIcon size={30} />}

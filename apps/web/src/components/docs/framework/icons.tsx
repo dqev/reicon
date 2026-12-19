@@ -106,6 +106,68 @@ export const AstroIcon = ({ size = 16 }: { size?: number }) => {
     );
 };
 
+export const HonoIcon = ({ size = 16 }: { size?: number }) => (
+    <svg width={size * (256 / 330)} height={size} viewBox="0 0 256 330" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+        <path d="M134.129.029q1.315-.17 2.319.662a1256 1256 0 0 1 69.573 93.427q24.141 36.346 41.082 76.862 27.055 72.162-28.16 125.564-48.313 40.83-111.318 31.805-75.312-15.355-102.373-87.133-7.048-23.367-4.638-47.706 4.014-41.896 19.878-80.838 6.61-15.888 17.228-29.154a382 382 0 0 1 16.565 21.203q3.66 3.825 7.62 7.289Q92.137 52.012 134.13.029Z" fill="#ff5b11" opacity=".993" />
+        <path d="M129.49 53.7q36.47 42.3 65.93 90.114a187.3 187.3 0 0 1 15.24 33.13q12.507 49.206-26.836 81.169-38.05 26.775-83.488 15.902-48.999-15.205-56.653-65.929-1.857-15.993 3.314-31.142a225.4 225.4 0 0 1 17.89-35.78l19.878-29.155a5510 5510 0 0 0 44.726-58.31Z" fill="#ff9758" />
+    </svg>
+);
+
+export const SolidIcon = ({ size = 16 }: { size?: number }) => {
+    const id = useId().replace(/:/g, '');
+    const clipId = `solid-clip-${id}`;
+    const bId = `solid-b-${id}`;
+    const cId = `solid-c-${id}`;
+    const dId = `solid-d-${id}`;
+    const eId = `solid-e-${id}`;
+    return (
+        <svg width={size * (32 / 30)} height={size} viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+            <g clipPath={`url(#${clipId})`}>
+                <path d="M31.42 6.75S21.2-.77 13.3.96l-.58.2a5.5 5.5 0 0 0-2.7 1.73l-.38.58-2.9 5.01 5.02.97c2.12 1.35 4.82 1.92 7.32 1.35l8.87 1.73z" fill="#76b3e1" />
+                <path opacity=".3" d="M31.42 6.75S21.2-.77 13.3.96l-.58.2a5.5 5.5 0 0 0-2.7 1.73l-.38.58-2.9 5.01 5.02.97c2.12 1.35 4.82 1.92 7.32 1.35l8.87 1.73z" fill={`url(#${bId})`} />
+                <path d="m10.02 6.75-.77.19c-3.27.96-4.24 4.05-2.5 6.75 1.92 2.5 5.97 3.85 9.25 2.89l11.95-4.05S17.73 5.01 10.02 6.75" fill="#518ac8" />
+                <path opacity=".3" d="m10.02 6.75-.77.19c-3.27.96-4.24 4.05-2.5 6.75 1.92 2.5 5.97 3.85 9.25 2.89l11.95-4.05S17.73 5.01 10.02 6.75" fill={`url(#${cId})`} />
+                <path d="M25.83 15.42a8.67 8.67 0 0 0-9.25-2.89L4.63 16.39.77 23.13l21.6 3.67 3.85-6.94c.77-1.35.58-2.9-.39-4.44" fill={`url(#${dId})`} />
+                <path d="M21.98 22.17a8.67 8.67 0 0 0-9.26-2.9L.77 23.14S11 30.84 18.9 28.92l.58-.2c3.28-.96 4.43-4.05 2.5-6.55" fill={`url(#${eId})`} />
+            </g>
+            <defs>
+                <linearGradient id={bId} x1="5.3" y1=".58" x2="29.3" y2="12.24" gradientUnits="userSpaceOnUse">
+                    <stop offset=".1" stopColor="#76b3e1" />
+                    <stop offset=".3" stopColor="#dcf2fd" />
+                    <stop offset="1" stopColor="#76b3e1" />
+                </linearGradient>
+                <linearGradient id={cId} x1="18.47" y1="6.28" x2="14.27" y2="20.28" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#76b3e1" />
+                    <stop offset=".5" stopColor="#4377bb" />
+                    <stop offset="1" stopColor="#1f3b77" />
+                </linearGradient>
+                <linearGradient id={dId} x1="3.55" y1="12.38" x2="27.82" y2="28.88" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#315aa9" />
+                    <stop offset=".5" stopColor="#518ac8" />
+                    <stop offset="1" stopColor="#315aa9" />
+                </linearGradient>
+                <linearGradient id={eId} x1="14.5" y1="14.36" x2="4.7" y2="50.27" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#4377bb" />
+                    <stop offset=".5" stopColor="#1a336b" />
+                    <stop offset="1" stopColor="#1a336b" />
+                </linearGradient>
+                <clipPath id={clipId}>
+                    <path fill="#fff" d="M0 0h32v29.94H0z" />
+                </clipPath>
+            </defs>
+        </svg>
+    );
+};
+
+export const PreactIcon = ({ size = 16 }: { size?: number }) => (
+    <svg width={size * (256 / 296)} height={size} viewBox="0 0 256 296" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+        <path fill="#673ab8" d="m128 0 128 73.9v147.8l-128 73.9L0 221.7V73.9z" />
+        <path d="M34.865 220.478c17.016 21.78 71.095 5.185 122.15-34.704 51.055-39.888 80.24-88.345 63.224-110.126-17.017-21.78-71.095-5.184-122.15 34.704-51.055 39.89-80.24 88.346-63.224 110.126m7.27-5.68c-5.644-7.222-3.178-21.402 7.573-39.253 11.322-18.797 30.541-39.548 54.06-57.923s48.303-32.004 69.281-38.442c19.922-6.113 34.277-5.075 39.92 2.148s3.178 21.403-7.573 39.254c-11.322 18.797-30.541 39.547-54.06 57.923-23.52 18.375-48.304 32.004-69.281 38.441-19.922 6.114-34.277 5.076-39.92-2.147Z" fill="#fff" />
+        <path d="M220.239 220.478c17.017-21.78-12.169-70.237-63.224-110.126C105.96 70.464 51.88 53.868 34.865 75.648c-17.017 21.78 12.169 70.238 63.224 110.126s105.133 56.485 122.15 34.704m-7.27-5.68c-5.643 7.224-19.998 8.262-39.92 2.148-20.978-6.437-45.761-20.066-69.28-38.441-23.52-18.376-42.74-39.126-54.06-57.923-10.752-17.851-13.218-32.03-7.575-39.254 5.644-7.223 19.999-8.261 39.92-2.148 20.978 6.438 45.762 20.067 69.281 38.442s42.739 39.126 54.06 57.923c10.752 17.85 13.218 32.03 7.574 39.254Z" fill="#fff" />
+        <path d="M127.552 167.667c10.827 0 19.603-8.777 19.603-19.604s-8.776-19.603-19.603-19.603-19.604 8.777-19.604 19.603 8.777 19.604 19.604 19.604" fill="#fff" />
+    </svg>
+);
+
 export const FrameworkIcon = ({ id, size = 16, className }: { id: string; size?: number; className?: string }) => {
     let icon = <IoLogoJavascript className="text-yellow-400" size={size} />;
     if (id === 'react' || id === 'react-native') icon = <FaReact className="text-[#61DAFB]" size={size} />;
@@ -113,6 +175,9 @@ export const FrameworkIcon = ({ id, size = 16, className }: { id: string; size?:
     else if (id === 'vue') icon = <VueIcon size={size} />;
     else if (id === 'svelte') icon = <SvelteIcon size={size} />;
     else if (id === 'astro') icon = <AstroIcon size={size} />;
+    else if (id === 'hono') icon = <HonoIcon size={size} />;
+    else if (id === 'solid') icon = <SolidIcon size={size} />;
+    else if (id === 'preact') icon = <PreactIcon size={size} />;
     else if (id === 'figma') icon = <FigmaIcon size={size} />;
     else if (id === 'vscode') icon = <VscodeIcon size={size} />;
     else if (id === 'mcp') icon = <McpIcon size={size} />;

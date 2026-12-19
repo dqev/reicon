@@ -1,7 +1,6 @@
-import { useState, useEffect, useMemo, useRef, useCallback, type ReactNode } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import IconCard, { IconCardSkeleton } from '@/components/ui/IconCard';
 import { Highlight } from '@/components/ui/Highlight';
-import ReiconProCard from '@/components/ui/ReiconProCard';
 import { IconTooltipProvider } from '@/components/ui/IconTooltip';
 
 // 144 items per batch cleanly divides across all responsive grid column layouts
@@ -9,62 +8,6 @@ const INITIAL_BATCH = 144;
 const STEP_BATCH = 144;
 const RUNWAY_THRESHOLD = 1600;
 const VISIBLE_STATE_KEY = 'reicon_last_visible_state';
-const PRO_SEED_KEY = 'reicon_pro_grid_seed';
-
-const MIN_PRO_GAP = 72;
-const PRO_GAP_SPREAD = 52; // gaps span 72..123 icons (~8–14 rows apart on desktop)
-
-function hashSeed(str: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function createPrng(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function getSessionSeed(): number {
-  try {
-    const saved = sessionStorage.getItem(PRO_SEED_KEY);
-    if (saved) {
-      const parsed = Number(saved);
-      if (Number.isFinite(parsed)) return parsed >>> 0;
-    }
-    const generated = Math.floor(Math.random() * 0xffffffff) >>> 0;
-    sessionStorage.setItem(PRO_SEED_KEY, String(generated));
-    return generated;
-  } catch {
-    return 0x9e3779b9;
-  }
-}
-
-function buildProCardPositions(totalCards: number, seedKey: string, sessionSeed: number): Map<number, number> {
-  const map = new Map<number, number>();
-  if (totalCards <= 0) return map;
-
-  const rand = createPrng(sessionSeed ^ hashSeed(seedKey));
-  const firstPos = totalCards >= 12 ? Math.floor(rand() * 7) : 0;
-  map.set(firstPos, 0);
-
-  let slotIndex = 1;
-  let nextPos = firstPos + MIN_PRO_GAP + Math.floor(rand() * PRO_GAP_SPREAD);
-  while (nextPos + 18 < totalCards) {
-    map.set(nextPos, slotIndex++);
-    nextPos += MIN_PRO_GAP + Math.floor(rand() * PRO_GAP_SPREAD);
-  }
-
-  return map;
-}
 
 interface IconGridProps {
   filteredIcons: string[];
@@ -90,7 +33,6 @@ export default function IconGrid({
   onSearchClear,
 }: IconGridProps) {
   const resolvedFilterKey = filterKey ?? `ui:${activeStyle}:${searchQuery.trim()}`;
-  const [sessionSeed] = useState(getSessionSeed);
 
   const [visibleCount, setVisibleCount] = useState(() => {
     try {
@@ -120,7 +62,6 @@ export default function IconGrid({
 
   const observerRef = useRef<IntersectionObserver | null>(null);
   const totalCards = filteredIcons.length;
-  const isSearching = Boolean(searchQuery.trim());
 
   const [prevFilterKey, setPrevFilterKey] = useState(resolvedFilterKey);
   if (prevFilterKey !== resolvedFilterKey) {
@@ -128,34 +69,19 @@ export default function IconGrid({
     setVisibleCount(INITIAL_BATCH);
   }
 
-  const proPositions = useMemo(() => {
-    if (isSearching || totalCards === 0) return new Map<number, number>();
-    return buildProCardPositions(totalCards, resolvedFilterKey, sessionSeed);
-  }, [isSearching, totalCards, resolvedFilterKey, sessionSeed]);
-
   const visibleSliceCount = Math.min(visibleCount, totalCards);
 
   const visibleItems = useMemo(() => {
-    const slice = filteredIcons.slice(0, visibleCount);
-    const items: ReactNode[] = [];
-    for (let i = 0; i < slice.length; i++) {
-      const promoSlot = proPositions.get(i);
-      if (promoSlot !== undefined) {
-        items.push(<ReiconProCard key={`reicon-pro-${promoSlot}`} id={promoSlot} />);
-      }
-      const name = slice[i];
-      items.push(
-        <IconCard
-          key={name}
-          name={name}
-          category={categoryMap?.[name]}
-          weight={displayWeight}
-          size={displaySize}
-        />
-      );
-    }
-    return items;
-  }, [filteredIcons, visibleCount, proPositions, categoryMap, displayWeight, displaySize]);
+    return filteredIcons.slice(0, visibleCount).map((name) => (
+      <IconCard
+        key={name}
+        name={name}
+        category={categoryMap?.[name]}
+        weight={displayWeight}
+        size={displaySize}
+      />
+    ));
+  }, [filteredIcons, visibleCount, categoryMap, displayWeight, displaySize]);
 
   const hasMore = visibleCount < totalCards;
 
@@ -291,7 +217,7 @@ export default function IconGrid({
         <Highlight
           className="absolute inset-0 rounded-2xl sm:rounded-[18px] border border-white/[0.08] bg-white/[0.04] pointer-events-none"
         >
-          <div className="grid grid-flow-dense grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-2 sm:gap-2.5">
+          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-9 gap-2 sm:gap-2.5">
             {visibleItems}
           </div>
         </Highlight>

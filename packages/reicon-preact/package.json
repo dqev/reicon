@@ -1,0 +1,29 @@
+{
+  "name": "reicon-preact",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Preact icon components for Reicon.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./icons/*": {
+      "import": "./dist/icons/*.js",
+      "types": "./dist/icons/*.d.ts"
+    },
+    "./createIcon": {
+      "import": "./dist/createIcon.js",
+      "types": "./dist/createIcon.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs"
+  },
+  "peerDependencies": {
+    "preact": ">=10.0.0"
+  }
+}

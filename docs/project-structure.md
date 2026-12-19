@@ -39,6 +39,9 @@ reicon/
 │   ├── reicon-vue/              # reicon-vue    (Vue 3)
 │   ├── reicon-svelte/           # reicon-svelte (Svelte 4/5)
 │   ├── reicon-astro/            # reicon-astro  (Astro)
+│   ├── reicon-hono/             # reicon-hono   (Hono JSX)
+│   ├── reicon-solid/            # reicon-solid  (SolidJS)
+│   ├── reicon-preact/           # reicon-preact (Preact)
 │   ├── reicon/                  # reicon        (vanilla JS + Web Component)
 │   ├── reicon-mcp/              # reicon-mcp    (MCP Microservice Server & CLI)
 │   │   ├── scripts/build.cjs    # Bundles offline search index + server

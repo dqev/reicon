@@ -1,6 +1,6 @@
 You are working with **Reicon** — an MIT-licensed library of 2,676 handcrafted icons in 38 categories, with Outline and Filled weights for every icon. No account, license key, or attribution required.
 
-Packages: `reicon-react`, `reicon-vue`, `reicon-svelte`, `reicon-angular`, `reicon-astro`, `reicon-react-native`, `reicon` (vanilla JS), HTML/CDN, Flutter, and Jetpack Compose.
+Packages: `reicon-react`, `reicon-vue`, `reicon-svelte`, `reicon-angular`, `reicon-astro`, `reicon-hono`, `reicon-solid`, `reicon-preact`, `reicon-react-native`, `reicon` (vanilla JS), HTML/CDN, Flutter, and Jetpack Compose.
 
 ---
 
@@ -47,6 +47,9 @@ Packages: `reicon-react`, `reicon-vue`, `reicon-svelte`, `reicon-angular`, `reic
 | Svelte | `npm i reicon-svelte` | `import { Trash } from 'reicon-svelte'` | `<Trash size={20} />` |
 | Angular 20+ | `npm i reicon-angular` | `import { TrashComponent } from 'reicon-angular'` | `<ri-trash [size]="20"></ri-trash>` |
 | Astro | `npm i reicon-astro` | `import { Trash } from 'reicon-astro'` | `<Trash size={20} />` |
+| Hono | `npm i reicon-hono` | `import { Trash } from 'reicon-hono'` | `<Trash size={20} />` |
+| SolidJS | `npm i reicon-solid` | `import { Trash } from 'reicon-solid'` | `<Trash size={20} />` |
+| Preact | `npm i reicon-preact` | `import { Trash } from 'reicon-preact'` | `<Trash size={20} />` |
 | React Native | `npm i reicon-react-native react-native-svg` | `import { Trash } from 'reicon-react-native'` | `<Trash size={20} />` |
 | Vanilla JS | `npm i reicon` | `import { Trash } from 'reicon'` | `Trash({ size: 20 })` |
 | HTML / CDN | `<script src="https://unpkg.com/reicon/cdn/reicon.js"></script>` | — | `<re-icon icon="trash" size="20"></re-icon>` |
@@ -54,7 +57,7 @@ Packages: `reicon-react`, `reicon-vue`, `reicon-svelte`, `reicon-angular`, `reic
 | Compose | `dev.reicon:reicon-compose:main-SNAPSHOT` | `import dev.reicon.Trash` | `ReiconIcon(Trash.Outline, contentDescription = "Delete")` |
 
 **Filled weight:**
-- React/Vue/Svelte/Astro/React Native/Angular: `weight="Filled"`
+- React/Vue/Svelte/Astro/Hono/Solid/Preact/React Native/Angular: `weight="Filled"`
 - CDN: `weight="filled"` (lowercase)
 - Vanilla JS: `{ weight: 'Filled' }`
 - Compose: `Trash.Filled` · Flutter: `Reicon.filled.trash`

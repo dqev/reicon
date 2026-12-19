@@ -9,6 +9,9 @@ import ReactNativeDocs from './frameworks/ReactNativeDocs';
 import VueDocs from './frameworks/VueDocs';
 import SvelteDocs from './frameworks/SvelteDocs';
 import AstroDocs from './frameworks/AstroDocs';
+import HonoDocs from './frameworks/HonoDocs';
+import SolidDocs from './frameworks/SolidDocs';
+import PreactDocs from './frameworks/PreactDocs';
 import FlutterDocs from './frameworks/FlutterDocs';
 import ComposeDocs from './frameworks/ComposeDocs';
 import CdnDocs from './frameworks/CdnDocs';
@@ -52,6 +55,9 @@ interface Props {
   vueDocs: string;
   svelteDocs: string;
   astroDocs: string;
+  honoDocs: string;
+  solidDocs: string;
+  preactDocs: string;
   flutterDocs: string;
   composeDocs: string;
   figmaDocs: string;
@@ -95,6 +101,9 @@ export default function DocsContent({
   vueDocs,
   svelteDocs,
   astroDocs,
+  honoDocs,
+  solidDocs,
+  preactDocs,
   figmaDocs,
   vscodeDocs,
   mcpDocs,
@@ -139,6 +148,9 @@ export default function DocsContent({
                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-vue</code>,{' '}
                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-svelte</code>,{' '}
                      <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-astro</code>,{' '}
+                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-hono</code>,{' '}
+                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-solid</code>,{' '}
+                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-preact</code>,{' '}
                      <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon_flutter</code>, and{' '}
                      <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-compose</code>.
                   </p>
@@ -181,6 +193,12 @@ export default function DocsContent({
                 <SvelteDocs markdownContent={svelteDocs} copiedField={copiedField} onCopy={copyToClipboard} />
               ) : framework === 'astro' ? (
                 <AstroDocs markdownContent={astroDocs} copiedField={copiedField} onCopy={copyToClipboard} />
+              ) : framework === 'hono' ? (
+                <HonoDocs markdownContent={honoDocs} copiedField={copiedField} onCopy={copyToClipboard} />
+              ) : framework === 'solid' ? (
+                <SolidDocs markdownContent={solidDocs} copiedField={copiedField} onCopy={copyToClipboard} />
+              ) : framework === 'preact' ? (
+                <PreactDocs markdownContent={preactDocs} copiedField={copiedField} onCopy={copyToClipboard} />
               ) : framework === 'flutter' ? (
                 <FlutterDocs markdownContent={flutterDocs} copiedField={copiedField} onCopy={copyToClipboard} />
               ) : framework === 'compose' ? (

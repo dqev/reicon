@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef } from 'react';
 import { motion } from 'motion/react';
-import { ChevronExpandY } from 'reicon-react';
+import { ChevronExpandY, Compass, Code, Settings, Palette, HelpCircle } from 'reicon-react';
 import { FrameworkIcon } from '../framework/icons';
 import { FRAMEWORKS, NAV_ITEMS, Framework } from '../framework/constants';
 
@@ -57,7 +57,7 @@ export default function DocsLeftSidebar({
             <div className="reicon-sidebar-group">
                 <div className="sidebar-section-header">
                     <div className="sidebar-icon-box">
-                        <re-icon icon="compass" size="13" />
+                        <Compass size={13} aria-hidden="true" />
                     </div>
                     <span>Getting Started</span>
                 </div>
@@ -71,7 +71,7 @@ export default function DocsLeftSidebar({
             <div className="reicon-sidebar-group">
                 <div className="sidebar-section-header">
                     <div className="sidebar-icon-box">
-                        <re-icon icon="code" size="13" />
+                        <Code size={13} aria-hidden="true" />
                     </div>
                     <span>Framework</span>
                 </div>
@@ -90,7 +90,7 @@ export default function DocsLeftSidebar({
                                     </>
                                 ) : (
                                     <>
-                                        <re-icon icon="code" size="14" className="text-text-base/40" />
+                                        <Code size={14} className="text-text-base/40" aria-hidden="true" />
                                         <span className="text-[12px] text-text-base/40 font-medium">Select</span>
                                     </>
                                 )}
@@ -130,7 +130,7 @@ export default function DocsLeftSidebar({
             <div className="reicon-sidebar-group">
                 <div className="sidebar-section-header">
                     <div className="sidebar-icon-box">
-                        <re-icon icon="settings" size="13" />
+                        <Settings size={13} aria-hidden="true" />
                     </div>
                     <span>Basics</span>
                 </div>
@@ -144,7 +144,7 @@ export default function DocsLeftSidebar({
             <div className="reicon-sidebar-group">
                 <div className="sidebar-section-header">
                     <div className="sidebar-icon-box">
-                        <re-icon icon="palette" size="13" />
+                        <Palette size={13} aria-hidden="true" />
                     </div>
                     <span>Guides</span>
                 </div>
@@ -158,7 +158,7 @@ export default function DocsLeftSidebar({
             <div className="reicon-sidebar-group">
                 <div className="sidebar-section-header">
                     <div className="sidebar-icon-box">
-                        <re-icon icon="help-circle" size="13" />
+                        <HelpCircle size={13} aria-hidden="true" />
                     </div>
                     <span>Advanced</span>
                 </div>

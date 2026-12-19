@@ -1,3 +1,5 @@
+import { List } from 'reicon-react';
+
 interface PageSection { id: string; label: string }
 
 interface Props {
@@ -17,7 +19,7 @@ export default function DocsRightSidebar({
             <div className="reicon-sidebar-group">
                 <div className="sidebar-section-header">
                     <div className="sidebar-icon-box">
-                        <re-icon icon="list" size="13" />
+                        <List size={13} aria-hidden="true" />
                     </div>
                     <span>On this page</span>
                 </div>

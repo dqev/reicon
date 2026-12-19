@@ -49,6 +49,9 @@ export default function DocsPage() {
     vueDocs,
     svelteDocs,
     astroDocs,
+    honoDocs,
+    solidDocs,
+    preactDocs,
     figmaDocs,
     vscodeDocs,
     mcpDocs,
@@ -125,6 +128,9 @@ export default function DocsPage() {
           vueDocs={vueDocs}
           svelteDocs={svelteDocs}
           astroDocs={astroDocs}
+          honoDocs={honoDocs}
+          solidDocs={solidDocs}
+          preactDocs={preactDocs}
           figmaDocs={figmaDocs}
           vscodeDocs={vscodeDocs}
           mcpDocs={mcpDocs}

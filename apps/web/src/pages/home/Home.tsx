@@ -48,7 +48,7 @@ export default function HomePage() {
           "url": "https://reicon.dev",
           "license": "https://opensource.org/licenses/MIT",
           "creator": { "@type": "Person", "name": "Dev Chauhan", "url": "https://devc.in" },
-          "keywords": ["SVG icons", "React icons", "Angular icons", "React Native icons", "Vue icons", "Svelte icons", "Figma icons", "open source", "MIT"],
+          "keywords": ["SVG icons", "React icons", "Angular icons", "React Native icons", "Vue icons", "Svelte icons", "Hono icons", "SolidJS icons", "Preact icons", "Figma icons", "open source", "MIT"],
           "isAccessibleForFree": true,
           "distribution": [
             { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.npmjs.com/package/reicon", "name": "reicon (npm)" },
@@ -57,16 +57,19 @@ export default function HomePage() {
             { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.npmjs.com/package/reicon-react-native", "name": "reicon-react-native (npm)" },
             { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.npmjs.com/package/reicon-vue", "name": "reicon-vue (npm)" },
             { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.npmjs.com/package/reicon-svelte", "name": "reicon-svelte (npm)" },
+            { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.npmjs.com/package/reicon-hono", "name": "reicon-hono (npm)" },
+            { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.npmjs.com/package/reicon-solid", "name": "reicon-solid (npm)" },
+            { "@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.npmjs.com/package/reicon-preact", "name": "reicon-preact (npm)" },
           ],
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@type": "HowTo",
           "name": "How to install and use Reicon icons",
-          "description": "Install Reicon icons in a React, Angular, React Native, Vue, Svelte, or vanilla HTML project.",
+          "description": "Install Reicon icons in a React, Angular, React Native, Vue, Svelte, Astro, Hono, SolidJS, Preact, or vanilla HTML project.",
           "totalTime": "PT2M",
           "step": [
-            { "@type": "HowToStep", "name": "Install the package", "text": "Run 'npm install reicon-react' for React, 'npm install reicon-angular' for Angular 20+, 'npm install reicon-react-native' for React Native, 'npm install reicon-vue' for Vue 3, or 'npm install reicon-svelte' for Svelte.", "url": "https://reicon.dev/docs" },
+            { "@type": "HowToStep", "name": "Install the package", "text": "Run 'npm install reicon-react' for React, 'npm install reicon-angular' for Angular 20+, 'npm install reicon-react-native' for React Native, 'npm install reicon-vue' for Vue 3, 'npm install reicon-svelte' for Svelte, 'npm install reicon-hono' for Hono, 'npm install reicon-solid' for SolidJS, or 'npm install reicon-preact' for Preact.", "url": "https://reicon.dev/docs" },
             { "@type": "HowToStep", "name": "Import the icon", "text": "Import by name: import { Home } from 'reicon-react';", "url": "https://reicon.dev/docs" },
             { "@type": "HowToStep", "name": "Render with props", "text": "Render: <Home size={24} weight=\"Outline\" color=\"currentColor\" />", "url": "https://reicon.dev/docs" },
           ],

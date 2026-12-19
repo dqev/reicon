@@ -59,6 +59,39 @@ import { Home, ShieldCheck, Bell } from 'reicon-astro';
 
 Props: size (default 24), weight ("Outline" | "Filled"), color (default "currentColor"), class.`,
 
+  'reicon-hono': `Install reicon-hono. ${PM_HINT}
+
+Usage in Hono JSX:
+import { Home, ShieldCheck, Bell } from 'reicon-hono';
+
+<Home size={24} />
+<ShieldCheck size={24} color="#9B8AFB" />
+<Bell size={24} weight="Filled" class="w-6 h-6" />
+
+Props: size (default 24), weight ("Outline" | "Filled"), color (default "currentColor"), strokeWidth, class / className.`,
+
+  'reicon-solid': `Install reicon-solid. ${PM_HINT}
+
+Usage in SolidJS:
+import { Home, ShieldCheck, Bell } from 'reicon-solid';
+
+<Home size={24} />
+<ShieldCheck size={24} color="#9B8AFB" />
+<Bell size={24} weight="Filled" class="w-6 h-6" />
+
+Props: size (default 24), weight ("Outline" | "Filled"), color (default "currentColor"), strokeWidth, class / className.`,
+
+  'reicon-preact': `Install reicon-preact. ${PM_HINT}
+
+Usage in Preact:
+import { Home, ShieldCheck, Bell } from 'reicon-preact';
+
+<Home size={24} />
+<ShieldCheck size={24} color="#9B8AFB" />
+<Bell size={24} weight="Filled" class="w-6 h-6" />
+
+Props: size (default 24), weight ("Outline" | "Filled"), color (default "currentColor"), strokeWidth, class / className.`,
+
   'reicon-angular': `Install reicon-angular (Angular 20+ standalone). ${PM_HINT}
 
 Usage:

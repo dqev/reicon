@@ -16,10 +16,10 @@ function og(filename) {
 // ── Site-wide defaults (used as fallbacks in index.html) ─────────────────────
 export const SITE_DEFAULTS = {
   title: 'Reicon - Open-Source Icon Library for Designers & Developers',
-  description: 'Reicon - Free open-source SVG icons. 2,700+ handcrafted icons for React, Angular, Vue, Svelte, Flutter, Figma & more.',
-  keywords: 'free icon library, open source icons, SVG icons, React icons, Angular icons, Vue icons, Flutter icons, Figma icons, reicon, MIT license',
+  description: 'Reicon - Free open-source SVG icons. 2,700+ handcrafted icons for React, Angular, Vue, Svelte, Hono, SolidJS, Preact, Flutter, Figma & more.',
+  keywords: 'free icon library, open source icons, SVG icons, React icons, Angular icons, Vue icons, Svelte icons, Hono icons, SolidJS icons, Preact icons, Flutter icons, Figma icons, reicon, MIT license',
   ogTitle: 'Reicon - Open-Source Icon Library for Designers & Developers',
-  ogDescription: 'Reicon is a free, open-source vector icon library with 2,700+ handcrafted SVG icons - built for designers and developers. Official packages for React, Angular, Vue, Svelte, React Native, Flutter, JavaScript, Figma, VS Code, and AI MCP agents. MIT licensed.',
+  ogDescription: 'Reicon is a free, open-source vector icon library with 2,700+ handcrafted SVG icons - built for designers and developers. Official packages for React, Angular, Vue, Svelte, Astro, Hono, SolidJS, Preact, React Native, Flutter, JavaScript, Figma, VS Code, and AI MCP agents. MIT licensed.',
   ogImage: og('og-image.png'),
 };
 
@@ -28,7 +28,7 @@ export const ROUTES = [
   {
     path: '/',
     title: 'Reicon - Open-Source Icon Library for Designers & Developers',
-    description: 'Reicon - Free open-source SVG icons. 2,700+ handcrafted icons for React, Angular, Vue, Svelte, Flutter, Figma & more.',
+    description: 'Reicon - Free open-source SVG icons. 2,700+ handcrafted icons for React, Angular, Vue, Svelte, Hono, SolidJS, Preact, Flutter, Figma & more.',
     ogImage: og('og-image.png'),
     priority: '1.0',
     changefreq: 'weekly',
@@ -44,7 +44,7 @@ export const ROUTES = [
   {
     path: '/docs',
     title: 'Reicon Docs - Get Started',
-    description: 'Get started with Reicon. Install and use icons in React, Angular, Vue, Svelte, Flutter, Figma, VS Code, and MCP.',
+    description: 'Get started with Reicon. Install and use icons in React, Angular, Vue, Svelte, Astro, Hono, SolidJS, Preact, Flutter, Figma, VS Code, and MCP.',
     ogImage: og('docs.png'),
     priority: '0.8',
     changefreq: 'monthly',
@@ -94,6 +94,30 @@ export const ROUTES = [
     title: 'Reicon for Astro - Reicon',
     description: 'Install and use Reicon in Astro projects. Import Astro components, customize props, tree-shake unused icons.',
     ogImage: og('docs-astro.png'),
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/docs/hono',
+    title: 'Reicon for Hono - Reicon',
+    description: 'Install and use Reicon in Hono JSX projects. Import icon components for SSR and hono/jsx/dom.',
+    ogImage: og('docs.png'),
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/docs/solid',
+    title: 'Reicon for SolidJS - Reicon',
+    description: 'Install and use Reicon in SolidJS and SolidStart. Reactive SVG icon components with SSR support.',
+    ogImage: og('docs.png'),
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/docs/preact',
+    title: 'Reicon for Preact - Reicon',
+    description: 'Install and use Reicon in Preact. Lightweight icon components with forwardRef and TypeScript support.',
+    ogImage: og('docs.png'),
     priority: '0.8',
     changefreq: 'monthly',
   },
@@ -156,7 +180,7 @@ export const ROUTES = [
   {
     path: '/packages',
     title: 'Reicon Packages - Reicon',
-    description: 'Official Reicon packages for React, Angular, React Native, Vue, Svelte, Flutter, JavaScript, and file icons.',
+    description: 'Official Reicon packages for React, Angular, React Native, Vue, Svelte, Astro, Hono, SolidJS, Preact, Flutter, JavaScript, and file icons.',
     ogImage: og('packages.png'),
     priority: '0.7',
     changefreq: 'monthly',
@@ -219,7 +243,7 @@ export const GLOBAL_JSON_LD = [
     'name': 'Reicon',
     'alternateName': ['Reicon Icons', 'Reicon Icon Library', 'reicon-mcp'],
     'url': SITE,
-    'description': 'Reicon is a free, open-source SVG icon library for designers and developers. Pixel-perfect, handcrafted icons for React, Angular, React Native, Vue, Svelte, Flutter, Figma, and the web. Includes an MCP server and CLI for AI agent icon search and codegen.',
+    'description': 'Reicon is a free, open-source SVG icon library for designers and developers. Pixel-perfect, handcrafted icons for React, Angular, React Native, Vue, Svelte, Astro, Hono, SolidJS, Preact, Flutter, Figma, and the web. Includes an MCP server and CLI for AI agent icon search and codegen.',
     'disambiguatingDescription': 'Reicon (reicon.dev) is an open-source SVG icon library for web designers and developers. It is not the Windows desktop icon restore utility ReIcon by Sordum.org.',
     'applicationCategory': 'DesignApplication',
     'applicationSubCategory': 'Icon Library',
@@ -270,13 +294,13 @@ export const GLOBAL_JSON_LD = [
       },
       {
         '@type': 'Question',
-        'name': 'Does Reicon work with React, Angular, React Native, Vue, and Svelte?',
-        'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes. Install reicon-react for React, reicon-angular for Angular 20+, reicon-react-native for React Native, reicon-vue for Vue 3, or reicon-svelte for Svelte.' },
+        'name': 'Does Reicon work with React, Angular, React Native, Vue, Svelte, Hono, SolidJS, and Preact?',
+        'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes. Install reicon-react for React, reicon-angular for Angular 20+, reicon-react-native for React Native, reicon-vue for Vue 3, reicon-svelte for Svelte, reicon-astro for Astro, reicon-hono for Hono, reicon-solid for SolidJS, or reicon-preact for Preact.' },
       },
       {
         '@type': 'Question',
         'name': 'How do I install Reicon?',
-        'acceptedAnswer': { '@type': 'Answer', 'text': "Run 'npm install reicon-react' for React, 'npm install reicon-angular' for Angular 20+, 'npm install reicon-react-native' for React Native, or use the CDN. See reicon.dev/docs for full instructions." },
+        'acceptedAnswer': { '@type': 'Answer', 'text': "Run 'npm install reicon-react' for React, 'npm install reicon-hono' for Hono, 'npm install reicon-solid' for SolidJS, 'npm install reicon-preact' for Preact, 'npm install reicon-angular' for Angular 20+, or use the CDN. See reicon.dev/docs for full instructions." },
       },
       {
         '@type': 'Question',
@@ -295,7 +319,7 @@ export const GLOBAL_JSON_LD = [
 // ── Sitemap volatile routes (get today's date on every build) ─────────────────
 export const VOLATILE_ROUTES = new Set([
   '/', '/icons', '/docs', '/docs/react', '/docs/react-native',
-  '/docs/vue', '/docs/svelte', '/docs/astro', '/docs/vanilla', '/docs/angular', '/docs/figma',
+  '/docs/vue', '/docs/svelte', '/docs/astro', '/docs/hono', '/docs/solid', '/docs/preact', '/docs/vanilla', '/docs/angular', '/docs/figma',
   '/docs/vscode', '/docs/mcp', '/docs/svg', '/docs/flutter', '/docs/compose',
   '/packages', '/sponsor',
 ]);

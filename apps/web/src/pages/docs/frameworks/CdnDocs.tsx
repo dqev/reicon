@@ -15,7 +15,7 @@ export default function CdnDocs({ markdownContent, copiedField, onCopy }: Props)
     <section id="cdn" data-section className="mb-16 scroll-mt-24">
       <SectionHeader
         id="cdn"
-        title="CDN & JS"
+        title="CDN"
         level="h2"
         markdownContent={markdownContent}
         icon={<IoLogoJavascript className="text-yellow-400" size={30} />}

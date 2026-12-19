@@ -106,6 +106,9 @@ export const AstroIcon = ({ size = 16 }: { size?: number }) => {
     );
 };
 
+import { HonoIcon, SolidIcon, PreactIcon } from '@/components/docs/framework/icons';
+export { HonoIcon, SolidIcon, PreactIcon };
+
 const FrameworkIcon = ({ id, size = 16 }: { id: string; size?: number }) => {
     if (id === 'react') return <FaReact className="text-[#61DAFB]" size={size} />;
     if (id === 'react-native') return <FaReact className="text-[#61DAFB]" size={size} />;
@@ -113,6 +116,9 @@ const FrameworkIcon = ({ id, size = 16 }: { id: string; size?: number }) => {
     if (id === 'vue') return <VueIcon size={size} />;
     if (id === 'svelte') return <SvelteIcon size={size} />;
     if (id === 'astro') return <AstroIcon size={size} />;
+    if (id === 'hono') return <HonoIcon size={size} />;
+    if (id === 'solid') return <SolidIcon size={size} />;
+    if (id === 'preact') return <PreactIcon size={size} />;
     if (id === 'figma') return <FigmaIcon size={size} />;
     if (id === 'vscode') return <VscodeIcon size={size} />;
     if (id === 'mcp') return <McpIcon size={size} />;

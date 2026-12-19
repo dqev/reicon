@@ -55,7 +55,7 @@ export default function FaqHelmet() {
             'name': 'Does Reicon work with React, Angular, Vue, Svelte, and Figma?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Yes, Reicon icons are available as SVGs with first-class support for React, Angular 20+, React Native, Vue, Svelte, Figma, and other popular design and development tools. Install via npm with reicon-react, reicon-angular, reicon-react-native, reicon-vue, or reicon-svelte.'
+              'text': 'Yes, Reicon icons are available as SVGs with first-class support for React, Angular 20+, React Native, Vue, Svelte, Astro, Hono, SolidJS, Preact, Figma, and other popular design and development tools. Install via npm with reicon-react, reicon-angular, reicon-react-native, reicon-vue, reicon-svelte, reicon-astro, reicon-hono, reicon-solid, or reicon-preact.'
             }
           },
           {

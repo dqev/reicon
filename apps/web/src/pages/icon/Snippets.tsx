@@ -1,6 +1,9 @@
-import { AstroIcon, ComposeIcon, FlutterIcon } from '@/components/docs/framework/icons';
+import { AstroIcon, ComposeIcon, FlutterIcon, HonoIcon, PreactIcon, SolidIcon } from '@/components/docs/framework/icons';
 
 export const AstroLogo = () => <AstroIcon size={14} />;
+export const HonoLogo = () => <HonoIcon size={14} />;
+export const SolidLogo = () => <SolidIcon size={14} />;
+export const PreactLogo = () => <PreactIcon size={14} />;
 export const FlutterLogo = () => <FlutterIcon size={14} />;
 export const ComposeLogo = () => <ComposeIcon size={14} />;
 export const CdnLogo = ({ size = 14 }: { size?: number }) => (
@@ -164,6 +167,51 @@ export function SvelteSnippet({ pascalName, filled }: { pascalName: string; fill
       <span className="text-[#c678dd]">from</span><span className="text-[#98c379]"> 'reicon-svelte'</span><span className="text-text-base/30">;</span>
       {'\n'}
       <span className="text-text-base/30">{'</'}</span><span className="text-[#e06c75]">script</span><span className="text-text-base/30">{'>'}</span>
+      {'\n\n'}
+      <span className="text-text-base/70">{'<'}</span><span className="text-[#e06c75]">{pascalName}</span>
+      <span className="text-[#d19a66]"> size</span><span className="text-text-base/50">=</span><span className="text-text-base/70">{'{'}24{'}'}</span>
+      {filled && (<><span className="text-[#d19a66]"> weight</span><span className="text-text-base/50">=</span><span className="text-[#98c379]">"Filled"</span></>)}
+      <span className="text-text-base/70"> /{'>'}</span>
+    </>
+  );
+}
+
+export function HonoSnippet({ pascalName, filled }: { pascalName: string; filled: boolean }) {
+  return (
+    <>
+      <span className="text-[#c678dd]">import</span><span className="text-text-base/70">{' { '}</span>
+      <span className="text-[#e5c07b]">{pascalName}</span><span className="text-text-base/70">{' } '}</span>
+      <span className="text-[#c678dd]">from</span><span className="text-[#98c379]"> 'reicon-hono'</span><span className="text-text-base/30">;</span>
+      {'\n\n'}
+      <span className="text-text-base/70">{'<'}</span><span className="text-[#e06c75]">{pascalName}</span>
+      <span className="text-[#d19a66]"> size</span><span className="text-text-base/50">=</span><span className="text-text-base/70">{'{'}24{'}'}</span>
+      {filled && (<><span className="text-[#d19a66]"> weight</span><span className="text-text-base/50">=</span><span className="text-[#98c379]">"Filled"</span></>)}
+      <span className="text-text-base/70"> /{'>'}</span>
+    </>
+  );
+}
+
+export function SolidSnippet({ pascalName, filled }: { pascalName: string; filled: boolean }) {
+  return (
+    <>
+      <span className="text-[#c678dd]">import</span><span className="text-text-base/70">{' { '}</span>
+      <span className="text-[#e5c07b]">{pascalName}</span><span className="text-text-base/70">{' } '}</span>
+      <span className="text-[#c678dd]">from</span><span className="text-[#98c379]"> 'reicon-solid'</span><span className="text-text-base/30">;</span>
+      {'\n\n'}
+      <span className="text-text-base/70">{'<'}</span><span className="text-[#e06c75]">{pascalName}</span>
+      <span className="text-[#d19a66]"> size</span><span className="text-text-base/50">=</span><span className="text-text-base/70">{'{'}24{'}'}</span>
+      {filled && (<><span className="text-[#d19a66]"> weight</span><span className="text-text-base/50">=</span><span className="text-[#98c379]">"Filled"</span></>)}
+      <span className="text-text-base/70"> /{'>'}</span>
+    </>
+  );
+}
+
+export function PreactSnippet({ pascalName, filled }: { pascalName: string; filled: boolean }) {
+  return (
+    <>
+      <span className="text-[#c678dd]">import</span><span className="text-text-base/70">{' { '}</span>
+      <span className="text-[#e5c07b]">{pascalName}</span><span className="text-text-base/70">{' } '}</span>
+      <span className="text-[#c678dd]">from</span><span className="text-[#98c379]"> 'reicon-preact'</span><span className="text-text-base/30">;</span>
       {'\n\n'}
       <span className="text-text-base/70">{'<'}</span><span className="text-[#e06c75]">{pascalName}</span>
       <span className="text-[#d19a66]"> size</span><span className="text-text-base/50">=</span><span className="text-text-base/70">{'{'}24{'}'}</span>

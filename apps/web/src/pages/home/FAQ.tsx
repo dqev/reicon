@@ -24,7 +24,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Do they work outside React?",
-    answer: "Absolutely. We provide native packages for Angular, Vue 3, Svelte, React Native, Flutter, Compose, Astro, vanilla JavaScript, as well as Figma plugins and VS Code extensions."
+    answer: "Absolutely. We provide native packages for Angular, Vue 3, Svelte, React Native, Astro, Hono, SolidJS, Preact, Flutter, Compose, vanilla JavaScript, as well as Figma plugins and VS Code extensions."
   }
 ];
 

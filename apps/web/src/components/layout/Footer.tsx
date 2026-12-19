@@ -101,18 +101,6 @@ export default function Footer() {
           />
         </p>
       </div>
-
-      <div className="footer-art">
-        <img
-          src="/ui/footer.webp"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-          width="2172"
-          height="724"
-        />
-      </div>
     </footer>
   );
 }

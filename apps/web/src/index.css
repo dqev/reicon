@@ -1729,28 +1729,10 @@ re-icon {
   text-decoration-color: currentColor;
 }
 
-.footer-art {
-  width: 100vw;
-  margin: 8px 0 -40px calc(50% - 50vw);
-  line-height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.footer-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 @media (max-width: 720px) {
   .footer {
     margin-top: 64px;
     padding: 0 20px 48px;
-  }
-
-  .footer-art {
-    margin-bottom: -48px;
   }
 
   .footer-top {

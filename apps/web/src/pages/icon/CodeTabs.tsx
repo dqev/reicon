@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { VanillaSnippet, CdnSnippet, ReactSnippet, AngularSnippet, ReactNativeSnippet, VueSnippet, SvelteSnippet, AstroSnippet, FlutterSnippet, ComposeSnippet, DirectSnippet } from './Snippets';
+import { VanillaSnippet, CdnSnippet, ReactSnippet, AngularSnippet, ReactNativeSnippet, VueSnippet, SvelteSnippet, AstroSnippet, HonoSnippet, SolidSnippet, PreactSnippet, FlutterSnippet, ComposeSnippet, DirectSnippet } from './Snippets';
 import { EASE } from './utils';
 
 interface CodeTabsProps {
@@ -74,6 +74,9 @@ export default function CodeTabs({
               {codeTab === 'vue' && <VueSnippet pascalName={pascalName} filled={fw} />}
               {codeTab === 'svelte' && <SvelteSnippet pascalName={pascalName} filled={fw} />}
               {codeTab === 'astro' && <AstroSnippet pascalName={pascalName} filled={fw} />}
+              {codeTab === 'hono' && <HonoSnippet pascalName={pascalName} filled={fw} />}
+              {codeTab === 'solid' && <SolidSnippet pascalName={pascalName} filled={fw} />}
+              {codeTab === 'preact' && <PreactSnippet pascalName={pascalName} filled={fw} />}
               {codeTab === 'flutter' && <FlutterSnippet pascalName={pascalName} flutterName={name ? name.replace(/-([a-z])/g, (_, c) => c.toUpperCase()) : ''} filled={fw} />}
               {codeTab === 'compose' && <ComposeSnippet pascalName={pascalName} filled={fw} />}
               {codeTab === 'direct' && <DirectSnippet pascalName={pascalName} />}

@@ -1,7 +1,7 @@
 import { FaReact } from 'react-icons/fa';
 import { IoLogoJavascript } from 'react-icons/io5';
 import { VscVscodeInsiders } from 'react-icons/vsc';
-import { AngularIcon, AstroIcon, FigmaIcon, FlutterIcon, ComposeIcon, McpIcon, SvelteIcon, VueIcon, SvgIcon } from '@/components/docs/framework/icons';
+import { AngularIcon, AstroIcon, FigmaIcon, FlutterIcon, ComposeIcon, HonoIcon, McpIcon, PreactIcon, SolidIcon, SvelteIcon, VueIcon, SvgIcon } from '@/components/docs/framework/icons';
 import { AntigravityIcon } from '../home/icons';
 
 export interface PackageItem {
@@ -94,6 +94,39 @@ export const PACKAGES: PackageItem[] = [
         sourceUrl: 'https://github.com/dqev/reicon',
         guideUrl: '/docs/astro',
         version: 'v1.0.1',
+    },
+    {
+        id: 'hono',
+        name: 'reicon-hono',
+        npmPkg: 'reicon-hono',
+        description: 'Hono JSX icon components for Reicon. Tree-shakeable, TypeScript-ready, works in SSR and hono/jsx/dom.',
+        icon: <HonoIcon size={48} />,
+        npmUrl: 'https://www.npmjs.com/package/reicon-hono',
+        sourceUrl: 'https://github.com/dqev/reicon/tree/main/packages/reicon-hono',
+        guideUrl: '/docs/hono',
+        version: 'v1.0.0',
+    },
+    {
+        id: 'solid',
+        name: 'reicon-solid',
+        npmPkg: 'reicon-solid',
+        description: 'SolidJS icon components for Reicon. Fine-grained reactive props, tree-shakeable, TypeScript-ready, SSR compatible.',
+        icon: <SolidIcon size={48} />,
+        npmUrl: 'https://www.npmjs.com/package/reicon-solid',
+        sourceUrl: 'https://github.com/dqev/reicon/tree/main/packages/reicon-solid',
+        guideUrl: '/docs/solid',
+        version: 'v1.0.0',
+    },
+    {
+        id: 'preact',
+        name: 'reicon-preact',
+        npmPkg: 'reicon-preact',
+        description: 'Preact icon components for Reicon. Lightweight, tree-shakeable, forwardRef & TypeScript-ready.',
+        icon: <PreactIcon size={48} />,
+        npmUrl: 'https://www.npmjs.com/package/reicon-preact',
+        sourceUrl: 'https://github.com/dqev/reicon/tree/main/packages/reicon-preact',
+        guideUrl: '/docs/preact',
+        version: 'v1.0.0',
     },
     {
         id: 'flutter',

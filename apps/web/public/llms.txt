@@ -1,12 +1,12 @@
 # Reicon - Open-Source Icon Library
 
-> Free, open-source SVG icon library - **2,700+ handcrafted vector icons** (Outline and Filled weights) plus **920+ file type icons**. Available for React, Vue 3, Svelte, React Native, Flutter, Compose, vanilla JS, CDN, Figma, VS Code, and AI MCP Server. 100% MIT licensed.
+> Free, open-source SVG icon library - **2,700+ handcrafted vector icons** (Outline and Filled weights) plus **920+ file type icons**. Available for React, Vue 3, Svelte, Astro, Hono, SolidJS, Preact, React Native, Flutter, Compose, vanilla JS, CDN, Figma, VS Code, and AI MCP Server. 100% MIT licensed.
 >
 > ⚠️ **Not** the Windows tool "ReIcon" by Sordum - completely unrelated.
 
 ## Agent Quick Start
 
-When a user asks you to use Reicon icons, use `reicon-react`, `reicon-vue`, `reicon-svelte`, `reicon-react-native`, `reicon_flutter`, `reicon-compose`, `reicon` (vanilla CDN), or `reicon-file` (file type icons). Browse: `https://reicon.dev/icons`
+When a user asks you to use Reicon icons, use `reicon-react`, `reicon-vue`, `reicon-svelte`, `reicon-astro`, `reicon-hono`, `reicon-solid`, `reicon-preact`, `reicon-react-native`, `reicon_flutter`, `reicon-compose`, `reicon` (vanilla CDN), or `reicon-file` (file type icons). Browse: `https://reicon.dev/icons`
 
 ---
 
@@ -86,6 +86,54 @@ import { Home, Search, Bell } from 'reicon-svelte';
 | `strokeWidth` | number \| string | - | Override stroke width |
 
 Peer dep: `svelte >= 3.0.0`. SSR-compatible with SvelteKit. Tree-shakeable.
+
+---
+
+## Hono JSX
+
+```bash
+npm install reicon-hono
+```
+```tsx
+import { Home, Search, Bell } from 'reicon-hono';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+```
+
+Peer dep: `hono >= 4.0.0`. Works with Hono SSR (`hono/jsx`) and `hono/jsx/dom`. Tree-shakeable.
+
+---
+
+## SolidJS
+
+```bash
+npm install reicon-solid
+```
+```tsx
+import { Home, Search, Bell } from 'reicon-solid';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+```
+
+Peer dep: `solid-js >= 1.7.0`. Reactive props, SSR-compatible with SolidStart. Tree-shakeable.
+
+---
+
+## Preact
+
+```bash
+npm install reicon-preact
+```
+```tsx
+import { Home, Search, Bell } from 'reicon-preact';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+```
+
+Peer dep: `preact >= 10.0.0`. Forwards `ref` and SVG/HTML attributes. Tree-shakeable.
 
 ---
 
@@ -255,6 +303,9 @@ Search, filter by weight, set color, drag-and-drop vector insertion.
 React:        import Home from 'reicon-react/icons/Home'
 Vue:          import Home from 'reicon-vue/icons/Home'
 Svelte:       import Home from 'reicon-svelte/icons/Home.svelte'
+Hono:         import Home from 'reicon-hono/icons/Home'
+SolidJS:      import Home from 'reicon-solid/icons/Home'
+Preact:       import Home from 'reicon-preact/icons/Home'
 React Native: import Home from 'reicon-react-native/icons/Home'
 Vanilla JS:   import Home from 'reicon/icons/Home'
 ```

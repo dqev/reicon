@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SiJavascript, SiReact } from 'react-icons/si';
 import { FaReact } from 'react-icons/fa';
-import { FigmaIcon, VscodeIcon, VueIcon, SvelteIcon, McpIcon, FlutterIcon, ComposeIcon, AstroIcon } from './icons';
+import { FigmaIcon, VscodeIcon, VueIcon, SvelteIcon, McpIcon, FlutterIcon, ComposeIcon, AstroIcon, HonoIcon, SolidIcon, PreactIcon } from './icons';
 import { AngularIcon } from '@/components/docs/framework/icons';
 
 const INTEGRATIONS = [
@@ -24,6 +24,21 @@ const INTEGRATIONS = [
     to: '/docs/astro',
     title: 'Astro',
     icon: <AstroIcon size={15} />,
+  },
+  {
+    to: '/docs/hono',
+    title: 'Hono',
+    icon: <HonoIcon size={15} />,
+  },
+  {
+    to: '/docs/solid',
+    title: 'SolidJS',
+    icon: <SolidIcon size={15} />,
+  },
+  {
+    to: '/docs/preact',
+    title: 'Preact',
+    icon: <PreactIcon size={15} />,
   },
   {
     to: '/docs/figma',

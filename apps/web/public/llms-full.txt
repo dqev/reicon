@@ -44,6 +44,9 @@ arrow-down-circle    → ArrowDownCircle
 | React | `reicon-react` | 1.1.3 | `react >= 16.8.0` |
 | Vue 3 | `reicon-vue` | 1.1.1 | `vue ^3.0.0` |
 | Svelte | `reicon-svelte` | 1.0.0 | `svelte >= 3.0.0` |
+| Hono JSX | `reicon-hono` | 1.0.0 | `hono >= 4.0.0` |
+| SolidJS | `reicon-solid` | 1.0.0 | `solid-js >= 1.7.0` |
+| Preact | `reicon-preact` | 1.0.0 | `preact >= 10.0.0` |
 | React Native | `reicon-react-native` | 1.0.0 | `react >= 16.8.0`, `react-native >= 0.64.0`, `react-native-svg >= 12.0.0` |
 | MCP Server | `reicon-mcp` | 1.1.0 | Node >= 18 |
 | VS Code | `DevChauhan.reicon` | 1.0.3 | VS Code ^1.80.0 |
@@ -188,6 +191,69 @@ import Home from 'reicon-svelte/icons/Home.svelte';
 | `strokeWidth` | `number \| string` | - | Override stroke width |
 
 SSR-compatible with SvelteKit.
+
+---
+
+### Hono JSX (`reicon-hono`)
+
+**Install**: `npm install reicon-hono`
+
+```tsx
+import { Home, Search, Bell } from 'reicon-hono';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+<Bell size={32} weight="Filled" />
+```
+
+**Direct import**:
+```tsx
+import Home from 'reicon-hono/icons/Home';
+```
+
+Peer dep: `hono >= 4.0.0`. Compatible with `hono/jsx` SSR and `hono/jsx/dom`.
+
+---
+
+### SolidJS (`reicon-solid`)
+
+**Install**: `npm install reicon-solid`
+
+```tsx
+import { Home, Search, Bell } from 'reicon-solid';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+<Bell size={32} weight="Filled" />
+```
+
+**Direct import**:
+```tsx
+import Home from 'reicon-solid/icons/Home';
+```
+
+Peer dep: `solid-js >= 1.7.0`. Reactive props, SSR-compatible with SolidStart.
+
+---
+
+### Preact (`reicon-preact`)
+
+**Install**: `npm install reicon-preact`
+
+```tsx
+import { Home, Search, Bell } from 'reicon-preact';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+<Bell size={32} weight="Filled" />
+```
+
+**Direct import**:
+```tsx
+import Home from 'reicon-preact/icons/Home';
+```
+
+Peer dep: `preact >= 10.0.0`. Forwards `ref` and SVG/HTML attributes.
 
 ---
 

@@ -42,6 +42,10 @@ Reicon is organized as a monorepo. Here is a breakdown of what each folder conta
 | ├─ [`reicon-angular/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-angular) | Angular 20+ standalone wrapper components. |
 | ├─ [`reicon-vue/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-vue) | Vue 3 wrapper components. |
 | ├─ [`reicon-svelte/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-svelte) | Svelte wrapper components. |
+| ├─ [`reicon-astro/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-astro) | Astro wrapper components. |
+| ├─ [`reicon-hono/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-hono) | Hono JSX wrapper components. |
+| ├─ [`reicon-solid/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-solid) | SolidJS wrapper components. |
+| ├─ [`reicon-preact/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-preact) | Preact wrapper components. |
 | ├─ [`reicon-figma/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-figma) | Figma plugin build environment. |
 | └─ [`reicon-vscode/`](file:///Users/devchauhan/Documents/Website/reicon/packages/reicon-vscode) | VS Code Extension helper. |
 | [`scripts/`](file:///Users/devchauhan/Documents/Website/reicon/scripts) | Build and tooling utilities (Sitemap, SEO auditing, OG image generation). |

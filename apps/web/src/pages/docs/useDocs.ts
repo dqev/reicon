@@ -11,6 +11,9 @@ import reactNativeDocs from '@docs/react-native/index.md?raw';
 import vueDocs from '@docs/vue/index.md?raw';
 import svelteDocs from '@docs/svelte/index.md?raw';
 import astroDocs from '@docs/astro/index.md?raw';
+import honoDocs from '@docs/hono/index.md?raw';
+import solidDocs from '@docs/solid/index.md?raw';
+import preactDocs from '@docs/preact/index.md?raw';
 import flutterDocs from '@docs/flutter/index.md?raw';
 import composeDocs from '@docs/compose/index.md?raw';
 import figmaDocs from '@docs/figma/index.md?raw';
@@ -69,6 +72,9 @@ export function useDocs() {
       case 'vue': return 'vue/index.md';
       case 'svelte': return 'svelte/index.md';
       case 'astro': return 'astro/index.md';
+      case 'hono': return 'hono/index.md';
+      case 'solid': return 'solid/index.md';
+      case 'preact': return 'preact/index.md';
       case 'flutter': return 'flutter/index.md';
       case 'compose': return 'compose/index.md';
       case 'figma': return 'figma/index.md';
@@ -118,6 +124,9 @@ export function useDocs() {
       case 'vue': return vueDocs;
       case 'svelte': return svelteDocs;
       case 'astro': return astroDocs;
+      case 'hono': return honoDocs;
+      case 'solid': return solidDocs;
+      case 'preact': return preactDocs;
       case 'flutter': return flutterDocs;
       case 'compose': return composeDocs;
       case 'figma': return figmaDocs;
@@ -310,6 +319,9 @@ export function useDocs() {
     vueDocs,
     svelteDocs,
     astroDocs,
+    honoDocs,
+    solidDocs,
+    preactDocs,
     flutterDocs,
     composeDocs,
     figmaDocs,

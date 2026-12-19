@@ -8,6 +8,9 @@ export function getFrameworkSectionId(framework: Framework): string {
     case 'vue': return 'vue-docs';
     case 'svelte': return 'svelte-docs';
     case 'astro': return 'astro-docs';
+    case 'hono': return 'hono-docs';
+    case 'solid': return 'solid-docs';
+    case 'preact': return 'preact-docs';
     case 'flutter': return 'flutter-docs';
     case 'compose': return 'compose-docs';
     case 'figma': return 'figma';
@@ -26,6 +29,9 @@ export function getFrameworkLabel(framework: Framework): string {
     case 'vue': return 'Vue';
     case 'svelte': return 'Svelte';
     case 'astro': return 'Astro';
+    case 'hono': return 'Hono';
+    case 'solid': return 'SolidJS';
+    case 'preact': return 'Preact';
     case 'flutter': return 'Flutter';
     case 'compose': return 'Compose';
     case 'figma': return 'Figma';
