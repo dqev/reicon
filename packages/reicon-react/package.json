@@ -25,5 +25,8 @@
   },
   "peerDependencies": {
     "react": ">=16.8.0"
+  },
+  "devDependencies": {
+    "svgo": "^4.1.0"
   }
 }
