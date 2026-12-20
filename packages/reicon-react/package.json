@@ -18,6 +18,22 @@
     "./createIcon": {
       "import": "./dist/createIcon.js",
       "types": "./dist/createIcon.d.ts"
+    },
+    "./outline": {
+      "import": "./dist/outline/index.js",
+      "types": "./dist/outline/index.d.ts"
+    },
+    "./outline/*": {
+      "import": "./dist/outline/*.js",
+      "types": "./dist/outline/*.d.ts"
+    },
+    "./filled": {
+      "import": "./dist/filled/index.js",
+      "types": "./dist/filled/index.d.ts"
+    },
+    "./filled/*": {
+      "import": "./dist/filled/*.js",
+      "types": "./dist/filled/*.d.ts"
     }
   },
   "scripts": {

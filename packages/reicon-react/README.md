@@ -43,6 +43,17 @@ export default function App() {
 }
 ```
 
+### One weight per import
+
+Each component in `reicon-react` contains both drawings, so `weight` can switch between them. If a page shows an icon in only one weight, import it from `reicon-react/outline` or `reicon-react/filled`. These modules contain one drawing each and take no `weight` prop. Brand logos have only an Outline drawing, so they are only in `reicon-react/outline`.
+
+```tsx
+import { Home } from 'reicon-react/outline';
+import { HomeFilled } from 'reicon-react/filled';
+// or one module per icon:
+import Search3 from 'reicon-react/outline/Search3';
+```
+
 ## Component Props
 
 | Prop | Type | Default | Description |
