@@ -693,13 +693,43 @@ h6 {
   background: #181818;
   font-size: 13px;
   font-weight: 400;
-  line-height: 24.2px;
+  line-height: 1;
   color: #b5b5b5;
+  text-decoration: none;
   box-shadow:
     0 1px 3px 0 rgba(0, 0, 0, 0.04),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.02),
     inset 0 0 0 1px rgba(196, 196, 196, 0.05);
-  margin-bottom: 12px;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+a.hero-badge:hover {
+  background: #1f1f1f;
+  color: #ffffff;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.hero-eyebrow-icons {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hero-eyebrow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #121212;
+  box-shadow: 0 0 0 1.5px #181818;
+}
+
+.hero-eyebrow-icon + .hero-eyebrow-icon {
+  margin-left: -4px;
 }
 
 .hero-badge-dot {

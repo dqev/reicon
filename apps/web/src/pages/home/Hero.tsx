@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import ClayButton from '@/components/ui/Button';
 import { formatCount, useNpmDownloads } from '@/hooks/useNpmDownloads';
 import promptMarkdown from '@/docs/PROMPT.md?raw';
+import { HonoIcon, PreactIcon, SolidIcon } from './icons';
 
 interface Props {
   stars?: number | null;
@@ -46,11 +48,35 @@ export default function Hero(_props: Props = {}) {
         {/* Flex-1 wrapper: centers hero content in available space */}
         <div className="flex-1 flex flex-col items-center justify-center py-10 sm:py-14">
           <div className="w-full max-w-[820px] mx-auto flex flex-col items-center text-center">
-            {/* Top hero badge */}
-            <div className="hero-badge flex items-center justify-center gap-1.5 leading-none font-sans font-normal text-[13px] self-center">
-              <span className="leading-none font-sans font-normal tabular-nums">
-                {total === null ? 'npm downloads' : `${formatCount(total)} downloads`}
-              </span>
+            {/* Top hero badges */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+              <div className="hero-badge flex items-center justify-center gap-1.5 leading-none font-sans font-normal text-[13px]">
+                <span className="leading-none font-sans font-normal tabular-nums">
+                  {total === null ? 'npm downloads' : `${formatCount(total)} downloads`}
+                </span>
+              </div>
+
+              <Link
+                to="/packages"
+                className="hero-badge group"
+                aria-label="Newly added packages: Hono, SolidJS, and Preact"
+              >
+                <span>Newly added</span>
+                <span className="hero-eyebrow-icons" aria-hidden="true">
+                  <span className="hero-eyebrow-icon">
+                    <HonoIcon size={11} />
+                  </span>
+                  <span className="hero-eyebrow-icon">
+                    <SolidIcon size={11} />
+                  </span>
+                  <span className="hero-eyebrow-icon">
+                    <PreactIcon size={11} />
+                  </span>
+                </span>
+                <span className="text-white/40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-white/80" aria-hidden="true">
+                  →
+                </span>
+              </Link>
             </div>
 
             {/* Main title */}
