@@ -82,7 +82,7 @@ export async function run(argv: string[]) {
         console.error('Usage: reicon-mcp search <query>');
         process.exit(1);
       }
-      const result = handleSearchIcons({
+      const result = handleSearchIconsawait    const result = handleSearchIcons({
         query,
         weight: flags.weight as IconWeight | undefined,
         limit: flags.limit ? Number(flags.limit) : undefined,
