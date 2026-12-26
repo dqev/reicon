@@ -17,6 +17,12 @@ export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'color'> {
 
 export type IconComponent = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>;
 
+/** Props of an icon drawn in one weight (`reicon-react/outline`, `reicon-react/filled`): no `weight`. */
+export type SingleWeightIconProps = Omit<IconProps, 'weight'>;
+
+/** An icon drawn in one weight: `Heart` from `reicon-react/outline`, `HeartFilled` from `reicon-react/filled`. */
+export type SingleWeightIconComponent = ForwardRefExoticComponent<SingleWeightIconProps & RefAttributes<SVGSVGElement>>;
+
 export declare function createIcon(
   displayName: string,
   iconData: Partial<Record<string, string>>,
