@@ -5,7 +5,6 @@ import Playground from './Playground';
 import HowItWorks from './HowItWorks';
 import Testimonials from './Testimonials';
 import FAQ from './FAQ';
-import FrameworksMarquee from './FrameworksMarquee';
 
 export default function HomePage() {
   // Scroll-reveal for sections
@@ -85,8 +84,6 @@ export default function HomePage() {
       <Testimonials />
 
       <FAQ />
-
-      <FrameworksMarquee />
 
       <div className="h-5 md:h-12" />
     </main>

@@ -4,6 +4,7 @@ import ClayButton from '@/components/ui/Button';
 import { formatCount, useNpmDownloads } from '@/hooks/useNpmDownloads';
 import promptMarkdown from '@/docs/PROMPT.md?raw';
 import { HonoIcon, PreactIcon, SolidIcon } from './icons';
+import HeroIconBg from './HeroIconBg';
 
 interface Props {
   stars?: number | null;
@@ -44,6 +45,7 @@ export default function Hero(_props: Props = {}) {
 
   return (
     <section className="hero-section relative w-full flex flex-col items-center px-4 sm:px-6">
+      <HeroIconBg />
       <div className="w-full max-w-[1160px] mx-auto flex flex-col flex-1 relative z-[1]">
         {/* Flex-1 wrapper: centers hero content in available space */}
         <div className="flex-1 flex flex-col items-center justify-center py-10 sm:py-14">
