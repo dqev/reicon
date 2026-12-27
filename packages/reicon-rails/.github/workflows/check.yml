@@ -1,0 +1,30 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ruby-version: ["3.2", "3.3"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+
+      - name: Syntax check Ruby files
+        run: find lib test -name '*.rb' -exec ruby -c {} +
+
+      - name: Run verification suite
+        run: ruby test/verify.rb
+
+      - name: Build gem
+        run: gem build reicon-rails.gemspec

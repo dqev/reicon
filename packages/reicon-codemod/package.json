@@ -1,0 +1,41 @@
+{
+  "name": "reicon-codemod",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency codemod CLI to migrate React icon imports from lucide-react, @heroicons/react, and react-feather to reicon-react.",
+  "bin": {
+    "reicon-codemod": "./bin/reicon-codemod.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node test/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "reicon",
+    "reicon-react",
+    "codemod",
+    "migration",
+    "lucide-react",
+    "heroicons",
+    "react-feather",
+    "icons",
+    "cli"
+  ],
+  "author": {
+    "name": "devchauhan",
+    "email": "dev@devc.in",
+    "url": "https://devc.in"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dqev/reicon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dqev/reicon/issues"
+  },
+  "homepage": "https://reicon.dev"
+}

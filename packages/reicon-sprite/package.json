@@ -1,0 +1,13 @@
+{
+  "name": "reicon-sprite",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SVG sprite sheets, CSS helper, and subset CLI for Reicon icons.",
+  "bin": {
+    "reicon-sprite": "./bin/reicon-sprite.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node test/verify.mjs"
+  }
+}

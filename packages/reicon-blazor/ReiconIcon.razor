@@ -1,0 +1,192 @@
+@using System.Globalization
+
+@{
+    var markup = ReiconIcons.Get(Name, Weight);
+}
+@if (!string.IsNullOrEmpty(markup))
+{
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="@ResolvedSize" height="@ResolvedSize" fill="none" class="@MergedClass" style="@MergedStyle" aria-hidden="true" @attributes="FilteredAttributes">@((MarkupString)markup)</svg>
+}
+
+@code {
+    /// <summary>
+    /// Icon name in kebab-case or PascalCase (case-insensitive), e.g. <c>home</c> or <c>AngleDown</c>.
+    /// </summary>
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Visual weight variant. Falls back to <see cref="ReiconWeight.Outline"/> if filled is unavailable.
+    /// </summary>
+    [Parameter]
+    public ReiconWeight Weight { get; set; } = ReiconWeight.Outline;
+
+    /// <summary>
+    /// Icon width and height as a number (e.g. <c>24</c>) or CSS length string (e.g. <c>"1.5rem"</c>).
+    /// </summary>
+    [Parameter]
+    public object? Size { get; set; } = "24";
+
+    /// <summary>
+    /// Optional CSS color value applied via inline <c>color:</c> style. Sanitized against injection.
+    /// </summary>
+    [Parameter]
+    public string? Color { get; set; }
+
+    /// <summary>
+    /// Optional CSS class name(s) applied to the <c>&lt;svg&gt;</c> element.
+    /// </summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    /// <summary>
+    /// Optional inline CSS style declarations applied to the <c>&lt;svg&gt;</c> element.
+    /// </summary>
+    [Parameter]
+    public string? Style { get; set; }
+
+    /// <summary>
+    /// Additional HTML/SVG attributes splatted onto the rendered <c>&lt;svg&gt;</c> element.
+    /// </summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ResolvedSize => Size switch
+    {
+        null => "24",
+        string s when string.IsNullOrWhiteSpace(s) => "24",
+        string s => s.Trim(),
+        IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
+        _ => Size.ToString()?.Trim() is { Length: > 0 } str ? str : "24",
+    };
+
+    private string? MergedClass
+    {
+        get
+        {
+            var propClass = string.IsNullOrWhiteSpace(Class) ? null : Class.Trim();
+            var attrClass = GetAdditionalAttribute("class");
+            var trimmedAttr = string.IsNullOrWhiteSpace(attrClass) ? null : attrClass.Trim();
+
+            if (propClass is not null && trimmedAttr is not null)
+            {
+                return $"{propClass} {trimmedAttr}";
+            }
+
+            return propClass ?? trimmedAttr;
+        }
+    }
+
+    private string? MergedStyle
+    {
+        get
+        {
+            var propStyle = string.IsNullOrWhiteSpace(Style) ? null : Style.Trim().TrimEnd(';');
+            var attrStyle = GetAdditionalAttribute("style");
+            var trimmedAttr = string.IsNullOrWhiteSpace(attrStyle) ? null : attrStyle.Trim().TrimEnd(';');
+            var sanitizedColor = SanitizeColor(Color);
+
+            var parts = new List<string>(3);
+            if (propStyle is not null)
+            {
+                parts.Add(propStyle);
+            }
+            if (trimmedAttr is not null)
+            {
+                parts.Add(trimmedAttr);
+            }
+            if (sanitizedColor is not null)
+            {
+                parts.Add($"color:{sanitizedColor}");
+            }
+
+            return parts.Count > 0 ? string.Join(";", parts) : null;
+        }
+    }
+
+    private IReadOnlyDictionary<string, object>? FilteredAttributes
+    {
+        get
+        {
+            if (AdditionalAttributes is null || AdditionalAttributes.Count == 0)
+            {
+                return null;
+            }
+
+            var hasClass = false;
+            var hasStyle = false;
+            foreach (var key in AdditionalAttributes.Keys)
+            {
+                if (string.Equals(key, "class", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasClass = true;
+                }
+                else if (string.Equals(key, "style", StringComparison.OrdinalIgnoreCase))
+                {
+                    hasStyle = true;
+                }
+            }
+
+            if (!hasClass && !hasStyle)
+            {
+                return AdditionalAttributes;
+            }
+
+            var filtered = new Dictionary<string, object>(AdditionalAttributes.Count, StringComparer.OrdinalIgnoreCase);
+            foreach (var kvp in AdditionalAttributes)
+            {
+                if (!string.Equals(kvp.Key, "class", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(kvp.Key, "style", StringComparison.OrdinalIgnoreCase))
+                {
+                    filtered[kvp.Key] = kvp.Value;
+                }
+            }
+
+            return filtered;
+        }
+    }
+
+    private string? GetAdditionalAttribute(string name)
+    {
+        if (AdditionalAttributes is null)
+        {
+            return null;
+        }
+
+        foreach (var kvp in AdditionalAttributes)
+        {
+            if (string.Equals(kvp.Key, name, StringComparison.OrdinalIgnoreCase))
+            {
+                return kvp.Value?.ToString();
+            }
+        }
+
+        return null;
+    }
+
+    private static string? SanitizeColor(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        var trimmed = value.Trim();
+        foreach (var ch in trimmed)
+        {
+            if (ch is ';' or '<' or '>' or '"' or '\'' or '{' or '}' or '\\' or '\r' or '\n' or '\0')
+            {
+                return null;
+            }
+        }
+
+        if (trimmed.Contains("url(", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.Contains("expression(", StringComparison.OrdinalIgnoreCase) ||
+            trimmed.Contains("javascript:", StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        return trimmed;
+    }
+}

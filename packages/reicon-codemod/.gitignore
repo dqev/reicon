@@ -1,0 +1,4 @@
+# Generated files by scripts/build.cjs
+node_modules/
+dist/
+src/icon-map.json

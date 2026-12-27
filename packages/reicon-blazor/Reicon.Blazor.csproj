@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Reicon.Blazor</RootNamespace>
+    <AssemblyName>Reicon.Blazor</AssemblyName>
+
+    <PackageId>Reicon.Blazor</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Dev Chauhan</Authors>
+    <Description>Official Reicon Razor component library for Blazor (Web App, Server, and WebAssembly) with 2,707+ Outline and Filled SVG icons.</Description>
+    <PackageTags>blazor;icons;svg;reicon;razor;dotnet;ui</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://reicon.dev</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/dqev/reicon-blazor</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

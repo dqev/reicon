@@ -9,7 +9,7 @@ import { buildDetailRoutes } from './seo/detail-routes.mjs';
 import { SITE } from './seo/meta.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUT = resolve(__dirname, '../apps/web/public');
+const OUT = resolve(__dirname, '../web/public');
 const LASTMOD_CACHE = resolve(__dirname, 'lastmod-cache.json');
 
 function loadCache() {

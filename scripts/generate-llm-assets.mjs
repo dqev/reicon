@@ -14,8 +14,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ICON_NAMES_JSON = resolve(__dirname, 'icon-names.json');
 const CATS_JSON = resolve(__dirname, '../data/icons-names-categories.json');
 const FILE_ICONS_JSON = resolve(__dirname, '../data/file-icons.json');
-const OUTPUT_FILE = resolve(__dirname, '../apps/web/public/llms-icons.txt');
-const FILE_OUTPUT_FILE = resolve(__dirname, '../apps/web/public/llms-file-icons.txt');
+const OUTPUT_FILE = resolve(__dirname, '../web/public/llms-icons.txt');
+const FILE_OUTPUT_FILE = resolve(__dirname, '../web/public/llms-file-icons.txt');
 
 function toPascalCase(str) {
   return str

@@ -1,0 +1,474 @@
+# Reicon - Open-Source Icon Library
+
+> Free, open-source SVG icon library - **2,700+ handcrafted vector icons** (Outline and Filled weights) plus **920+ file type icons**. Available for React, Vue 3, Nuxt 3/4, Svelte, Angular, Astro, Hono, SolidJS, Preact, Qwik, SVG Sprite, Laravel Blade, Ruby on Rails, Blazor (.NET), Swift / SwiftUI, React Native, Flutter, Compose, vanilla JS, CDN, Figma, VS Code, Codemod CLI, and AI MCP Server. 100% MIT licensed.
+>
+> ⚠️ **Not** the Windows tool "ReIcon" by Sordum - completely unrelated.
+
+## Agent Quick Start
+
+When a user asks you to use Reicon icons, use `reicon-react`, `reicon-vue`, `reicon-nuxt`, `reicon-svelte`, `reicon-angular`, `reicon-astro`, `reicon-hono`, `reicon-solid`, `reicon-preact`, `reicon-qwik`, `reicon-sprite`, `reicon/reicon-laravel`, `reicon-rails` (RubyGems), `Reicon.Blazor` (NuGet), `reicon-swift` (SwiftPM), `reicon-react-native`, `reicon_flutter`, `reicon-compose`, `reicon` (vanilla CDN), or `reicon-file` (file type icons). To migrate React imports from `lucide-react`, `@heroicons/react`, or `react-feather`, use `npx reicon-codemod ./src --write`. Browse: `https://reicon.dev/icons`
+
+---
+
+## React
+
+```bash
+npm install reicon-react
+```
+```jsx
+import { Home, Search, Bell } from 'reicon-react';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+<Bell size={32} weight="Filled" />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | number \| string | `24` | Width & height in px |
+| `color` | string | `currentColor` | Any valid CSS color |
+| `secondaryColor` | string | same as `color` | Accent color |
+| `weight` | `"Outline"` \| `"Filled"` | `"Outline"` | Style variant |
+| `strokeWidth` | number \| string | - | Override stroke width |
+| `className` | string | - | CSS classes |
+
+Peer dep: `react >= 16.8.0`. Forwards any SVG/HTML attribute. Tree-shakeable.
+
+---
+
+## Vue 3
+
+```bash
+npm install reicon-vue
+```
+```vue
+<script setup>
+import { Home, Search, Bell } from 'reicon-vue';
+</script>
+<template>
+  <Home :size="24" weight="Outline" color="currentColor" />
+  <Search :size="20" color="#9B8AFB" />
+</template>
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | number \| string | `24` | Size in px |
+| `color` | string | `currentColor` | Any CSS color |
+| `weight` | `"Outline"` \| `"Filled"` | `"Outline"` | Style variant |
+| `strokeWidth` | number \| string | - | Override stroke width |
+| `class` | string \| array \| object | - | CSS classes |
+| `style` | string \| array \| object | - | Inline styles |
+
+Peer dep: `vue ^3.0.0`. SSR-compatible with Nuxt 3. Tree-shakeable.
+
+---
+
+## Nuxt 3 / 4
+
+```bash
+npm install reicon-nuxt reicon-vue
+```
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['reicon-nuxt'],
+  reicon: { prefix: 'Reicon', autoImport: true, componentName: 'Reicon' },
+});
+```
+```vue
+<template>
+  <ReiconHome :size="24" weight="Outline" />
+  <Reicon name="heart" weight="Filled" color="#9B8AFB" />
+</template>
+```
+
+Peer deps: `nuxt >= 3.0.0`, `reicon-vue >= 1.1.0`. Auto-imports prefixed components, adds `reicon-vue` to `build.transpile` for SSR.
+
+---
+
+## Svelte
+
+```bash
+npm install reicon-svelte
+```
+```svelte
+<script>
+import { Home, Search, Bell } from 'reicon-svelte';
+</script>
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | number \| string | `24` | Size in px |
+| `color` | string | `currentColor` | Any CSS color |
+| `weight` | `"Outline"` \| `"Filled"` | `"Outline"` | Style variant |
+| `strokeWidth` | number \| string | - | Override stroke width |
+
+Peer dep: `svelte >= 3.0.0`. SSR-compatible with SvelteKit. Tree-shakeable.
+
+---
+
+## Hono JSX
+
+```bash
+npm install reicon-hono
+```
+```tsx
+import { Home, Search, Bell } from 'reicon-hono';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+```
+
+Peer dep: `hono >= 4.0.0`. Works with Hono SSR (`hono/jsx`) and `hono/jsx/dom`. Tree-shakeable.
+
+---
+
+## SolidJS
+
+```bash
+npm install reicon-solid
+```
+```tsx
+import { Home, Search, Bell } from 'reicon-solid';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+```
+
+Peer dep: `solid-js >= 1.7.0`. Reactive props, SSR-compatible with SolidStart. Tree-shakeable.
+
+---
+
+## Preact
+
+```bash
+npm install reicon-preact
+```
+```tsx
+import { Home, Search, Bell } from 'reicon-preact';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+```
+
+Peer dep: `preact >= 10.0.0`. Forwards `ref` and SVG/HTML attributes. Tree-shakeable.
+
+---
+
+## Qwik
+
+```bash
+npm install reicon-qwik
+```
+```tsx
+import { Home, Search, Bell } from 'reicon-qwik';
+
+<Home size={24} weight="Outline" color="currentColor" />
+<Search size={20} color="#9B8AFB" />
+<Bell size={32} weight="Filled" />
+```
+
+Peer dep: `@builder.io/qwik >= 1.0.0`. Tree-shakeable, TypeScript-ready.
+
+---
+
+## SVG Sprite (HTML, HTMX, Rails, Django, SSR)
+
+```bash
+npm install reicon-sprite
+# Generate a tiny subset (recommended for production)
+npx reicon-sprite home heart search3 --out public/icons.svg
+npx reicon-sprite --scan src/ --out public/icons.svg
+```
+```html
+<link rel="stylesheet" href="node_modules/reicon-sprite/reicon.css" />
+<svg class="reicon"><use href="/icons.svg#reicon-home"></use></svg>
+<svg class="reicon"><use href="/icons.svg#reicon-heart-filled"></use></svg>
+```
+
+Zero JS runtime. Also ships full `reicon.svg`, `outline.svg`, `filled.svg`, `icon-names.json`, and `ReiconName` types.
+
+---
+
+## Swift / SwiftUI (SPM)
+
+```swift
+import SwiftUI
+import Reicon
+
+ReiconIcon(Reicon.home, size: 24, weight: .outline, color: .accentColor)
+Reicon.search3.view(size: 24, weight: .filled)
+ReiconShape(icon: Reicon.heart, weight: .filled).fill(.pink).frame(width: 24, height: 24)
+```
+
+Platforms: iOS 15+, macOS 12+, tvOS 15+, watchOS 8+. Also supports `Reicon.named("home")`.
+
+---
+
+## Laravel Blade
+
+```bash
+composer require reicon/reicon-laravel
+```
+```blade
+<x-reicon name="home" size="24" />
+<x-reicon name="heart" weight="Filled" color="#9B8AFB" />
+<x-reicon::home size="20" class="text-zinc-500" />
+<x-reicon::heart-filled size="20" class="text-pink-500" />
+```
+
+Requires PHP `^8.1` and Laravel `10/11/12`. Auto-discovers `ReiconServiceProvider`.
+
+---
+
+## Ruby on Rails
+
+```ruby
+# Gemfile
+gem "reicon-rails"
+```
+```erb
+<%= reicon("home") %>
+<%= reicon("heart", weight: :filled, size: 20, color: "#9B8AFB", class: "inline-block") %>
+```
+
+Requires Ruby `>= 2.6.0` and `railties >= 6.1`. Auto-includes `Reicon::Rails::Helper` into `ActionView::Base`. Also works standalone in plain Ruby.
+
+---
+
+## Blazor (.NET 8 / 9)
+
+```bash
+dotnet add package Reicon.Blazor
+```
+```razor
+@using Reicon.Blazor
+
+<ReiconIcon Name="home" />
+<ReiconIcon Name="heart" Weight="ReiconWeight.Filled" Size="20" Color="#9B8AFB" Class="inline-block" />
+```
+
+Supports Blazor Web App, Server, and WebAssembly. Zero third-party dependencies beyond `Microsoft.AspNetCore.Components.Web`. Also exposes `ReiconIcons.Get()` and `ReiconIcons.AllNames`.
+
+---
+
+## React Native
+
+```bash
+npm install reicon-react-native react-native-svg
+```
+```tsx
+import { Home, ShieldCheck } from 'reicon-react-native';
+
+<Home size={24} color="#000000" />
+<ShieldCheck size={32} color="#d97757" weight="Filled" />
+```
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | number | `24` | Size in px |
+| `color` | string | `#000000` | Primary color |
+| `secondaryColor` | string | same as `color` | Accent color |
+| `weight` | `"Outline"` \| `"Filled"` | `"Outline"` | Style variant |
+| `strokeWidth` | number \| string | - | Override stroke width |
+
+Peer deps: `react >= 16.8.0`, `react-native >= 0.64.0`, `react-native-svg >= 12.0.0`. Tree-shakeable.
+
+---
+
+## Vanilla JS (ESM)
+
+```bash
+npm install reicon
+```
+```js
+import { Home } from 'reicon';
+
+// Append to DOM
+const svgEl = Home({ size: 24, color: 'currentColor', weight: 'Outline' });
+document.body.appendChild(svgEl);
+
+// SSR - get SVG string
+const svgString = Home.toSvg({ size: 32, color: '#d97757' });
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `color` | string | `currentColor` | Stroke/fill color |
+| `size` | number \| string | `24` | Icon size |
+| `weight` | `"Outline"` \| `"Filled"` | `"Outline"` | Weight variant |
+| `strokeWidth` | number \| string | - | Override stroke width |
+| `className` | string | - | CSS class |
+| `attrs` | object | - | Extra SVG attributes |
+
+Each icon is a callable function returning `SVGSVGElement`. Tree-shakeable.
+
+---
+
+## File Icons (Vanilla JS / CDN)
+
+```bash
+npm install reicon-file
+```
+```js
+import { Github, VisualStudioCode } from 'reicon-file';
+
+const svgEl = Github({ size: 24, color: '#8B5CF6' });
+document.body.appendChild(svgEl);
+
+const svgString = VisualStudioCode.toSvg({ size: 32 });
+```
+
+```html
+<script src="https://unpkg.com/reicon-file/cdn/reicon-file.js"></script>
+
+<re-file icon="github" size="24" color="#8B5CF6"></re-file>
+<re-file icon="visual-studio-code" size="32"></re-file>
+```
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `color` | string | `currentColor` | Fill color |
+| `size` | number \| string | `24` | Icon size |
+| `strokeWidth` | number \| string | - | Override stroke width |
+| `className` | string | - | CSS class |
+| `attrs` | object | - | Extra SVG attributes |
+
+File icons use a single filled style with no `weight` option.
+
+---
+
+## CDN / Web Component (no build step)
+
+```html
+<script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+
+<re-icon icon="home"></re-icon>
+<re-icon icon="heart" weight="filled" size="32" color="#ef4444"></re-icon>
+<re-icon icon="shield-check" weight="outline" size="28" color="#9B8AFB"></re-icon>
+```
+
+All icon data is inlined - zero network calls. Uses Shadow DOM for isolation.
+
+| Attribute | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `icon` | string | - | Kebab-case name (required) |
+| `weight` | string | `"outline"` | `"outline"`/`"linear"` or `"filled"`/`"bold"` |
+| `size` | string | `"24"` | px or CSS length |
+| `color` | string | `"currentColor"` | CSS color |
+| `secondary-color` | string | - | Accent color |
+| `stroke-width` | string | - | Override stroke width |
+| `rotate` | string | - | Degrees (e.g. `"45"`) |
+| `flip` | string | - | `"horizontal"`, `"vertical"`, `"both"` |
+| `spin` | boolean | - | Rotation animation |
+| `loading` | string | - | `"lazy"` for IntersectionObserver |
+| `label` | string | - | `aria-label` |
+| `decorative` | boolean | - | `aria-hidden="true"` |
+| `gradient` | string | - | Comma-separated colors |
+| `gradient-type` | string | `"linear"` | `"linear"` or `"radial"` |
+| `gradient-angle` | string | `"135"` | Degrees for linear gradient |
+
+Global API: `Reicon.preload()`, `Reicon.icons`, `Reicon.categories`, `Reicon.categoryOf()`, `Reicon.contributorOf()`.
+
+---
+
+## MCP Server (for AI agents)
+
+```json
+{
+  "mcpServers": {
+    "reicon": {
+      "command": "npx",
+      "args": ["reicon-mcp"]
+    }
+  }
+}
+```
+
+| Tool | Input | Returns |
+|------|-------|---------|
+| `search_icons` | `{ query, weight?, limit? }` | Ranked results with name, category, tags |
+| `view_icon` | `{ name, weight? }` | Raw SVG, viewBox, tags, category |
+| `apply_icon` | `{ name, weight, framework, size?, color? }` | Import + code snippet |
+| `list_categories` | (none) | All category names |
+
+Frameworks: `react`, `vue`, `svelte`, `html`, `svg`. CLI also available: `npx reicon-mcp search "cart"`.
+
+---
+
+## Codemod CLI (Migrate to `reicon-react`)
+
+Zero-dependency CLI to migrate React icon imports from `lucide-react`, `@heroicons/react` (`24`/`20` outline & solid), and `react-feather` to `reicon-react`. Runs in dry-run mode by default.
+
+```bash
+npx reicon-codemod ./src            # preview changes (dry-run)
+npx reicon-codemod ./src --write    # apply in place
+npx reicon-codemod ./src --from lucide --write
+npx reicon-codemod ./src --report
+```
+
+Requires Node.js `>= 18`. Verified mappings, alias-aware, leaves unmapped icons untouched.
+
+---
+
+## VS Code Extension
+
+Search "Reicon" in extensions or run: `code --install-extension DevChauhan.reicon`
+
+Sidebar panel with icon browser, live size/color preview, and smart code insertion.
+
+---
+
+## Figma Plugin
+
+https://www.figma.com/community/plugin/1652983191908763066
+
+Search, filter by weight, set color, drag-and-drop vector insertion.
+
+---
+
+## Direct Imports (Maximum Tree-shaking)
+
+```
+React:        import Home from 'reicon-react/icons/Home'
+Vue:          import Home from 'reicon-vue/icons/Home'
+Svelte:       import Home from 'reicon-svelte/icons/Home.svelte'
+Hono:         import Home from 'reicon-hono/icons/Home'
+SolidJS:      import Home from 'reicon-solid/icons/Home'
+Preact:       import Home from 'reicon-preact/icons/Home'
+Qwik:         import Home from 'reicon-qwik/icons/Home'
+React Native: import Home from 'reicon-react-native/icons/Home'
+Vanilla JS:   import Home from 'reicon/icons/Home'
+```
+
+---
+
+## Quick Facts
+
+| | |
+|---|---|
+| **Website** | https://reicon.dev |
+| **GitHub** | https://github.com/dqev/reicon |
+| **License** | MIT (free, no attribution needed) |
+| **Creator** | Dev Chauhan (https://devc.in) |
+| **Contact** | hello@reicon.dev |
+| **Icons** | 2,700+ designs × 2 weights = 5,400+ total |
+| **File Icons** | 920+ single-style file type icons |
+| **Grid** | 24×24 px (file icons: 1024×1024 px) |
+| **Weights** | Outline (1.5px stroke), Filled |
+| **Format** | SVG |
+| **Dependencies** | Zero - all packages have no runtime deps |
+| **Bundle size** | ~1 KB per icon gzipped |
+| **TypeScript** | First-class typings in all packages |
+
+## References
+
+- [llms-full.txt](https://reicon.dev/llms-full.txt) - Deep reference (versions, TS types, data architecture, FAQs, comparison table)
+- [llms-icons.txt](https://reicon.dev/llms-icons.txt) - All 2,700+ icons listed by category with kebab→Pascal mapping
+- [Docs](https://reicon.dev/docs)
+- [Changelog](https://github.com/dqev/reicon/blob/main/CHANGELOG.md)

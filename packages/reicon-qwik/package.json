@@ -1,0 +1,30 @@
+{
+  "name": "reicon-qwik",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Qwik icon components for Reicon.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./icons/*": {
+      "import": "./dist/icons/*.js",
+      "types": "./dist/icons/*.d.ts"
+    },
+    "./createIcon": {
+      "import": "./dist/createIcon.js",
+      "types": "./dist/createIcon.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node test/verify.mjs"
+  },
+  "peerDependencies": {
+    "@builder.io/qwik": ">=1.0.0"
+  }
+}

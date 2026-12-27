@@ -21,7 +21,7 @@ or use [private vulnerability reporting](https://github.com/dqev/reicon/security
 ## 💖 Support the project
 Reicon is free and open source. If you'd like to support its development:
 - GitHub Sponsors: https://github.com/sponsors/dqev
-- Buy Me a Coffee: https://www.buymeacoffee.com/dev3
+- Buy Me a Coffee: https://buymeacoffee.com/devch
 
 Please **don't** use the issue tracker for support questions – Discussions are a
 better fit and keep issues focused on bugs and concrete requests. 💜

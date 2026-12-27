@@ -2,7 +2,7 @@
 # Never upload installed deps or package build output.
 **/node_modules/
 /packages/*/dist/
-/apps/*/dist/
+/web/dist/
 
 # Local build, dev, and cache outputs
 /dist/

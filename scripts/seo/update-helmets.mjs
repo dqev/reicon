@@ -12,7 +12,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const SRC = resolve(__dirname, '../../apps/web/src');
+const SRC = resolve(__dirname, '../../web/src');
 
 const { ROUTES, SITE } = await import('./config.mjs');
 
@@ -37,6 +37,8 @@ const frameworkPairs = [
   ['hono', 'docs/hono'],
   ['solid', 'docs/solid'],
   ['preact', 'docs/preact'],
+  ['qwik', 'docs/qwik'],
+  ['sprite', 'docs/sprite'],
   ['vanilla', 'docs/vanilla'],
   ['figma', 'docs/figma'],
   ['vscode', 'docs/vscode'],
@@ -44,6 +46,12 @@ const frameworkPairs = [
   ['svg', 'docs/svg'],
   ['flutter', 'docs/flutter'],
   ['compose', 'docs/compose'],
+  ['swift', 'docs/swift'],
+  ['laravel', 'docs/laravel'],
+  ['nuxt', 'docs/nuxt'],
+  ['rails', 'docs/rails'],
+  ['blazor', 'docs/blazor'],
+  ['codemod', 'docs/codemod'],
 ];
 const frameworkEntries = frameworkPairs.map(([fw, routePath]) => {
   const r = ROUTES.find((x) => x.path === `/${routePath}`);

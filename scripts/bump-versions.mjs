@@ -23,20 +23,24 @@ const PACKAGES = [
   { key: 'reicon',         path: 'packages/reicon/package.json' },
   { key: 'reicon-react',   path: 'packages/reicon-react/package.json' },
   { key: 'reicon-vue',     path: 'packages/reicon-vue/package.json' },
+  { key: 'reicon-nuxt',    path: 'packages/reicon-nuxt/package.json' },
   { key: 'reicon-svelte',  path: 'packages/reicon-svelte/package.json' },
   { key: 'reicon-react-native', path: 'packages/reicon-react-native/package.json' },
   { key: 'reicon-angular', path: 'packages/reicon-angular/package.json' },
   { key: 'reicon-hono',    path: 'packages/reicon-hono/package.json' },
   { key: 'reicon-solid',   path: 'packages/reicon-solid/package.json' },
   { key: 'reicon-preact',  path: 'packages/reicon-preact/package.json' },
+  { key: 'reicon-qwik',    path: 'packages/reicon-qwik/package.json' },
+  { key: 'reicon-sprite',  path: 'packages/reicon-sprite/package.json' },
+  { key: 'reicon-codemod', path: 'packages/reicon-codemod/package.json' },
   { key: 'reicon-vscode',  path: 'packages/reicon-vscode/package.json' },
   { key: 'reicon-mcp',     path: 'packages/reicon-mcp/package.json' },
   { key: 'reicon-figma',   path: 'packages/reicon-figma/Reicon/package.json' },
   { key: 'reicon-docs',    path: 'package.json' },
 ];
 
-// Website display versions are in apps/web/src/pages/packages/data.tsx (TOOLS array)
-const DATA_TSX = resolve(ROOT, 'apps/web/src/pages/packages/data.tsx');
+// Website display versions are in web/src/pages/packages/data.tsx (TOOLS array)
+const DATA_TSX = resolve(ROOT, 'web/src/pages/packages/data.tsx');
 
 // ── helpers ───────────────────────────────────────────────────────────────
 function readJson(rel) {

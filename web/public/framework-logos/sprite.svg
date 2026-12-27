@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="reicon-sprite-back" x1="8" y1="8" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4B5FD" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="reicon-sprite-front" x1="16" y1="16" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B0A2FF" />
+      <stop offset="100%" stop-color="#7B61FF" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="38" height="38" rx="11" fill="url(#reicon-sprite-back)" fill-opacity="0.45" />
+  <rect x="13" y="13" width="40" height="40" rx="11" fill="#8B75FA" fill-opacity="0.65" />
+  <rect x="19" y="19" width="39" height="39" rx="11" fill="url(#reicon-sprite-front)" />
+  <rect x="19.75" y="19.75" width="37.5" height="37.5" rx="10.25" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+  <circle cx="31.5" cy="31.5" r="4.8" fill="#FFFFFF" />
+  <rect x="40.7" y="26.7" width="9.6" height="9.6" rx="3" fill="#FFFFFF" />
+  <path d="M31.5 40.7c.4 0 .78.21 1 .56l4.15 7.05c.44.75-.1 1.69-.97 1.69h-8.36c-.87 0-1.41-.94-.97-1.69l4.15-7.05c.22-.35.6-.56 1-.56Z" fill="#FFFFFF" />
+  <path d="M45.8 40.7c.26 2.55 1.85 4.14 4.4 4.4v.8c-2.55.26-4.14 1.85-4.4 4.4h-.8c-.26-2.55-1.85-4.14-4.4-4.4v-.8c2.55-.26 4.14-1.85 4.4-4.4h.8Z" fill="#FFFFFF" />
+</svg>

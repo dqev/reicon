@@ -1,0 +1,28 @@
+{
+  "name": "reicon-nuxt",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Official Nuxt 3/4 module for Reicon wrapping reicon-vue.",
+  "main": "./dist/module.mjs",
+  "module": "./dist/module.mjs",
+  "types": "./dist/module.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/module.mjs",
+      "types": "./dist/module.d.ts"
+    },
+    "./runtime/reicon-component": {
+      "import": "./dist/runtime/reicon-component.mjs",
+      "types": "./dist/runtime/reicon-component.d.ts"
+    },
+    "./icon-names.json": "./dist/icon-names.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node test/verify.mjs"
+  },
+  "peerDependencies": {
+    "nuxt": ">=3.0.0",
+    "reicon-vue": ">=1.1.0"
+  }
+}

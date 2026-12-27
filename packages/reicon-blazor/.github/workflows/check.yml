@@ -1,0 +1,67 @@
+name: Check Reicon.Blazor
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Generate icon shards
+        if: hashFiles('../../data/icon-data.json') != ''
+        run: node scripts/build.cjs
+
+      - name: Run static verification
+        run: node test/verify.mjs
+
+      - name: Build (Release)
+        run: dotnet build Reicon.Blazor.csproj -c Release -warnaserror
+
+      - name: Pack NuGet package (Release)
+        run: dotnet pack Reicon.Blazor.csproj -c Release --no-build -o ./artifacts
+
+      - name: Smoke test compiled library
+        shell: bash
+        run: |
+          set -euo pipefail
+          SMOKE_DIR=$(mktemp -d)
+          trap 'rm -rf "$SMOKE_DIR"' EXIT
+          dotnet new console -o "$SMOKE_DIR" --framework net8.0 --no-restore
+          dotnet add "$SMOKE_DIR" reference Reicon.Blazor.csproj
+          cat <<'EOF' > "$SMOKE_DIR/Program.cs"
+          using Reicon.Blazor;
+
+          static void Assert(bool cond, string msg)
+          {
+              if (!cond) throw new InvalidOperationException($"Smoke test failed: {msg}");
+          }
+
+          Assert(ReiconIcons.Count >= 2707, $"Expected >= 2707 icons, got {ReiconIcons.Count}");
+          Assert(ReiconIcons.AllNames.Count == ReiconIcons.Count, "AllNames.Count mismatch");
+          Assert(!string.IsNullOrEmpty(ReiconIcons.Get("home", ReiconWeight.Outline)), "Missing home outline");
+          Assert(!string.IsNullOrEmpty(ReiconIcons.Get("home", ReiconWeight.Filled)), "Missing home filled");
+          Assert(ReiconIcons.Get("AngleDown", ReiconWeight.Filled) == ReiconIcons.Get("angle-down", ReiconWeight.Filled), "PascalCase lookup mismatch");
+          Assert(ReiconIcons.Get("checklist", ReiconWeight.Outline) != ReiconIcons.Get("check-list", ReiconWeight.Outline), "checklist vs check-list collision");
+          Assert(ReiconIcons.Get("apple", ReiconWeight.Filled) == ReiconIcons.Get("apple", ReiconWeight.Outline), "Expected filled->outline fallback for apple");
+          Assert(ReiconIcons.Get("non-existent-icon-xyz", ReiconWeight.Outline) is null, "Unknown icon should return null");
+
+          Console.WriteLine($"Reicon.Blazor smoke test PASSED ({ReiconIcons.Count} icons)");
+          EOF
+          dotnet run --project "$SMOKE_DIR" -c Release
+          test -f artifacts/Reicon.Blazor.1.0.0.nupkg

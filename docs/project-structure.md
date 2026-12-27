@@ -7,7 +7,7 @@ This document provides a detailed breakdown of the file structure and directory 
 Reicon is configured as an **NPM Workspaces** monorepo (`apps/*`, `packages/*`) with microservice and component integration:
 
 - **Single Source of Truth (`data/`)**: Centralized JSON definition (`icon-data.json`) for all outline/filled icon SVGs.
-- **Web Application (`apps/web/src/`)**: Modern React & Vite documentation site and interactive icon search suite.
+- **Web Application (`web/src/`)**: Modern React & Vite documentation site and interactive icon search suite.
 - **NPM Workspaces (`packages/`)**: Multi-framework libraries and microservices built modularly.
 - **MCP Microservice (`packages/reicon-mcp`)**: Model Context Protocol stdio microservice server for AI assistants and CLI tools.
 - **Open Source Standards**: `SECURITY.md`, `LICENSE`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `.github/`.
@@ -37,11 +37,14 @@ reicon/
 │   ├── reicon-react/            # reicon-react  (React)
 │   ├── reicon-angular/          # reicon-angular (Angular 20+)
 │   ├── reicon-vue/              # reicon-vue    (Vue 3)
+│   ├── reicon-nuxt/             # reicon-nuxt   (Nuxt 3/4 module)
 │   ├── reicon-svelte/           # reicon-svelte (Svelte 4/5)
 │   ├── reicon-astro/            # reicon-astro  (Astro)
 │   ├── reicon-hono/             # reicon-hono   (Hono JSX)
 │   ├── reicon-solid/            # reicon-solid  (SolidJS)
 │   ├── reicon-preact/           # reicon-preact (Preact)
+│   ├── reicon-qwik/             # reicon-qwik   (Qwik)
+│   ├── reicon-sprite/           # reicon-sprite (SVG Sprite sheets)
 │   ├── reicon/                  # reicon        (vanilla JS + Web Component)
 │   ├── reicon-mcp/              # reicon-mcp    (MCP Microservice Server & CLI)
 │   │   ├── scripts/build.cjs    # Bundles offline search index + server
@@ -49,6 +52,11 @@ reicon/
 │   │   └── dist/                # Package compilation output
 │   ├── reicon-flutter/          # reicon_flutter (Dart & Flutter)
 │   ├── reicon-compose/          # reicon-compose (Kotlin & Jetpack Compose)
+│   ├── reicon-swift/            # reicon-swift  (Swift & SwiftUI)
+│   ├── reicon-laravel/          # reicon-laravel (Laravel Blade)
+│   ├── reicon-rails/            # reicon-rails  (Ruby on Rails gem)
+│   ├── reicon-blazor/           # Reicon.Blazor (Blazor Razor components)
+│   ├── reicon-codemod/          # reicon-codemod (Migration codemod CLI)
 │   ├── reicon-vscode/           # reicon-vscode (VS Code extension)
 │   └── reicon-figma/            # reicon-figma  (Figma plugin)
 │
@@ -57,7 +65,17 @@ reicon/
 │   └── README.md               # Dataset schema & build pipeline
 │
 ├── docs/                        # Complete open-source developer documentation
-│   └── mcp/index.md             # MCP Server guide for agents and CLI
+│   ├── mcp/index.md             # MCP Server guide for agents and CLI
+│   ├── swift/index.md           # Swift & SwiftUI guide
+│   ├── qwik/index.md            # Qwik guide
+│   ├── sprite/index.md          # SVG Sprite guide
+│   ├── laravel/index.md         # Laravel Blade guide
+│   ├── nuxt/index.md            # Nuxt 3/4 module guide
+│   ├── rails/index.md           # Ruby on Rails guide
+│   ├── blazor/index.md          # Blazor guide
+│   ├── codemod/index.md         # Migration codemod CLI guide
+│   ├── managing-packages.md     # Agent & contributor guide for regenerating/syncing packages
+│   └── adding-a-package.md      # Checklist for adding a new package
 │
 ├── cdn/                         # Generated CDN bundles (git-ignored)
 │   ├── reicon.js               # Main icon runtime (<re-icon>)

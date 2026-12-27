@@ -26,14 +26,13 @@
         "./scripts/*"
       ],
       "@/*": [
-        "./apps/web/src/*",
-        "./src/*"
+        "./web/src/*"
       ]
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
   "include": [
-    "apps/web/src"
+    "web/src"
   ]
 }
