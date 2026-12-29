@@ -250,7 +250,7 @@ export const PACKAGES: PackageItem[] = [
         npmUrl: 'https://www.npmjs.com/package/reicon-mcp',
         sourceUrl: 'https://github.com/dqev/reicon/tree/main/packages/reicon-mcp',
         guideUrl: '/docs/mcp',
-        version: 'v1.2.1',
+        version: 'v1.2.3',
     },
 ];
 

@@ -7,9 +7,11 @@ const { execSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const DATA_PATH = path.join(__dirname, '..', '..', '..', 'data', 'icon-data.json');
 const INDEX_OUT = path.join(ROOT, 'src', 'data', 'icon-index.json');
+const SEARCH_INDEX_OUT = path.join(ROOT, 'src', 'data', 'search-index.json');
 const MODEL_SRC = path.join(ROOT, 'src', 'data', 'model.bin');
 const DIST_DATA = path.join(ROOT, 'dist', 'data');
 const DIST_INDEX = path.join(DIST_DATA, 'icon-index.json');
+const DIST_SEARCH_INDEX = path.join(DIST_DATA, 'search-index.json');
 const DIST_MODEL = path.join(DIST_DATA, 'model.bin');
 
 function generateTags(name, description) {
@@ -121,17 +123,31 @@ console.log('Building reicon-mcp …');
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf-8'));
 const index = buildIndex(data);
 
+const searchIndex = {
+  categories: index.categories,
+  icons: index.icons.map((i) => ({
+    name: i.name,
+    pascal: i.pascal,
+    category: i.category,
+    tags: i.tags,
+    weights: Object.keys(i.weights),
+  })),
+};
+
 fs.mkdirSync(path.dirname(INDEX_OUT), { recursive: true });
 fs.writeFileSync(INDEX_OUT, JSON.stringify(index) + '\n');
+fs.writeFileSync(SEARCH_INDEX_OUT, JSON.stringify(searchIndex) + '\n');
 
 fs.mkdirSync(DIST_DATA, { recursive: true });
 fs.copyFileSync(INDEX_OUT, DIST_INDEX);
+fs.copyFileSync(SEARCH_INDEX_OUT, DIST_SEARCH_INDEX);
 if (fs.existsSync(MODEL_SRC)) {
   fs.copyFileSync(MODEL_SRC, DIST_MODEL);
   console.log('Copied model.bin to dist/data/model.bin');
 }
 
-console.log(`Wrote ${index.icons.length} icons to icon-index.json`);
+const searchKb = Math.round(fs.statSync(SEARCH_INDEX_OUT).size / 1024);
+console.log(`Wrote ${index.icons.length} icons to icon-index.json + search-index.json (${searchKb} KB)`);
 
 execSync('node ../../node_modules/typescript/bin/tsc -p tsconfig.json', { cwd: ROOT, stdio: 'inherit' });
 

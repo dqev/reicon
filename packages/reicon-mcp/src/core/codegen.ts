@@ -1,31 +1,57 @@
-import type { ApplyIconInput, ApplyIconOutput, IconEntry, IconWeight } from './types.js';
+import type { ApplyIconInput, ApplyIconOutput, Framework, IconEntry, IconWeight } from './types.js';
 
-function weightProp(weight: IconWeight, framework: ApplyIconInput['framework']): string {
+function weightProp(weight: IconWeight, framework: Framework): string {
   if (weight === 'Outline') return '';
   if (framework === 'html') return ' weight="filled"';
   return ` weight="${weight}"`;
 }
 
-function sizeProp(size: number, framework: ApplyIconInput['framework']): string {
-  if (framework === 'vue') return ` :size="${size}"`;
-  if (framework === 'html') return ` size="${size}"`;
-  if (framework === 'svelte' || framework === 'react' || framework === 'react-native') return ` size={${size}}`;
+function sizeProp(size: number, framework: Framework): string {
+  if (framework === 'vue' || framework === 'nuxt') return ` :size="${size}"`;
+  if (framework === 'html' || framework === 'laravel') return ` size="${size}"`;
+  if (framework === 'angular') return ` [size]="${size}"`;
+  if (
+    framework === 'svelte' ||
+    framework === 'react' ||
+    framework === 'react-native' ||
+    framework === 'astro' ||
+    framework === 'hono' ||
+    framework === 'solid' ||
+    framework === 'preact' ||
+    framework === 'qwik'
+  ) {
+    return ` size={${size}}`;
+  }
   return ` width="${size}" height="${size}"`;
 }
 
-function colorProp(color: string, framework: ApplyIconInput['framework']): string {
-  if (framework === 'vue') return ` color="${color}"`;
-  if (framework === 'html') return ` color="${color}"`;
-  if (framework === 'svelte' || framework === 'react' || framework === 'react-native') {
+function colorProp(color: string, framework: Framework): string {
+  if (framework === 'vue' || framework === 'nuxt' || framework === 'html' || framework === 'angular' || framework === 'laravel') {
+    return ` color="${color}"`;
+  }
+  if (
+    framework === 'svelte' ||
+    framework === 'react' ||
+    framework === 'react-native' ||
+    framework === 'astro' ||
+    framework === 'hono' ||
+    framework === 'solid' ||
+    framework === 'preact' ||
+    framework === 'qwik'
+  ) {
     const val = color === 'currentColor' ? 'currentColor' : `"${color}"`;
     return ` color={${val}}`;
   }
   return ` color="${color}"`;
 }
 
+function camelCase(str: string): string {
+  return str.replace(/-([a-z0-9])/g, (_, ch: string) => ch.toUpperCase());
+}
+
 export function generateCode(
   icon: IconEntry,
-  input: ApplyIconInput,
+  input: Omit<ApplyIconInput, 'framework'> & { framework: Framework },
 ): ApplyIconOutput | { error: string } {
   const size = input.size ?? 24;
   const color = input.color ?? 'currentColor';
@@ -38,48 +64,61 @@ export function generateCode(
     return { error: `Icon "${icon.name}" does not have a ${weight} weight.` };
   }
 
-  const colorAttr = (framework: ApplyIconInput['framework']) =>
+  const colorAttr = (framework: Framework) =>
     hasColor ? colorProp(color, framework) : '';
 
   switch (input.framework) {
-    case 'react': {
-      const importStatement = `import { ${component} } from 'reicon-react';`;
+    case 'react':
+    case 'react-native':
+    case 'vue':
+    case 'svelte':
+    case 'astro':
+    case 'hono':
+    case 'solid':
+    case 'preact':
+    case 'qwik': {
+      const pkg = `reicon-${input.framework}`;
+      const importStatement = `import { ${component} } from '${pkg}';`;
       const props = [
-        sizeProp(size, 'react'),
-        colorAttr('react'),
-        weightProp(weight, 'react'),
+        sizeProp(size, input.framework),
+        colorAttr(input.framework),
+        weightProp(weight, input.framework),
       ].join('');
       const docsSnippet = `<${component}${props} />`;
       return { importStatement, docsSnippet };
     }
-    case 'react-native': {
-      const importStatement = `import { ${component} } from 'reicon-react-native';`;
+    case 'nuxt': {
+      const importStatement = `// nuxt.config.ts: modules: ['reicon-nuxt']`;
       const props = [
-        sizeProp(size, 'react-native'),
-        colorAttr('react-native'),
-        weightProp(weight, 'react-native'),
+        sizeProp(size, 'nuxt'),
+        colorAttr('nuxt'),
+        weightProp(weight, 'nuxt'),
       ].join('');
-      const docsSnippet = `<${component}${props} />`;
+      const docsSnippet = `<Reicon${component}${props} />`;
       return { importStatement, docsSnippet };
     }
-    case 'vue': {
-      const importStatement = `import { ${component} } from 'reicon-vue';`;
+    case 'angular': {
+      const importStatement = `import { ${component}Component } from 'reicon-angular';`;
       const props = [
-        sizeProp(size, 'vue'),
-        colorAttr('vue'),
-        weightProp(weight, 'vue'),
+        sizeProp(size, 'angular'),
+        colorAttr('angular'),
+        weightProp(weight, 'angular'),
       ].join('');
-      const docsSnippet = `<${component}${props} />`;
+      const docsSnippet = `<ri-${icon.name}${props}></ri-${icon.name}>`;
       return { importStatement, docsSnippet };
     }
-    case 'svelte': {
-      const importStatement = `import { ${component} } from 'reicon-svelte';`;
-      const props = [
-        sizeProp(size, 'svelte'),
-        colorAttr('svelte'),
-        weightProp(weight, 'svelte'),
-      ].join('');
-      const docsSnippet = `<${component}${props} />`;
+    case 'sprite': {
+      const href = weight === 'Filled' ? `#reicon-${icon.name}-filled` : `#reicon-${icon.name}`;
+      const importStatement = `<link rel="stylesheet" href="node_modules/reicon-sprite/reicon.css" />`;
+      const docsSnippet = `<svg class="reicon" width="${size}" height="${size}"><use href="/reicon.svg${href}"></use></svg>`;
+      return { importStatement, docsSnippet };
+    }
+    case 'vanilla': {
+      const importStatement = `import { ${component} } from 'reicon';`;
+      const opts = [`size: ${size}`];
+      if (hasColor) opts.push(`color: '${color}'`);
+      if (weight !== 'Outline') opts.push(`weight: '${weight}'`);
+      const docsSnippet = `${component}({ ${opts.join(', ')} })`;
       return { importStatement, docsSnippet };
     }
     case 'html': {
@@ -91,6 +130,56 @@ export function generateCode(
         weightProp(weight, 'html'),
       ].join('');
       const docsSnippet = `<re-icon${props}></re-icon>`;
+      return { importStatement, docsSnippet };
+    }
+    case 'flutter': {
+      const field = camelCase(icon.name);
+      const ns = weight === 'Filled' ? 'filled' : 'outline';
+      const importStatement = `import 'package:reicon_flutter/reicon_flutter.dart';`;
+      const colorArg = hasColor ? `, color: '${color}'` : '';
+      const docsSnippet = `reiconSvg(Reicon.${ns}.${field}, size: ${size}${colorArg})`;
+      return { importStatement, docsSnippet };
+    }
+    case 'compose': {
+      const importStatement = `import dev.reicon.${component}`;
+      const docsSnippet = `ReiconIcon(${component}.${weight}, contentDescription = "${component}")`;
+      return { importStatement, docsSnippet };
+    }
+    case 'swift': {
+      const field = camelCase(icon.name);
+      const w = weight === 'Filled' ? '.filled' : '.outline';
+      const importStatement = `import Reicon`;
+      const docsSnippet = `ReiconIcon(Reicon.${field}, size: ${size}, weight: ${w})`;
+      return { importStatement, docsSnippet };
+    }
+    case 'laravel': {
+      const importStatement = `{{-- composer require reicon/reicon-laravel --}}`;
+      const props = [
+        ` name="${icon.name}"`,
+        sizeProp(size, 'laravel'),
+        colorAttr('laravel'),
+        weightProp(weight, 'laravel'),
+      ].join('');
+      const docsSnippet = `<x-reicon${props} />`;
+      return { importStatement, docsSnippet };
+    }
+    case 'rails': {
+      const importStatement = `<%# gem "reicon-rails" %>`;
+      const opts = [`size: ${size}`];
+      if (hasColor) opts.push(`color: "${color}"`);
+      if (weight === 'Filled') opts.push('weight: :filled');
+      const docsSnippet = `<%= reicon("${icon.name}", ${opts.join(', ')}) %>`;
+      return { importStatement, docsSnippet };
+    }
+    case 'blazor': {
+      const importStatement = `@using Reicon.Blazor`;
+      const props = [
+        ` Name="${icon.name}"`,
+        ` Size="${size}"`,
+        hasColor ? ` Color="${color}"` : '',
+        weight === 'Filled' ? ' Weight="ReiconWeight.Filled"' : '',
+      ].join('');
+      const docsSnippet = `<ReiconIcon${props} />`;
       return { importStatement, docsSnippet };
     }
     case 'svg': {

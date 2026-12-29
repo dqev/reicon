@@ -1,4 +1,4 @@
-import type { IconEntry, IconIndex, IconWeight, SearchOptions, SearchResult } from './types.js';
+import type { IconEntry, IconIndex, IconWeight, PreparedIconEntry, SearchIndex, SearchOptions, SearchResult } from './types.js';
 
 // Only flag clearly conversational strings - short "add home icon" should be fine
 const SENTENCE_MARKERS = /\?|!|\.{2,}/;
@@ -10,14 +10,16 @@ const SYNONYMS: Record<string, string[]> = {
   delete: ['delete', 'trash', 'remove', 'bin', 'clear', 'erase'],
   remove: ['remove', 'trash', 'delete', 'x', 'close', 'clear'],
   bin: ['bin', 'trash', 'delete', 'remove'],
-  settings: ['settings', 'gear', 'cog', 'preferences', 'configure', 'options', 'setup'],
-  gear: ['gear', 'settings', 'cog'],
+  settings: ['settings', 'setting', 'gear', 'cog', 'preferences', 'configure', 'options', 'setup'],
+  setting: ['setting', 'settings', 'gear', 'cog', 'preferences'],
+  gear: ['gear', 'settings', 'setting', 'cog'],
   cog: ['cog', 'settings', 'gear'],
   preferences: ['preferences', 'settings', 'options'],
   search: ['search', 'magnifier', 'find', 'lookup', 'explore', 'magnify', 'scan'],
   magnifier: ['magnifier', 'search', 'find', 'magnify'],
   find: ['find', 'search', 'magnifier', 'lookup'],
-  user: ['user', 'person', 'profile', 'account', 'avatar', 'member', 'human'],
+  user: ['user', 'profile', 'user-circle', 'person', 'account', 'avatar'],
+  users: ['users', 'profile-2user', 'group', 'team', 'people', 'user'],
   person: ['person', 'user', 'profile', 'human', 'individual'],
   profile: ['profile', 'user', 'person', 'account', 'avatar'],
   account: ['account', 'user', 'profile'],
@@ -125,7 +127,11 @@ const SYNONYMS: Record<string, string[]> = {
   subtract: ['subtract', 'minus', 'remove', 'decrease', 'reduce'],
   increase: ['increase', 'add', 'plus', 'up', 'grow', 'raise'],
   decrease: ['decrease', 'minus', 'subtract', 'down', 'reduce', 'lower'],
-  lock: ['lock', 'secure', 'protect', 'safety', 'password', 'privacy', 'locked'],
+  lock: ['lock', 'lock-keyhole', 'secure', 'protect', 'safety', 'password', 'privacy', 'locked'],
+  padlock: ['lock', 'lock-keyhole', 'lock-circle', 'shield-lock', 'security'],
+  'external link': ['arrow-up-right', 'arrow-up-right-square', 'arrow-up-right-circle', 'share'],
+  'external-link': ['arrow-up-right', 'arrow-up-right-square', 'arrow-up-right-circle', 'share'],
+  'open external': ['arrow-up-right', 'arrow-up-right-square', 'arrow-up-right-circle'],
   secure: ['secure', 'lock', 'protect', 'shield', 'safe', 'safety'],
   unlock: ['unlock', 'unlocked', 'open', 'lock-opened'],
   'lock-opened': ['lock-opened', 'unlock', 'unlocked', 'open'],
@@ -240,8 +246,9 @@ const SYNONYMS: Record<string, string[]> = {
   done: ['done', 'check', 'tick', 'complete', 'success', 'finish'],
   complete: ['complete', 'done', 'check', 'tick', 'success', 'finish'],
   confirm: ['confirm', 'check', 'tick', 'verify', 'validate', 'approve'],
-  dashboard: ['dashboard', 'home', 'overview', 'panel', 'admin', 'main', 'screen'],
-  overview: ['overview', 'dashboard', 'summary', 'home'],
+  dashboard: ['layout', 'grid', 'grid2', 'grid3', 'home'],
+  layout: ['layout', 'grid', 'grid2', 'grid3'],
+  overview: ['layout', 'grid', 'home'],
   admin: ['admin', 'settings', 'dashboard', 'control', 'manage', 'super'],
   chart: ['chart', 'graph', 'pie', 'bar', 'statistics', 'stats', 'data'],
   graph: ['graph', 'chart', 'pie', 'bar', 'statistics', 'stats', 'data'],
@@ -296,7 +303,6 @@ const SYNONYMS: Record<string, string[]> = {
   pulse: ['pulse', 'heart', 'beat', 'cardio', 'vitals', 'health'],
   group: ['group', 'team', 'users', 'people', 'community', 'crowd', 'organization'],
   team: ['team', 'group', 'users', 'people', 'community'],
-  users: ['users', 'people', 'group', 'team', 'community', 'crowd'],
   people: ['people', 'users', 'group', 'team', 'community', 'crowd', 'person'],
   community: ['community', 'group', 'team', 'users', 'people'],
   flag: ['flag', 'report', 'mark', 'indicator', 'country', 'nation', 'banner'],
@@ -421,6 +427,7 @@ const SYNONYMS: Record<string, string[]> = {
   tax: ['tax', 'finance', 'money', 'government', 'return', 'document', 'file'],
   invoice: ['invoice', 'bill', 'receipt', 'payment', 'document', 'finance', 'money'],
   bill: ['bill', 'invoice', 'receipt', 'payment', 'document', 'finance'],
+  billing: ['bill', 'invoice', 'receipt', 'wallet', 'credit-card'],
   receipt: ['receipt', 'bill', 'invoice', 'payment', 'purchase', 'document'],
   credit: ['credit', 'card', 'payment', 'money', 'finance', 'debit', 'bank'],
   'credit card': ['credit-card', 'credit', 'card', 'payment', 'money', 'debit'],
@@ -753,7 +760,6 @@ const SYNONYMS: Record<string, string[]> = {
   footer: ['footer', 'bottom-bar', 'page-end'],
   divider: ['divider', 'separator', 'rule', 'hr', 'line'],
   spacing: ['spacing', 'space', 'gap', 'padding', 'margin'],
-  layout: ['layout', 'template', 'structure', 'arrangement', 'composition'],
   element: ['element', 'component', 'block', 'widget'],
   frame: ['frame', 'border', 'outline', 'container', 'box'],
   layers: ['layers', 'stack', 'overlap', 'z-index', 'ordering'],
@@ -968,7 +974,6 @@ const SYNONYMS: Record<string, string[]> = {
   gradient: ['gradient', 'fade', 'blend', 'ombre', 'color-transition'],
   opacity: ['opacity', 'transparency', 'alpha', 'fade', 'see-through'],
   mask: ['mask', 'overlay', 'cover', 'hide', 'layer-mask'],
-  setting: ['setting', 'settings', 'preference', 'option', 'config', 'setup'],
 
   // ─── More two-word phrases ────────────────────────────────────────────
   'new tab': ['new-tab', 'tab-add', 'plus', 'add', 'browser'],
@@ -1151,8 +1156,12 @@ function normalize(text: string): string {
   return text.toLowerCase().trim().replace(/\s+/g, ' ');
 }
 
+const STOP_WORDS = new Set(['icon', 'icons', 'symbol', 'svg', 'for', 'the', 'a', 'an']);
+
 function tokenize(text: string): string[] {
-  return normalize(text).split(' ').filter(Boolean);
+  const raw = normalize(text).split(' ').filter(Boolean);
+  const filtered = raw.filter((t) => !STOP_WORDS.has(t));
+  return filtered.length > 0 ? filtered : raw;
 }
 
 export function isSentenceQuery(query: string): boolean {
@@ -1174,7 +1183,7 @@ function synonymBoost(query: string, name: string): number {
   if (!list) return 0;
   const idx = list.indexOf(name);
   if (idx === -1) return 0;
-  return 3000 - idx * 100;
+  return Math.max(0, 9000 - idx * 600);
 }
 
 // Fuzzy partial match - how many chars of `token` appear sequentially in `str`
@@ -1187,70 +1196,156 @@ function fuzzyScore(str: string, token: string): number {
   return ti === token.length ? Math.round((hits / str.length) * 100) : 0;
 }
 
-function scoreIcon(icon: IconEntry, query: string, tokens: string[], weight?: IconWeight): number {
-  const q = normalize(query);
+function scorePreparedIcon(
+  icon: PreparedIconEntry,
+  q: string,
+  qDash: string,
+  tokens: string[],
+  synKey: string,
+  includeSynonyms = true,
+): number {
   const name = icon.name;
-  const nameNorm = name.replace(/-/g, ' ');
-  const catNorm = icon.category.replace(/-/g, ' ').toLowerCase();
-  const tagsNorm = icon.tags.map((t) => normalize(t));
   let score = 0;
 
-  // Synonym boost
-  score += synonymBoost(query, name);
+  // Synonym boost (skip self-match so exact name isn't double-counted)
+  if (includeSynonyms) {
+    const synList = SYNONYMS[synKey];
+    if (synList) {
+      const synIdx = synList.indexOf(name);
+      if (synIdx !== -1 && name !== synKey) {
+        score += Math.max(0, 9000 - synIdx * 600);
+      }
+    }
+  }
 
   // Exact name match
-  if (name === q || name === q.replace(/ /g, '-')) {
+  if (name === q || name === qDash) {
     score += 10000;
   }
 
-  // Single token exact match
-  if (tokens.length === 1 && name === tokens[0]) {
-    score += 5000;
+  // Exact match to any typed query token (e.g. "cart" in "shpping cart")
+  for (let i = 0; i < tokens.length; i++) {
+    if (name === tokens[i]) {
+      score += 5000;
+      break;
+    }
   }
 
   // All tokens appear in name
-  if (tokens.every((t) => name.includes(t) || nameNorm.includes(t))) {
-    score += 2000;
+  let allInName = true;
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (!name.includes(t) && !icon.nameNorm.includes(t)) {
+      allInName = false;
+      break;
+    }
+  }
+  if (allInName) {
+    score += 4000;
   }
 
   // Full tag exact match
-  if (tagsNorm.some((t) => t === q)) {
-    score += 1500;
+  const tagsNorm = icon.tagsNorm;
+  for (let i = 0; i < tagsNorm.length; i++) {
+    if (tagsNorm[i] === q) {
+      score += 1500;
+      break;
+    }
   }
 
-  for (const token of tokens) {
-    // Exact tag match
-    if (tagsNorm.some((t) => t === token)) score += 800;
-    // Name includes token
-    if (name.includes(token)) score += 600;
-    // Name starts with token (prefix boost)
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    let tagExact = false;
+    let tagIncludes = false;
+    for (let j = 0; j < tagsNorm.length; j++) {
+      const tag = tagsNorm[j];
+      if (!tagExact && tag === token) tagExact = true;
+      if (!tagIncludes && tag.includes(token)) tagIncludes = true;
+      if (tagExact && tagIncludes) break;
+    }
+    if (tagExact) score += 800;
+    const nameIncludes = name.includes(token);
+    if (nameIncludes) score += 600;
     if (name.startsWith(token)) score += 400;
-    // Tag includes token
-    if (tagsNorm.some((t) => t.includes(token))) score += 300;
-    // Category match
-    if (catNorm.includes(token)) score += 150;
+    if (tagIncludes) score += 300;
+    if (icon.catNorm.includes(token)) score += 150;
     // Fuzzy fallback - only if no direct match
-    const directMatch = name.includes(token) || tagsNorm.some((t) => t.includes(token));
-    if (!directMatch) {
+    if (!nameIncludes && !tagIncludes) {
       const fuzz = fuzzyScore(name, token);
       if (fuzz > 70) score += Math.round(fuzz * 0.8);
     }
   }
 
   // Prefer shorter names (more specific)
-  score += Math.max(0, 50 - name.length);
-
-  // Weight filter
-  if (weight) {
-    if (icon.weights[weight]) score += 10;
-    else score -= 1000;
+  if (score > 0) {
+    score += Math.max(0, 50 - name.length);
   }
 
   return score;
 }
 
+const SYNONYM_KEYS = Object.keys(SYNONYMS);
+
+function damerauLevenshtein(a: string, b: string): number {
+  const al = a.length;
+  const bl = b.length;
+  const dp: number[][] = Array.from({ length: al + 1 }, (_, i) => {
+    const row = new Array<number>(bl + 1).fill(0);
+    row[0] = i;
+    return row;
+  });
+  for (let j = 0; j <= bl; j++) dp[0][j] = j;
+  for (let i = 1; i <= al; i++) {
+    for (let j = 1; j <= bl; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let val = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        val = Math.min(val, dp[i - 2][j - 2] + 1);
+      }
+      dp[i][j] = val;
+    }
+  }
+  return dp[al][bl];
+}
+
+function resolveTypo(word: string, index: SearchIndex): string | null {
+  if (word.length < 3 || index.byExact.has(word) || SYNONYMS[word]) return null;
+  // Strictly distance 1 (single substitution/insert/delete or adjacent swap)
+  // to avoid turning valid words like "billing" into unrelated words like "filing".
+  const maxDist = 1;
+  let best: string | null = null;
+  let bestDist = maxDist + 1;
+
+  // 1. Check canonical synonym keys first (e.g. "dashbaord" -> "dashboard")
+  for (let i = 0; i < SYNONYM_KEYS.length; i++) {
+    const key = SYNONYM_KEYS[i];
+    if (key.includes(' ') || Math.abs(key.length - word.length) > maxDist) continue;
+    const d = damerauLevenshtein(word, key);
+    if (d < bestDist) {
+      bestDist = d;
+      best = key;
+      if (d === 1 && index.byExact.has(key)) break;
+    }
+  }
+
+  // 2. Check exact icon names (e.g. "seacrh" -> "search", "suers" -> "users")
+  const icons = index.icons;
+  for (let i = 0; i < icons.length; i++) {
+    const name = icons[i].name;
+    if (Math.abs(name.length - word.length) > maxDist) continue;
+    const d = damerauLevenshtein(word, name);
+    if (d < bestDist) {
+      bestDist = d;
+      best = name;
+      if (d === 1) break;
+    }
+  }
+
+  return best;
+}
+
 export function searchIcons(
-  index: IconIndex,
+  index: SearchIndex,
   query: string,
   options: SearchOptions = {},
 ): { results: SearchResult[]; instruction: string } | { error: string } {
@@ -1260,88 +1355,82 @@ export function searchIcons(
     };
   }
 
-  // Default limit raised from 5 → 8 for better agent context
   const limit = options.limit ?? 8;
-  const tokens = tokenize(query);
-  const weights: IconWeight[] = options.weight ? [options.weight] : ['Outline', 'Filled'];
-  const scoreMap = new Map<string, SearchResult>();
+  const rawQ = normalize(query);
+  // Resolve single-word typos (e.g. "dashbaord" -> "dashboard", "seacrh" -> "search", "suers" -> "users")
+  const corrected = !rawQ.includes(' ') ? resolveTypo(rawQ, index) : null;
+  const q = corrected ?? rawQ;
+  const qDash = q.replace(/ /g, '-');
+  const tokens = tokenize(q);
+  const reqWeight = options.weight;
+  const scoreMap = new Map<string, { icon: PreparedIconEntry; score: number }>();
+  const icons = index.icons;
 
-  // 1. Primary pass: Match directly against user/agent query
-  for (const icon of index.icons) {
-    for (const weight of weights) {
-      if (!icon.weights[weight]) continue;
-      const score = scoreIcon(icon, query, tokens, weight);
-      if (score > 0) {
-        const key = `${icon.name}:${weight}`;
-        scoreMap.set(key, {
-          name: icon.name,
-          weight,
-          category: icon.category,
-          tags: icon.tags,
-          score,
-        });
-      }
+  // 1. Primary pass: score ONCE per icon (not once per weight!)
+  for (let i = 0; i < icons.length; i++) {
+    const icon = icons[i];
+    if (reqWeight === 'Outline' && !icon.hasOutline) continue;
+    if (reqWeight === 'Filled' && !icon.hasFilled) continue;
+    const score = scorePreparedIcon(icon, q, qDash, tokens, q);
+    if (score > 0) {
+      scoreMap.set(icon.name, { icon, score: score + (reqWeight ? 10 : 0) });
     }
   }
 
-  // 2. Secondary pass: Semantic predictions from gpu-icons-search neural model
-  if (options.predictions && options.predictions.length > 0) {
-    for (const pred of options.predictions) {
+  // 2. Secondary pass: neural predictions from gpu-icons-search
+  const predictions = options.predictions;
+  if (predictions && predictions.length > 0) {
+    for (let p = 0; p < predictions.length; p++) {
+      const pred = predictions[p];
       const predWord = pred.word.toLowerCase().trim();
       if (!predWord) continue;
+      const predDash = predWord.replace(/ /g, '-');
       const predTokens = tokenize(predWord);
 
       const baseWeight = pred.kind === 'correction'
-        ? 0.85
-        : pred.kind === 'completion'
         ? 0.75
-        : Math.min(0.65, Math.max(0.25, pred.score * 1.1));
+        : pred.kind === 'completion'
+        ? 0.55
+        : Math.min(0.38, Math.max(0.15, pred.score * 0.65));
 
-      for (const icon of index.icons) {
-        for (const weight of weights) {
-          if (!icon.weights[weight]) continue;
-          const predScore = scoreIcon(icon, predWord, predTokens, weight);
-          if (predScore > 0) {
-            const key = `${icon.name}:${weight}`;
-            const scaledScore = Math.round(predScore * baseWeight);
-            const existing = scoreMap.get(key);
-            if (existing) {
-              // Direct query already matched: give a relevance boost
-              existing.score += Math.round(scaledScore * 0.25);
-            } else {
-              // Found via neural prediction
-              scoreMap.set(key, {
-                name: icon.name,
-                weight,
-                category: icon.category,
-                tags: icon.tags,
-                score: scaledScore,
-              });
-            }
+      for (let i = 0; i < icons.length; i++) {
+        const icon = icons[i];
+        if (reqWeight === 'Outline' && !icon.hasOutline) continue;
+        if (reqWeight === 'Filled' && !icon.hasFilled) continue;
+        const predScore = scorePreparedIcon(icon, predWord, predDash, predTokens, predWord, false);
+        if (predScore > 0) {
+          const scaledScore = Math.round(predScore * baseWeight);
+          const existing = scoreMap.get(icon.name);
+          if (existing) {
+            existing.score += Math.round(scaledScore * 0.25);
+          } else {
+            scoreMap.set(icon.name, { icon, score: scaledScore });
           }
         }
       }
     }
   }
 
-  const results = Array.from(scoreMap.values());
-  results.sort((a, b) => b.score - a.score || a.name.length - b.name.length);
+  const ranked = Array.from(scoreMap.values());
+  ranked.sort((a, b) => b.score - a.score || a.icon.name.length - b.icon.name.length);
 
-  const seenNames = new Set<string>();
   const deduped: SearchResult[] = [];
-  for (const r of results) {
-    // If no weight was specified by agent, prioritize showing distinct icons rather than duplicate weights
-    if (!options.weight && seenNames.has(r.name)) {
-      continue;
-    }
-    seenNames.add(r.name);
-    deduped.push(r);
-    if (deduped.length >= limit) break;
+  for (let i = 0; i < ranked.length && deduped.length < limit; i++) {
+    const { icon, score } = ranked[i];
+    const weight: IconWeight = reqWeight ?? (icon.hasOutline ? 'Outline' : 'Filled');
+    deduped.push({
+      name: icon.name,
+      pascal: icon.pascal,
+      weight,
+      category: icon.category,
+      tags: icon.tags,
+      score,
+    });
   }
 
   if (deduped.length === 0) {
-    const hint = options.predictions && options.predictions.length > 0
-      ? ` (Searched with related concepts: ${options.predictions.slice(0, 3).map((p) => p.word).join(', ')})`
+    const hint = predictions && predictions.length > 0
+      ? ` (Searched with related concepts: ${predictions.slice(0, 3).map((p) => p.word).join(', ')})`
       : '';
     return {
       error: `No icons found for "${query}"${hint}. Try a shorter or different keyword.`,
@@ -1355,10 +1444,26 @@ export function searchIcons(
   };
 }
 
-export function findIcon(index: IconIndex, name: string): IconEntry | undefined {
-  return index.icons.find((i) => i.name === name);
+export function findSearchIcon(index: SearchIndex, name: string): PreparedIconEntry | undefined {
+  const exact = index.byExact.get(name);
+  if (exact) return exact;
+  const lower = name.trim().toLowerCase().replace(/[\s_]+/g, '-');
+  return index.byLower.get(lower) ?? index.byCompact.get(lower.replace(/-/g, ''));
 }
 
-export function listCategories(index: IconIndex): string[] {
+export function findIcon(index: IconIndex, name: string): IconEntry | undefined {
+  const exact = index.icons.find((i) => i.name === name);
+  if (exact) return exact;
+  const trimmed = name.trim();
+  const lower = trimmed.toLowerCase().replace(/[\s_]+/g, '-');
+  const compact = lower.replace(/-/g, '');
+  return index.icons.find(
+    (i) =>
+      i.name.toLowerCase() === lower ||
+      i.pascal.toLowerCase() === compact,
+  );
+}
+
+export function listCategories(index: { categories: string[] }): string[] {
   return index.categories;
 }

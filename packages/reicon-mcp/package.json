@@ -1,6 +1,6 @@
 {
   "name": "reicon-mcp",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "private": true,
   "type": "module",
   "description": "MCP server and CLI for browsing and applying Reicon icons.",
@@ -8,7 +8,8 @@
     "reicon-mcp": "bin/run.cjs"
   },
   "scripts": {
-    "build": "node scripts/build.cjs"
+    "build": "node scripts/build.cjs",
+    "test": "node test/benchmark.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",

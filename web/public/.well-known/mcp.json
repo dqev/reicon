@@ -4,9 +4,9 @@
   "serverInfo": {
     "name": "reicon-mcp",
     "title": "Reicon MCP Server",
-    "version": "1.1.101"
+    "version": "1.2.3"
   },
-  "description": "MCP server and CLI for searching, previewing, and applying 2,700+ pixel-perfect Reicon vector icons across React, Vue, Svelte, React Native, and HTML/SVG.",
+  "description": "MCP server and CLI for searching, previewing, and applying 2,700+ pixel-perfect Reicon vector icons across 20+ frameworks including React, Vue, Nuxt, Svelte, Angular, Astro, Hono, SolidJS, Preact, Qwik, Flutter, Compose, SwiftUI, Laravel, Rails, Blazor, SVG Sprite, React Native, Vanilla JS, and HTML/SVG.",
   "documentationUrl": "https://reicon.dev/docs",
   "transport": {
     "type": "stdio",

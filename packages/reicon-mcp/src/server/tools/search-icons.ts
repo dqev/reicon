@@ -1,4 +1,4 @@
-import { loadIndex } from '../../core/load-index.js';
+import { loadSearchIndex } from '../../core/load-index.js';
 import { predictSemanticWords } from '../../core/predictor.js';
 import { searchIcons } from '../../core/search.js';
 import type { IconWeight } from '../../core/types.js';
@@ -8,7 +8,7 @@ export async function handleSearchIcons(args: {
   weight?: IconWeight;
   limit?: number;
 }) {
-  const index = loadIndex();
+  const index = loadSearchIndex();
   const predictions = await predictSemanticWords(args.query, 8);
   return searchIcons(index, args.query, {
     weight: args.weight,

@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { handleApplyIcon } from '../server/tools/apply-icon.js';
+import { handleDetectFramework } from '../server/tools/detect-framework.js';
 import { handleListCategories } from '../server/tools/list-categories.js';
 import { handleSearchIcons } from '../server/tools/search-icons.js';
 import { handleViewIcon } from '../server/tools/view-icon.js';
@@ -71,7 +72,7 @@ export async function run(argv: string[]) {
   const command = positional[0];
 
   if (!command) {
-    console.error('Usage: reicon-mcp <search|view|apply|categories> [args]');
+    console.error('Usage: reicon-mcp <search|view|apply|detect|categories> [args]');
     process.exit(1);
   }
 
@@ -106,15 +107,16 @@ export async function run(argv: string[]) {
     case 'apply': {
       const name = positional[1];
       if (!name) {
-        console.error('Usage: reicon-mcp apply <name> --framework react|react-native|vue|svelte|html|svg [--weight Outline|Filled] [--size 24] [--color #hex] [--file path] [--marker "{/* ICON */}"]');
+        console.error('Usage: reicon-mcp apply <name> --framework <react|react-native|vue|nuxt|svelte|angular|astro|hono|solid|preact|qwik|sprite|vanilla|html|svg|flutter|compose|swift|laravel|rails|blazor> [--weight Outline|Filled] [--size 24] [--color #hex] [--file path] [--marker "{/* ICON */}"]');
         process.exit(1);
       }
-      const framework = (flags.framework as Framework) || 'react';
+      const framework = (flags.framework as Framework | 'auto') || 'auto';
       const weight = (flags.weight as IconWeight) || 'Outline';
       const result = handleApplyIcon({
         name,
         weight,
         framework,
+        projectDir: flags.dir,
         size: flags.size ? Number(flags.size) : undefined,
         color: flags.color,
         componentName: flags.componentName,
@@ -128,6 +130,10 @@ export async function run(argv: string[]) {
       } else {
         print(result);
       }
+      break;
+    }
+    case 'detect': {
+      print(handleDetectFramework({ projectDir: positional[1] || flags.dir }));
       break;
     }
     case 'categories': {
