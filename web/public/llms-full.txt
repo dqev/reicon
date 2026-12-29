@@ -913,6 +913,7 @@ A: Yes. Edit `data/icon-data.json` in the monorepo. Add `contributor.github` for
 | Rails guide | https://reicon.dev/docs/rails |
 | Blazor guide | https://reicon.dev/docs/blazor |
 | Codemod guide | https://reicon.dev/docs/codemod |
+| Agents guide | https://reicon.dev/agents |
 | Packages | https://reicon.dev/packages |
 | License | https://reicon.dev/license |
 | llms.txt (short) | https://reicon.dev/llms.txt |

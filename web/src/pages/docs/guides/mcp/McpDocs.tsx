@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import SectionHeader from '@/components/docs/SectionHeader';
 import SyntaxBlock from '@/components/docs/SyntaxBlock';
 import { McpIcon } from '@/components/docs/framework/icons';
@@ -28,7 +29,11 @@ export default function McpDocs({ markdownContent, copiedField, onCopy }: Props)
         <a href="https://modelcontextprotocol.io" className="text-[#9B8AFB] hover:underline" target="_blank" rel="noopener noreferrer">
           Model Context Protocol
         </a>
-        . Agents can search, preview SVG markup, and generate copy-pasteable code snippets without human input.
+        . Agents can search, preview SVG markup, and generate copy-pasteable code snippets without human input. See the{' '}
+        <Link to="/agents" className="text-[#9B8AFB] hover:underline">
+          Agents overview
+        </Link>{' '}
+        for setup, prompt, and migration in one place.
       </p>
 
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-4">What you can accomplish:</p>

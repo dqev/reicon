@@ -468,6 +468,7 @@ Vanilla JS:   import Home from 'reicon/icons/Home'
 
 ## References
 
+- [Agents guide](https://reicon.dev/agents) - MCP setup, prompt, agent skills, and migration codemod overview
 - [llms-full.txt](https://reicon.dev/llms-full.txt) - Deep reference (versions, TS types, data architecture, FAQs, comparison table)
 - [llms-icons.txt](https://reicon.dev/llms-icons.txt) - All 2,700+ icons listed by category with kebab→Pascal mapping
 - [Docs](https://reicon.dev/docs)

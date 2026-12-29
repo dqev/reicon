@@ -18,6 +18,7 @@ const PackagesPage = lazyWithRetry(() => import('./pages/packages/PackagesPage')
 const BlogPage = lazyWithRetry(() => import('./pages/blog/BlogPage'));
 const BlogPostPage = lazyWithRetry(() => import('./pages/blog/BlogPostPage'));
 const FaqPage = lazyWithRetry(() => import('./pages/faq/FaqPage'));
+const AgentsPage = lazyWithRetry(() => import('./pages/agents/AgentsPage'));
 const SponsorPage = lazyWithRetry(() => import('./pages/sponsor/SponsorPage'));
 const NotFound = lazyWithRetry(() => import('./pages/not-found/NotFound'));
 const Terms = lazyWithRetry(() => import('./pages/terms/Terms'));
@@ -40,7 +41,7 @@ function ScrollToTop() {
 }
 
 const VALID_ROUTES = [
-  '/', '/icons', '/packages', '/blog', '/faq', '/sponsor', '/terms', '/privacy', '/license', '/brand',
+  '/', '/icons', '/packages', '/agents', '/blog', '/faq', '/sponsor', '/terms', '/privacy', '/license', '/brand',
 ];
 
 function isKnownRoute(pathname: string) {
@@ -78,6 +79,7 @@ function Layout() {
             <Route path="/docs" element={<DocsPage />} />
             <Route path="/docs/:framework" element={<DocsPage />} />
             <Route path="/packages" element={<PackagesPage />} />
+            <Route path="/agents" element={<AgentsPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/faq" element={<FaqPage />} />

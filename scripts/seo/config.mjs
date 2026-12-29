@@ -250,6 +250,14 @@ export const ROUTES = [
     changefreq: 'monthly',
   },
   {
+    path: '/agents',
+    title: 'Reicon for AI Agents - MCP, Skills & Codemod',
+    description: 'Use Reicon in Claude Code, OpenAI Codex, Windsurf, Antigravity, VS Code, and v0 with offline MCP search, agent skills, llms.txt, and one-command migration from Lucide, Heroicons, or Feather.',
+    ogImage: og('agents.png'),
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  {
     path: '/faq',
     title: 'Reicon FAQ - Reicon',
     description: 'Answers about Reicon: license, framework support, Figma integration, and contributions.',
@@ -369,7 +377,7 @@ export const GLOBAL_JSON_LD = [
       {
         '@type': 'Question',
         'name': 'Does Reicon have an MCP server or CLI?',
-        'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes. reicon-mcp is a Model Context Protocol server and CLI that lets AI agents search 2,700+ icons, preview SVGs, and generate React, React Native, Vue, Svelte, or HTML code. Run it with: npx reicon-mcp. See reicon.dev/docs/mcp.' },
+        'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes. reicon-mcp is a Model Context Protocol server and CLI that lets AI agents search 2,700+ icons, preview SVGs, and generate React, React Native, Vue, Svelte, or HTML code. Run it with: npx reicon-mcp. See reicon.dev/agents and reicon.dev/docs/mcp.' },
       },
       {
         '@type': 'Question',
@@ -385,5 +393,5 @@ export const VOLATILE_ROUTES = new Set([
   '/', '/icons', '/docs', '/docs/react', '/docs/react-native',
   '/docs/vue', '/docs/nuxt', '/docs/svelte', '/docs/astro', '/docs/hono', '/docs/solid', '/docs/preact', '/docs/qwik', '/docs/sprite', '/docs/vanilla', '/docs/angular', '/docs/figma',
   '/docs/vscode', '/docs/mcp', '/docs/codemod', '/docs/svg', '/docs/flutter', '/docs/compose', '/docs/swift', '/docs/laravel', '/docs/rails', '/docs/blazor',
-  '/packages', '/sponsor',
+  '/packages', '/agents', '/sponsor',
 ]);

@@ -19,9 +19,12 @@ export default function Weights() {
   return (
     <section
       id="weights"
-      aria-label="Outline and Filled weights"
       className="reveal max-w-[1160px] mx-auto px-4 sm:px-6 md:px-10 py-10 md:py-14"
     >
+      <h2 className="font-sans font-normal text-[22px] sm:text-[26px] text-[#fefefe] tracking-[-0.02em] text-center mb-8 sm:mb-10 md:mb-12">
+        Two weights, every icon
+      </h2>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-[18px]">
         {WEIGHT_CARDS.map((card) => (
           <Link

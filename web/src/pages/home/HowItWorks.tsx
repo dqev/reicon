@@ -21,7 +21,13 @@ const STEPS: Step[] = [
     title: 'Paste it in your agent',
     description: (
       <>
-        Claude Code, Cursor or Windsurf installs the package and wires the icon cleanly into your component.
+        <Link
+          to="/agents"
+          className="underline underline-offset-2 hover:text-[#c9c9c9] transition-colors"
+        >
+          Claude Code, Cursor or Windsurf
+        </Link>{' '}
+        installs the package and wires the icon cleanly into your component.
       </>
     ),
   },
