@@ -392,12 +392,13 @@ Global API: `Reicon.preload()`, `Reicon.icons`, `Reicon.categories`, `Reicon.cat
 
 | Tool | Input | Returns |
 |------|-------|---------|
-| `search_icons` | `{ query, weight?, limit? }` | Ranked results with name, category, tags |
-| `view_icon` | `{ name, weight? }` | Raw SVG, viewBox, tags, category |
-| `apply_icon` | `{ name, weight, framework, size?, color? }` | Import + code snippet |
-| `list_categories` | (none) | All category names |
+| `search_icons` | `{ query, weight?, limit? }` | Ranked results with `name`, `pascal`, category, tags, score (~8 ms warm, offline) |
+| `detect_framework` | `{ projectDir? }` | Detected `framework`, `packageName`, `installCommand`, `installed`, confidence, evidence |
+| `view_icon` | `{ name, weight? }` | Raw SVG, viewBox, tags, category (kebab or PascalCase, defaults to Outline) |
+| `apply_icon` | `{ name, framework?, weight?, size?, color?, projectDir? }` | Import + code snippet across 21 frameworks (`framework: "auto"` default) |
+| `list_categories` | (none) | All 39 category names |
 
-Frameworks: `react`, `vue`, `svelte`, `html`, `svg`. CLI also available: `npx reicon-mcp search "cart"`.
+CLI: `npx reicon-mcp search "dashboard"`, `npx reicon-mcp detect .`, `npx reicon-mcp apply layout --framework auto --size 20`.
 
 ---
 

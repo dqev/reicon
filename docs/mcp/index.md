@@ -1,12 +1,13 @@
 # Reicon MCP Server Guide
 
-The `reicon-mcp` package exposes Reicon icons to AI agents and automation tools through the Model Context Protocol. Agents can search the icon library, inspect SVG markup, and generate copy-pasteable code snippets for React, Vue, Svelte, HTML, or raw SVG without human intervention.
+The `reicon-mcp` package exposes Reicon icons to AI agents and automation tools through the Model Context Protocol. Agents can auto-detect your project framework, search 2,700+ icons offline (~8 ms warm), inspect raw SVG markup, and generate ready-to-paste code across all **21 supported frameworks**.
 
 ## What you can accomplish
-- Search 2,700+ icons by keyword, concept, or natural language description via offline neural search
-- Preview raw SVG markup before applying an icon
-- Generate framework-specific import and docs snippets
-- Browse icons by category
+- Auto-detect the project stack (`package.json`, `composer.json`, `Gemfile`, `.csproj`, `pubspec.yaml`, `Package.swift`, `build.gradle`, `index.html`) and check if the Reicon package is already installed
+- Search 2,700+ icons offline using a lightweight `311 KB` metadata index with synonym expansion and distance-1 typo correction
+- Preview raw SVG markup before applying an icon (accepts kebab-case or PascalCase, defaults to `Outline`)
+- Generate framework-specific imports and snippets across 21 frameworks with `framework: "auto"`
+- Browse all 39 categories
 - Run the same logic from a CLI for scripts and CI
 
 ---
@@ -31,7 +32,7 @@ npm run build:mcp
 
 ## MCP Configuration
 
-Add the server to your MCP client. With no arguments, `reicon-mcp` starts a stdio MCP server.
+Add the server to your MCP client. With no arguments, `reicon-mcp` starts a stdio MCP server and pre-warms the `311 KB` search index and neural model in the background.
 
 ```json
 {
@@ -51,7 +52,7 @@ For a local development build:
   "mcpServers": {
     "reicon": {
       "command": "node",
-      "args": ["./packages/reicon-mcp/bin/run.cjs"]
+      "args": ["./packages/reicon-mcp/dist/bin/run.cjs"]
     }
   }
 }
@@ -61,40 +62,39 @@ For a local development build:
 
 ## Recommended Agent Prompt
 
-Add this concise prompt to your project instructions (`.cursorrules`, Claude Project instructions, or agent system prompt) so your AI assistant knows how to search and apply Reicon icons cleanly:
+Add this prompt to `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, Windsurf, or Antigravity instructions:
 
 ```markdown
-Always use the `reicon` MCP tools to find and place icons:
-1. Search first: Call `search_icons({ query: "<concept>" })` (e.g. "padlock", "cinema", "trash", "calendar"). Semantic matching and typos are handled automatically. Never guess icon names.
-2. Apply directly: Call `apply_icon({ name: "<name>", framework: "<react|vue|svelte|html|svg>", weight: "Outline" })` and insert the returned `importStatement` and `docsSnippet`.
-3. Rules: Use Outline by default (Filled only for selected/active states). Use `currentColor` for color. Never draw custom SVG paths when Reicon has the concept.
+Use the `reicon` MCP tools whenever adding or replacing icons:
+1. Search first: Call `search_icons({ query: "<concept>" })` (e.g. "padlock", "dashboard", "external link", "trash"). Never guess icon names. Each result includes `name` and exact `pascal` export.
+2. Apply automatically: Call `apply_icon({ name: "<name>", framework: "auto" })`. It auto-detects your stack across 21 frameworks, checks whether the package is installed, and returns `importStatement`, `docsSnippet`, and `installCommand`.
+3. Verify when unsure: Call `view_icon({ name: "<name>" })` to inspect raw SVG markup before placing.
+4. Rules: Default to Outline (Filled only for active/selected states). Keep one weight per surface, use `currentColor`, add `aria-hidden="true"` on decorative icons or `aria-label` on icon-only buttons, and never hand-draw SVG paths.
 ```
 
 ---
 
 ## Agent Workflow
 
-A typical two-step flow for an agent adding an icon to a React component:
+A typical two-step flow for an agent adding an icon:
 
-1. **Search** with concise keywords (not full sentences):
+1. **Search** with concise keywords (synonyms and distance-1 typos like `dashbaord`, `seacrh`, `suers` are handled automatically):
 
 ```
-search_icons({ query: "heart", weight: "Filled" })
+search_icons({ query: "dashboard" })
 ```
 
-2. **Apply** the chosen icon:
+2. **Apply** with auto framework detection:
 
 ```
 apply_icon({
-  name: "heart",
-  weight: "Filled",
-  framework: "react",
-  size: 24,
-  color: "#ef4444"
+  name: "layout",
+  framework: "auto",
+  size: 20
 })
 ```
 
-The tool returns `{ importStatement, docsSnippet }`. The agent uses its own file edit tools to insert the code.
+The tool returns `{ importStatement, docsSnippet, meta }` including `packageName`, `installCommand`, `installed`, `confidence`, and `evidence`.
 
 ---
 
@@ -104,13 +104,19 @@ The tool returns `{ importStatement, docsSnippet }`. The agent uses its own file
 
 Input: `{ query: string, weight?: "Outline" | "Filled", limit?: number }`
 
-Returns ranked results with `name`, `weight`, `category`, `tags`, and `score`. Powered by offline neural semantic embeddings and synonym expansion (e.g. `padlock` matches `lock`, `cinema` matches `film`, `appointment` matches `calendar`). Queries that look like full conversational sentences are rejected. Use short keywords or conceptual descriptions like `padlock`, `cinema`, `cart`, `user`, or `settings`.
+Returns ranked results with `name`, `pascal`, `weight`, `category`, `tags`, and `score`. Powered by a `311 KB` metadata-only index, offline neural semantic embeddings, curated synonym groups (`padlock` → `lock`, `dashboard` → `layout`, `external link` → `arrow-up-right`, `billing` → `bill`/`invoice`/`receipt`), and distance-1 Damerau-Levenshtein typo correction.
+
+### detect_framework
+
+Input: `{ projectDir?: string }`
+
+Inspects project config files and returns `{ framework, packageName, installCommand, installed, confidence, evidence, projectDir }`.
 
 ### view_icon
 
-Input: `{ name: string, weight: "Outline" | "Filled" }`
+Input: `{ name: string, weight?: "Outline" | "Filled" }`
 
-Returns the raw optimized SVG string plus `viewBox`, `tags`, and `category`.
+Accepts kebab-case (`"inbox"`) or PascalCase (`"Inbox"`). Weight defaults to `"Outline"`. Lazily loads raw SVG geometry and returns `{ name, weight, availableWeights, category, tags, viewBox, svg }`.
 
 ### apply_icon
 
@@ -118,33 +124,30 @@ Input:
 
 ```ts
 {
-  name: string;
-  weight: "Outline" | "Filled";
-  framework: "react" | "vue" | "svelte" | "html" | "svg";
-  size?: number;
-  color?: string;
-  componentName?: string;
+  name: string; // kebab-case or PascalCase
+  weight?: "Outline" | "Filled"; // defaults to "Outline"
+  framework?: "auto" | "react" | "react-native" | "vue" | "nuxt" | "svelte" | "angular" | "astro" | "hono" | "solid" | "preact" | "qwik" | "sprite" | "vanilla" | "html" | "svg" | "flutter" | "compose" | "swift" | "laravel" | "rails" | "blazor"; // defaults to "auto"
+  projectDir?: string;
+  size?: number; // defaults to 24
+  color?: string; // defaults to "currentColor"
 }
 ```
 
-Defaults: `size` 24, `color` currentColor, `componentName` is PascalCase of the icon name.
-
-Returns `{ importStatement, docsSnippet }` matching the syntax in the React, Vue, Svelte, and CDN usage guides.
+Returns `{ importStatement, docsSnippet, meta }`.
 
 ### list_categories
 
-No input. Returns all distinct category values from the dataset.
+No input. Returns all 39 distinct category values from the dataset.
 
 ---
 
 ## CLI Usage
 
-The same binary supports CLI mode when arguments are provided:
-
 ```bash
-npx reicon-mcp search "shopping cart"
+npx reicon-mcp search "dashboard"
+npx reicon-mcp detect .
 npx reicon-mcp view heart --weight Filled
-npx reicon-mcp apply heart --framework react --size 32 --color "#ef4444"
+npx reicon-mcp apply heart --framework auto --size 20
 npx reicon-mcp categories
 ```
 
@@ -153,15 +156,19 @@ npx reicon-mcp categories
 For CI or scripts without an agent supervising edits:
 
 ```bash
-npx reicon-mcp apply heart --framework react --file src/App.tsx --marker "{/* ICON */}"
+npx reicon-mcp apply heart --framework auto --file src/App.tsx --marker "{/* ICON */}"
 ```
 
-This replaces the exact marker with the docs snippet and inserts the import at the top if missing. Exits non-zero if the marker is not found.
+This replaces the exact marker with the snippet and inserts the import at the top if missing. Exits non-zero if the marker is not found.
 
 ---
 
-## Offline Operation
+## Offline Operation & Performance
 
-The search index is bundled at build time from `data/icon-data.json`. No network calls are made at runtime. Once installed, the server works fully offline.
+The `311 KB` search index and `940 KB` semantic model weights are bundled at build time and pre-warmed right after the MCP handshake. Zero network calls are made at runtime. Raw SVG paths are lazy-loaded only when `view_icon` or `apply_icon(framework: "svg")` is called.
 
-> **Note:** Rebuild with `npm run build:mcp` after the icon dataset changes to refresh the bundled index.
+Run the live stdio benchmark anytime with:
+
+```bash
+npm run build:mcp && npm --prefix packages/reicon-mcp test
+```

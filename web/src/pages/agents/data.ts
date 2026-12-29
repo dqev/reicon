@@ -64,6 +64,15 @@ export const AGENT_STORIES: AgentStory[] = [
     link: { label: 'Browse all packages', to: '/packages' },
     reverse: true,
   },
+  {
+    title: 'Auto-detects your framework.',
+    description:
+      'Inspects package.json, composer.json, Gemfile, .csproj, pubspec.yaml, Package.swift, and Gradle files in under 1 ms - then returns the exact package, install command, and installed status automatically.',
+    image: '/agent-cards/framework-detect.webp',
+    alt: 'Reicon auto-detecting frameworks including React, Vue, Svelte, Astro, Angular, Nuxt, SolidJS, Laravel, Flutter, and SwiftUI',
+    chips: ['detect_framework', 'framework: "auto"', 'npx reicon-mcp detect'],
+    link: { label: 'MCP setup docs', to: '/docs/mcp' },
+  },
 ];
 
 export const DISCOVERY_LINKS = [

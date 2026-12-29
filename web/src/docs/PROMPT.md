@@ -6,7 +6,7 @@ Packages: `reicon-react`, `reicon-vue`, `reicon-nuxt`, `reicon-svelte`, `reicon-
 
 ## Rules (never break these)
 
-1. **Search before naming.** Never guess or invent an icon name. Use the MCP tool or CLI to search first.
+1. **Search first.** Never guess or invent an icon name. Use `search_icons` (returns `name` + exact `pascal`) or the CLI first.
 2. **Use the exact component name.** Kebab → PascalCase: `arrow-up-right` → `ArrowUpRight`, `credit-card` → `CreditCard`.
 3. **One library only.** Never mix Reicon with Lucide, Heroicons, Phosphor, Font Awesome, or emoji.
 4. **Outline is the default weight.** Use `weight="Filled"` only for selected/active/emphasized states - not decoration.
@@ -98,18 +98,22 @@ Packages: `reicon-react`, `reicon-vue`, `reicon-nuxt`, `reicon-svelte`, `reicon-
 ```
 
 ```
-search_icons({ "query": "trash", "weight": "Outline", "limit": 8 })
-view_icon({ "name": "trash", "weight": "Filled" })
-apply_icon({ "name": "trash", "weight": "Outline", "framework": "react", "size": 20 })
+search_icons({ "query": "dashboard" })              // returns exact name + pascal export
+detect_framework({ "projectDir": "." })             // detects stack, package & install status
+apply_icon({ "name": "layout", "framework": "auto", "size": 20 })
+view_icon({ "name": "layout" })                     // defaults to Outline; accepts PascalCase
 list_categories()
 ```
+
+`apply_icon` defaults to `framework: "auto"` (detects across 21 frameworks: React, React Native, Vue, Nuxt, Svelte, Angular, Astro, Hono, SolidJS, Preact, Qwik, Sprite, Vanilla, HTML, SVG, Flutter, Compose, SwiftUI, Laravel, Rails, Blazor) and returns `importStatement`, `docsSnippet`, `installCommand`, and `installed`.
 
 ## CLI (alternative)
 
 ```bash
-npx reicon-mcp search trash --weight Outline --limit 8
-npx reicon-mcp view trash --weight Filled
-npx reicon-mcp apply trash --framework react --size 20
+npx reicon-mcp search dashboard
+npx reicon-mcp detect .
+npx reicon-mcp view layout --weight Filled
+npx reicon-mcp apply layout --framework auto --size 20
 npx reicon-mcp categories
 ```
 
@@ -120,7 +124,7 @@ npx reicon-mcp categories
 | Need | Icon | Need | Icon |
 |---|---|---|---|
 | Home | `home` | Delete | `trash` |
-| Dashboard | `grid` | Edit | `pen-writing` |
+| Dashboard | `layout` (or `grid`) | Edit | `pen-writing` |
 | Search | `search` | Save | `floppy` |
 | Settings | `settings` | Copy | `copy` |
 | Profile | `user` | Download | `download` |

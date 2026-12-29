@@ -7,7 +7,7 @@
 
 <br/>
 
-### Official Reicon MCP server & CLI – open-source icon library for designers & developers
+### Official Reicon MCP server & CLI - open-source icon library for designers & developers
 
 [![npm](https://img.shields.io/npm/v/reicon-mcp?style=flat-square&label=reicon-mcp&color=9B8AFB)](https://www.npmjs.com/package/reicon-mcp)
 [![Docs](https://img.shields.io/badge/Docs-reicon.dev-9B8AFB?style=flat-square)](https://reicon.dev/docs/mcp)
@@ -17,11 +17,11 @@
 
 <br/>
 
-MCP server and CLI for searching, previewing, and applying 2,700+ Reicon icons. Equipped with built-in offline semantic vector search (~0.9 ms) to understand conceptual descriptions, synonyms, and misspellings without external API calls.
+MCP server and CLI for searching, previewing, and applying 2,700+ Reicon icons across **21 frameworks**. Uses a lightweight `311 KB` metadata-only search index with offline semantic search (~8 ms warm), distance-1 typo correction, and **auto framework detection** (`framework: "auto"`).
 
 ## Installation & Setup
 
-Add to your MCP client configuration (Cursor, Claude Desktop, Windsurf, or Antigravity):
+Add to your MCP client configuration (Claude Code, Cursor, Windsurf, Codex, or Antigravity):
 
 ```json
 {
@@ -41,7 +41,7 @@ Or run directly from a local build:
   "mcpServers": {
     "reicon": {
       "command": "node",
-      "args": ["/path/to/reicon/packages/reicon-mcp/bin/run.cjs"]
+      "args": ["/path/to/reicon/packages/reicon-mcp/dist/bin/run.cjs"]
     }
   }
 }
@@ -49,38 +49,43 @@ Or run directly from a local build:
 
 ## Recommended Agent Prompt
 
-Add this concise prompt to your project instructions (`.cursorrules`, Claude Project instructions, or agent system prompt) to ensure agents use Reicon cleanly:
+Add this prompt to `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, Windsurf, or Antigravity instructions:
 
 ```markdown
-Always use the `reicon` MCP tools to find and place icons:
-1. Search first: Call `search_icons({ query: "<concept>" })` (e.g. "padlock", "cinema", "trash", "calendar"). Semantic matching and typos are handled automatically. Never guess icon names.
-2. Apply directly: Call `apply_icon({ name: "<name>", framework: "<react|vue|svelte|html|svg>", weight: "Outline" })` and insert the returned `importStatement` and `docsSnippet`.
-3. Rules: Use Outline by default (Filled only for selected/active states). Use `currentColor` for color. Never draw custom SVG paths when Reicon has the concept.
+Use the `reicon` MCP tools whenever adding or replacing icons:
+1. Search first: Call `search_icons({ query: "<concept>" })` (e.g. "padlock", "dashboard", "external link", "trash"). Never guess icon names. Each result includes `name` and exact `pascal` export.
+2. Apply automatically: Call `apply_icon({ name: "<name>", framework: "auto" })`. It auto-detects your stack across 21 frameworks, checks whether the package is installed, and returns `importStatement`, `docsSnippet`, and `installCommand`.
+3. Verify when unsure: Call `view_icon({ name: "<name>" })` to inspect raw SVG markup before placing.
+4. Rules: Default to Outline (Filled only for active/selected states). Keep one weight per surface, use `currentColor`, add `aria-hidden="true"` on decorative icons or `aria-label` on icon-only buttons, and never hand-draw SVG paths.
 ```
 
 ## MCP Tools
 
 | Tool | Description |
 | :--- | :--- |
-| `search_icons` | Semantic search across 2,700+ icons by keyword, concept, or description. |
-| `view_icon` | Return raw optimized SVG markup and metadata. |
-| `apply_icon` | Generate ready-to-paste framework imports and component snippets. |
-| `list_categories` | List all available icon categories. |
+| `search_icons` | Offline search across 2,700+ icons returning exact `name` and `pascal` exports. Handles synonyms and distance-1 typos. |
+| `detect_framework` | Detect project framework, Reicon package, `installCommand`, and whether it is already installed. |
+| `view_icon` | Return raw SVG markup and metadata (accepts kebab-case or PascalCase, defaults to `Outline`). |
+| `apply_icon` | Generate ready-to-paste imports and snippets for all 21 frameworks (`framework: "auto"` default). |
+| `list_categories` | List all 39 icon categories. |
+
+Supported frameworks: `react`, `react-native`, `vue`, `nuxt`, `svelte`, `angular`, `astro`, `hono`, `solid`, `preact`, `qwik`, `sprite`, `vanilla`, `html`, `svg`, `flutter`, `compose`, `swift`, `laravel`, `rails`, `blazor` (plus `auto`).
 
 ## CLI
 
-You can also use `reicon-mcp` directly from the command line:
-
 ```bash
-# Semantic search by concept or keyword
-npx reicon-mcp search "padlock"
-npx reicon-mcp search "cinema"
+# Search (with typo & synonym support)
+npx reicon-mcp search "dashboard"
+npx reicon-mcp search "dashbaord"
 
-# Preview icon metadata and SVG
+# Auto-detect project framework
+npx reicon-mcp detect .
+
+# Preview icon metadata and SVG (defaults to Outline)
 npx reicon-mcp view heart --weight Filled
 
-# Generate framework code
-npx reicon-mcp apply heart --framework react --size 24 --color "currentColor"
+# Generate framework code (auto-detects stack by default)
+npx reicon-mcp apply heart --framework auto --size 20
 
 # List categories
 npx reicon-mcp categories
@@ -91,19 +96,19 @@ npx reicon-mcp categories
 For automated scripts and CI, replace a marker string in a target file:
 
 ```bash
-npx reicon-mcp apply heart --framework react --file src/App.tsx --marker "{/* ICON */}"
+npx reicon-mcp apply heart --framework auto --file src/App.tsx --marker "{/* ICON */}"
 ```
 
-The marker must exist exactly once in the file.
+The marker must exist in the file.
+
+## Benchmark
+
+Run the live stdio MCP benchmark and auto-detection test suite:
+
+```bash
+npm run build:mcp && npm --prefix packages/reicon-mcp test
+```
 
 ## License
 
 Free for commercial and personal use under the [MIT License](https://github.com/dqev/reicon/blob/main/LICENSE).
-
-## Credits
-
-Thank you to all the people who contributed and supported Reicon!
-
-<a href="https://github.com/dqev/reicon/stargazers">
-  <img src="https://reicon.dev/readme-assets/stargazers.webp" alt="Reicon Stargazers & Contributors" width="800" />
-</a>

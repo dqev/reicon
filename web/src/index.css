@@ -2,15 +2,16 @@
 
 @font-face {
   font-family: "Saans";
-  src: url("/font/Saans-Medium.woff2") format("woff2");
-  font-weight: 500;
+  src: url("/font/SaansVariable.woff2") format("woff2-variations"),
+       url("/font/SaansVariable.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-display: "Saans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Saans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Saans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "Roboto Mono", monospace;
   --color-bg-base: var(--bg-base);
   --color-text-base: var(--text-base);
@@ -70,7 +71,7 @@
   --icon-color: #ededed;
   --icon-color-muted: rgba(237, 237, 237, 0.6);
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Saans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-display: "Saans", var(--font-sans);
   --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);

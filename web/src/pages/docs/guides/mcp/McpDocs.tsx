@@ -94,6 +94,15 @@ export default function McpDocs({ markdownContent, copiedField, onCopy }: Props)
         </SyntaxBlock>
 
         <SyntaxBlock
+          title="Detect Framework"
+          onCopy={() => onCopy('npx reicon-mcp detect .', 'mcp-detect')}
+          copied={copiedField === 'mcp-detect'}
+        >
+          <span className="text-[#98c379]">npx reicon-mcp detect</span>
+          <span className="text-text-base/70"> .</span>
+        </SyntaxBlock>
+
+        <SyntaxBlock
           title="Categories"
           onCopy={() => onCopy('npx reicon-mcp categories', 'mcp-categories')}
           copied={copiedField === 'mcp-categories'}
@@ -134,7 +143,7 @@ export default function McpDocs({ markdownContent, copiedField, onCopy }: Props)
         Offline Operation
       </h3>
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-4">
-        The search index and semantic vector model weights are bundled at build time. All semantic search calculations run locally in Node.js in under 1 ms with zero external network calls.
+        The <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">311 KB</code> metadata search index and semantic vector model weights are bundled at build time and pre-warmed after handshake. Warm searches run locally in Node.js in ~8 ms with zero external network calls, while raw SVG geometry is lazy-loaded only for <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">view_icon</code> and SVG output.
       </p>
 
       <div className="mt-4 bg-text-base/3 border border-text-base/6 rounded-xl p-4 text-[13px] text-text-base/50 leading-relaxed mb-12">
