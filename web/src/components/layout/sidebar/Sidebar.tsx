@@ -4,7 +4,6 @@ import { loadIconData } from '@/lib/icon-data';
 import { PRO_VARIANTS, formatVariantLabel } from '@/lib/proApi';
 import './sidebar.css';
 
-const SIDEBAR_EXPANDED_KEY = 'reicon_sidebar_expanded';
 const SIDEBAR_SCROLL_KEY = 'reicon_sidebar_scroll';
 
 interface SidebarProps {
@@ -17,13 +16,6 @@ interface SidebarProps {
   isOpen?: boolean;
   onClose?: () => void;
   collapsed?: boolean;
-}
-
-interface SetDefinition {
-  id: string;
-  label: string;
-  expandable?: boolean;
-  path?: string;
 }
 
 const DEFAULT_UI_CATEGORIES = [
@@ -66,10 +58,6 @@ const DEFAULT_UI_CATEGORIES = [
   'users',
   'video',
   'weather',
-];
-
-const SETS: SetDefinition[] = [
-  { id: 'ui', label: 'UI', expandable: true, path: '/icons' },
 ];
 
 interface StyleOptionItem {
@@ -127,27 +115,9 @@ function Sidebar({
   collapsed = false,
 }: SidebarProps) {
   const [uiCategories, setUiCategories] = useState<string[]>(DEFAULT_UI_CATEGORIES);
-  const [expandedSets, setExpandedSets] = useState<Record<string, boolean>>(() => {
-    try {
-      const saved = sessionStorage.getItem(SIDEBAR_EXPANDED_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object' && typeof parsed.ui === 'boolean') {
-          return { ui: parsed.ui };
-        }
-      }
-    } catch {}
-    return { ui: true };
-  });
   const desktopScrollRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
-
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(SIDEBAR_EXPANDED_KEY, JSON.stringify(expandedSets));
-    } catch {}
-  }, [expandedSets]);
 
   // Restore desktop sidebar scroll position on mount
   useEffect(() => {
@@ -216,112 +186,42 @@ function Sidebar({
     return () => unsub();
   }, []);
 
-  const toggleExpand = (setId: string) => {
-    setExpandedSets((prev) => ({
-      ...prev,
-      [setId]: !prev[setId],
-    }));
-  };
-
   const handleDesktopSidebarScroll = (e: React.UIEvent<HTMLDivElement>) => {
     try {
       sessionStorage.setItem(SIDEBAR_SCROLL_KEY, String(e.currentTarget.scrollTop));
     } catch {}
   };
 
-  const renderSetsList = () => (
-    <div className="flex flex-col">
-      <div className="flex flex-col gap-1">
-        {SETS.map((set) => {
-          const isExpanded = Boolean(expandedSets[set.id]);
-          const isSelected = activeSet === 'ui' || activeSet === 'all' || uiCategories.includes(activeSet);
-
-          return (
-            <div key={set.id} className="flex flex-col">
-              <div className={`sidebar-set-btn ${isSelected ? 'active' : ''}`}>
-                {set.expandable ? (
-                  <button
-                    type="button"
-                    onClick={() => toggleExpand(set.id)}
-                    aria-expanded={isExpanded}
-                    aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${set.label}`}
-                    className={`w-5 h-5 flex items-center justify-center shrink-0 cursor-pointer bg-transparent border-0 p-0 transition-colors ${
-                      isExpanded || isSelected ? 'text-white' : 'text-[#8f8f8f] hover:text-white'
-                    }`}
-                    title={isExpanded ? 'Collapse' : 'Expand'}
-                  >
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 12 12"
-                      fill="none"
-                      aria-hidden="true"
-                      style={{
-                        transform: isExpanded ? 'none' : 'rotate(-90deg)',
-                        transition: 'transform 150ms ease',
-                      }}
-                    >
-                      <path
-                        d="M3 4.5L6 7.5L9 4.5"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                ) : (
-                  <span className="w-5 h-5 shrink-0" aria-hidden="true" />
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSetChange('all');
-                    onClose?.();
-                  }}
-                  className="flex-1 min-w-0 self-stretch flex items-center text-left text-[13px] leading-tight truncate bg-transparent border-0 p-0 text-inherit font-inherit cursor-pointer"
-                >
-                  <span className="truncate">{set.label}</span>
-                </button>
-              </div>
-
-              {set.expandable && isExpanded && (
-                <div className="flex flex-col gap-0.5 pl-7 pr-1 pt-1 pb-1.5 transition-all">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSetChange('all');
-                      onClose?.();
-                    }}
-                    className={`sidebar-subcat-btn ${
-                      activeSet === 'all' || activeSet === 'ui' ? 'active' : ''
-                    }`}
-                  >
-                    All Categories
-                  </button>
-                  {uiCategories.map((cat) => {
-                    const isCatActive = activeSet === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => {
-                          onSetChange(cat);
-                          onClose?.();
-                        }}
-                        className={`sidebar-subcat-btn ${isCatActive ? 'active' : ''}`}
-                      >
-                        {formatCategoryName(cat)}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+  const renderCategoriesList = () => (
+    <div className="flex flex-col gap-0.5 pr-1 pb-1.5">
+      <button
+        type="button"
+        onClick={() => {
+          onSetChange('all');
+          onClose?.();
+        }}
+        className={`sidebar-subcat-btn ${
+          activeSet === 'all' || activeSet === 'ui' ? 'active' : ''
+        }`}
+      >
+        All Categories
+      </button>
+      {uiCategories.map((cat) => {
+        const isCatActive = activeSet === cat;
+        return (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => {
+              onSetChange(cat);
+              onClose?.();
+            }}
+            className={`sidebar-subcat-btn ${isCatActive ? 'active' : ''}`}
+          >
+            {formatCategoryName(cat)}
+          </button>
+        );
+      })}
     </div>
   );
 
@@ -437,7 +337,7 @@ function Sidebar({
           onScroll={handleDesktopSidebarScroll}
           className="sidebar-scrollable-sets"
         >
-          {renderSetsList()}
+          {renderCategoriesList()}
         </div>
 
         <div className="sidebar-fixed-tools">
@@ -482,7 +382,7 @@ function Sidebar({
           )}
         </div>
         <div className="sidebar-scrollable-sets">
-          {renderSetsList()}
+          {renderCategoriesList()}
         </div>
         <div className="sidebar-fixed-tools">
           {renderTools()}

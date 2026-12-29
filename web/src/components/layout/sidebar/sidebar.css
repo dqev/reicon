@@ -8,7 +8,7 @@
   align-self: flex-start;
   display: flex;
   flex-direction: column;
-  padding: 0rem 0.5rem 0.75rem 0;
+  padding: 1rem 0.5rem 0.75rem 0;
   margin-left: 0;
   z-index: 30;
   background-color: var(--bg-base);
@@ -70,43 +70,6 @@
   color: #8f8f8f;
   padding: 0 0.35rem 0.5rem 0.35rem;
   user-select: none;
-}
-
-/* ─── Clay-styled Active Set Button matching website hero buttons ─── */
-.sidebar-set-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 400;
-  color: #8f8f8f;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  min-height: 36px;
-  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms ease, box-shadow 150ms ease;
-  user-select: none;
-}
-.sidebar-set-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
-}
-.sidebar-set-btn.active {
-  color: #ffffff;
-  background: #2a2a2a;
-  font-weight: 500;
-  box-shadow:
-    0 1px 3px 0 rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
-    inset 0 0 0 1px rgba(196, 196, 196, 0.12);
-}
-.sidebar-set-btn.active:hover {
-  background: #323232;
 }
 
 /* ─── Subcategory: Pure Text Accent, NO Background Box Card ─── */

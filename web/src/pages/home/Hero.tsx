@@ -3,7 +3,11 @@ import { Link } from 'react-router-dom';
 import ClayButton from '@/components/ui/Button';
 import { formatCount, useNpmDownloads } from '@/hooks/useNpmDownloads';
 import promptMarkdown from '@/docs/PROMPT.md?raw';
-import { HonoIcon, PreactIcon, SolidIcon } from './icons';
+import {
+  LaravelIcon,
+  RailsIcon,
+  SwiftIcon,
+} from '@/components/docs/framework/icons';
 import HeroIconBg from './HeroIconBg';
 
 interface Props {
@@ -61,18 +65,18 @@ export default function Hero(_props: Props = {}) {
               <Link
                 to="/packages"
                 className="hero-badge group"
-                aria-label="Newly added packages: Hono, SolidJS, and Preact"
+                aria-label="Newly added frameworks: Swift, Laravel, and Rails"
               >
                 <span>Newly added</span>
                 <span className="hero-eyebrow-icons" aria-hidden="true">
                   <span className="hero-eyebrow-icon">
-                    <HonoIcon size={11} />
+                    <SwiftIcon size={11} />
                   </span>
                   <span className="hero-eyebrow-icon">
-                    <SolidIcon size={11} />
+                    <LaravelIcon size={11} />
                   </span>
                   <span className="hero-eyebrow-icon">
-                    <PreactIcon size={11} />
+                    <RailsIcon size={11} />
                   </span>
                 </span>
                 <span className="text-white/40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-white/80" aria-hidden="true">

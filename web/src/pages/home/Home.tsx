@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Hero from './Hero';
-import Playground from './Playground';
+import Weights from './Weights';
 import HowItWorks from './HowItWorks';
 import Testimonials from './Testimonials';
 import FAQ from './FAQ';
@@ -87,7 +87,7 @@ export default function HomePage() {
 
       <HowItWorks />
 
-      <Playground />
+      <Weights />
 
       <Testimonials />
 

@@ -79,7 +79,7 @@ export default function DocsPage() {
     <div className="flex-1">
       <DocsHelmet framework={fwParam} />
 
-      <div className="max-w-[1240px] mx-auto w-full flex flex-1 pt-2 md:pt-4 px-5 md:px-10">
+      <div className="max-w-[1240px] mx-auto w-full flex flex-1 px-5 md:px-10">
         <style>{docsSidebarStyles}</style>
 
         <DocsLeftSidebar

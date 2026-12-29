@@ -450,7 +450,7 @@ export default function IconsPage() {
     <div className="flex-1">
       <IconsHelmet />
 
-      <div className="max-w-[1240px] mx-auto w-full flex flex-1 pt-2 md:pt-4 px-5 md:px-10">
+      <div className="max-w-[1240px] mx-auto w-full flex flex-1 px-5 md:px-10">
         <Sidebar
           activeSet={activeSet}
           onSetChange={handleSetChange}
@@ -464,7 +464,7 @@ export default function IconsPage() {
         />
 
         <main className={`flex-1 pb-4 md:pb-6 px-0 md:pr-0 ${sidebarCollapsed ? 'md:pl-0' : 'md:pl-6'} transition-all duration-300 ease-in-out`}>
-          <div className="sticky top-[var(--site-header-height,68px)] z-20 bg-bg-base pt-0 pb-1 before:content-[''] before:absolute before:bottom-full before:left-0 before:right-0 before:h-[var(--site-header-height,68px)] before:bg-bg-base">
+          <div className="sticky top-[var(--site-header-height,68px)] z-20 bg-bg-base pt-2 md:pt-4 pb-1 before:content-[''] before:absolute before:bottom-full before:left-0 before:right-0 before:h-[var(--site-header-height,68px)] before:bg-bg-base">
             <IconSearchBar
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}

@@ -169,13 +169,8 @@ export default function MobileMenu({ stars }: MobileMenuProps) {
                   </Link>
                 </li>
                 <li>
-                  <Link className="mobile-menu-link mobile-menu-link--5" to="/sponsor" onClick={closeMenu}>
-                    Sponsor
-                  </Link>
-                </li>
-                <li>
                   <a
-                    className="mobile-menu-link mobile-menu-link--6 mobile-menu-link--pro"
+                    className="mobile-menu-link mobile-menu-link--5 mobile-menu-link--pro"
                     href="https://github.com/dqev/reicon"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -185,8 +180,8 @@ export default function MobileMenu({ stars }: MobileMenuProps) {
                   </a>
                 </li>
               </ul>
-              <Link className="mobile-menu-cta" id="mobile-browse" to="/icons" onClick={closeMenu}>
-                Browse Icons
+              <Link className="mobile-menu-cta" id="mobile-sponsor" to="/sponsor" onClick={closeMenu}>
+                Sponsor
               </Link>
             </nav>
           </div>,

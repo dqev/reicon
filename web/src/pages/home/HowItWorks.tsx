@@ -30,14 +30,14 @@ const STEPS: Step[] = [
     title: 'Make it yours',
     description: (
       <>
-        Tune Outline &amp; Filled weights in the{' '}
+        Compare{' '}
         <a
-          href="#playground"
+          href="#weights"
           className="underline underline-offset-2 hover:text-[#c9c9c9] transition-colors"
         >
-          Playground
-        </a>
-        , or explore all 2,700+ icons in the{' '}
+          Outline &amp; Filled
+        </a>{' '}
+        weights, or explore all 2,700+ icons in the{' '}
         <Link
           to="/icons"
           className="underline underline-offset-2 hover:text-[#c9c9c9] transition-colors"

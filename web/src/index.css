@@ -438,8 +438,8 @@ h6 {
     padding: 0 16px;
     border: 0;
     border-radius: 50px;
-    background: rgba(255, 221, 0, 0.14);
-    color: #FFDD00;
+    background: var(--pro-tint-bg);
+    color: var(--pro-tint-ink);
     font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 500;
@@ -451,7 +451,7 @@ h6 {
   }
 
   .sponsor-btn-desktop:hover {
-    background: rgba(255, 221, 0, 0.22);
+    background: var(--pro-tint-bg-hover);
   }
 }
 
@@ -923,7 +923,7 @@ a.hero-badge:hover {
 
 @media (min-width: 640px) {
   .site-nav-inner {
-    padding: 16px 40px;
+    padding: 16px 40px 0px 40px;
   }
 }
 
@@ -1241,6 +1241,27 @@ a.hero-badge:hover {
   transform: rotate(-45deg);
 }
 
+/* Hide branding and GitHub button in sync with mobile menu open/close */
+.site-nav .brand {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav #gh-stars-btn {
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-nav:has(#nav-burger[aria-expanded="true"]) {
+  background: #121212;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.site-nav:has(#nav-burger[aria-expanded="true"]) .brand,
+.site-nav:has(#nav-burger[aria-expanded="true"]) #gh-stars-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Full-Screen Mobile Menu Overlay (aligned below sticky header) */
 .mobile-menu-overlay {
   position: fixed;
@@ -1353,8 +1374,8 @@ a.hero-badge:hover {
   justify-content: center;
   border: 0;
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #fbfbfb;
+  background: var(--pro-tint-bg);
+  color: var(--pro-tint-ink);
   font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 500;
@@ -1368,7 +1389,7 @@ a.hero-badge:hover {
 }
 
 .mobile-menu-cta:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--pro-tint-bg-hover);
 }
 
 .mobile-menu-overlay.is-open .mobile-menu-cta {
