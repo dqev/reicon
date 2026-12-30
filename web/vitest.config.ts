@@ -13,8 +13,23 @@ export default defineConfig({
     },
   },
   test: {
-    environment: 'jsdom',
-    setupFiles: path.resolve(__dirname, './src/test/setup.ts'),
-    include: ['web/src/**/*.test.{ts,tsx}'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'web',
+          environment: 'jsdom',
+          setupFiles: [path.resolve(__dirname, './src/test/setup.ts')],
+          include: ['web/src/**/*.test.{ts,tsx}'],
+        },
+      },
+      {
+        test: {
+          name: 'worker',
+          environment: 'node',
+          include: ['worker/**/*.test.ts'],
+        },
+      },
+    ],
   },
 });
