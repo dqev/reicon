@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation, useNavigationType, Navigate } from 'react-router-dom';
 import { useEffect, Suspense } from 'react';
-import { SpeedInsights } from '@vercel/speed-insights/react';
 import SmoothScroll from './components/layout/SmoothScroll';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
@@ -107,7 +106,6 @@ export default function App() {
         <SmoothScroll>
           <ScrollToTop />
           <Layout />
-          <SpeedInsights />
         </SmoothScroll>
       </BrowserRouter>
     </ThemeProvider>
