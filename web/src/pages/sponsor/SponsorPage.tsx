@@ -20,7 +20,7 @@ const CURRENT_SPONSORS: CurrentSponsor[] = [
       <img
         src="/ui/ui-goodies-logo.svg"
         alt="Ui Goodies"
-        className="h-4.5 sm:h-5 w-auto"
+        className="h-4.5 sm:h-5 w-auto grayscale brightness-125"
       />
     ),
   },
