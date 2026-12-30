@@ -1,0 +1,71 @@
+# Security headers for all pure static assets served without invoking the Worker
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cooperfont.vercel.app https://us.i.posthog.com https://us-assets.i.posthog.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cooperfont.vercel.app; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com https://cooperfont.vercel.app; connect-src 'self' https://api.github.com https://cdn.reicon.dev https://us.i.posthog.com https://us-assets.i.posthog.com https://api.dodopayments.com https://test.dodopayments.com https://api.npmjs.org https://registry.npmjs.org https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google.com https://*.google.com https://*.g.doubleclick.net; frame-src 'self' https://www.googletagmanager.com https://checkout.dodopayments.com; object-src 'none'; base-uri 'self';
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Immutable asset caching
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/font/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/og/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/favicon/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/favicon.ico
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/favicon.svg
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/framework-logos/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/agent-cards/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/readme-assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/pro/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+/ui/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
+# Sitemaps and robots.txt
+/sitemap.xml
+  Content-Type: application/xml
+  Cache-Control: public, max-age=86400, stale-while-revalidate=43200
+
+/sitemap-icons.xml
+  Content-Type: application/xml
+  Cache-Control: public, max-age=86400, stale-while-revalidate=43200
+
+/sitemap-index.xml
+  Content-Type: application/xml
+  Cache-Control: public, max-age=86400, stale-while-revalidate=43200
+
+/robots.txt
+  Content-Type: text/plain
+  Cache-Control: public, max-age=86400

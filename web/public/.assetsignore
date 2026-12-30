@@ -1,0 +1,4 @@
+# Exclude local OS metadata and internal files from Workers Static Assets upload
+.DS_Store
+**/.DS_Store
+*.map

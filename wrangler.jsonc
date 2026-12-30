@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "reicon",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-09-18",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/font/*",
+      "!/og/*",
+      "!/favicon/*",
+      "!/favicon.ico",
+      "!/favicon.svg",
+      "!/robots.txt",
+      "!/sitemap*",
+      "!/llms*",
+      "!/humans.txt",
+      "!/model.bin",
+      "!/aliases.json",
+      "!/reicon-icons.zip",
+      "!/framework-logos/*",
+      "!/agent-cards/*",
+      "!/readme-assets/*",
+      "!/pro/*",
+      "!/ui/*"
+    ]
+  }
+}
