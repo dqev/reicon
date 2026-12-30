@@ -179,9 +179,3 @@ export function downloadAsWebp(
 ): Promise<void> {
   return downloadAsRaster(iconName, weight, exportSize, 'webp', exportSize, useCustomColor, customColor, flashToast);
 }
-
-function getDownloadUrl(iconName: string, weight: string, format: string, exportSize: number, color?: string): string {
-  const params = new URLSearchParams({ icon: iconName, weight, format, size: String(exportSize) });
-  if (color) params.set('color', color);
-  return `/api/download?${params.toString()}`;
-}
