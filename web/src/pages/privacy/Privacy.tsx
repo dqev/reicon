@@ -15,7 +15,7 @@ export default function Privacy() {
   };
 
   const getPageMarkdown = () => {
-    return `# Privacy Policy\n\nLast updated: May 6, 2025\n\n1. Overview\nReicon (reicon.dev) is committed to protecting your privacy.\n\n2. Information We Collect\nAnalytics Data, CDN Logs, Contact Information.\n\n3. Information We Do NOT Collect\nNo account creation, no payment info, no ad trackers, no data selling, no tracking cookies.\n\n4. Third-Party Services\nVercel, Google Fonts, cdn.reicon.dev.\n\n5. Data Retention\nAggregated analytics, temporary server logs.\n\n6. Your Rights\nRequest info, request deletion, opt out of analytics.\n\n7. Children's Privacy\nNot knowingly collected.\n\n8. Changes to This Policy\nPosted with updated revision date.\n\n9. Contact\nhello@reicon.dev`;
+    return `# Privacy Policy\n\nLast updated: May 6, 2025\n\n1. Overview\nReicon (reicon.dev) is committed to protecting your privacy.\n\n2. Information We Collect\nAnalytics Data, CDN Logs, Contact Information.\n\n3. Information We Do NOT Collect\nNo account creation, no payment info, no ad trackers, no data selling, no tracking cookies.\n\n4. Third-Party Services\nCloudflare, Google Fonts, cdn.reicon.dev.\n\n5. Data Retention\nAggregated analytics, temporary server logs.\n\n6. Your Rights\nRequest info, request deletion, opt out of analytics.\n\n7. Children's Privacy\nNot knowingly collected.\n\n8. Changes to This Policy\nPosted with updated revision date.\n\n9. Contact\nhello@reicon.dev`;
   };
 
   const handleCopyPageMarkdown = async () => {
@@ -118,7 +118,7 @@ export default function Privacy() {
             <h2 className="text-lg font-medium text-text-base mb-3">4. Third-Party Services</h2>
             <p>The website may use the following third-party services:</p>
             <ul className="list-disc list-inside mt-2 space-y-1 text-text-base/50">
-              <li><strong className="text-text-base/70">Vercel</strong> - Hosting and deployment</li>
+              <li><strong className="text-text-base/70">Cloudflare</strong> - Hosting and deployment</li>
               <li><strong className="text-text-base/70">Google Fonts</strong> - Font delivery</li>
               <li><strong className="text-text-base/70">cdn.reicon.dev</strong> - Icon and asset delivery</li>
             </ul>

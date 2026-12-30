@@ -22,7 +22,7 @@ reicon/
 │       ├── index.html           # HTML entry point
 │       ├── vite.config.ts       # Vite configuration
 │       ├── vitest.config.ts     # Vitest configuration
-│       ├── vercel.json          # Deployment configuration
+│       ├── public/_headers      # Cloudflare Workers static asset headers
 │       ├── public/              # Static web assets (favicons, og images)
 │       └── src/                 # Application source code
 │           ├── components/      # Reusable components (layout, ui, docs)
