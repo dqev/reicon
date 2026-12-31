@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { optimize } = require('svgo');
 
 // ── paths ──────────────────────────────────────────────────────────────────
 const DATA_PATH = path.join(__dirname, '..', '..', '..', 'data', 'icon-data.json');
@@ -46,6 +47,49 @@ function stripSvgWrapper(code) {
 // Fix hardcoded fill="white" → currentColor so user color prop works correctly.
 function rewriteColors(svg) {
   return svg.replace(/fill="white"/g, 'fill="currentColor"');
+}
+
+// Path data is drawn in a 24px box, so two decimals are far below anything visible
+// at the sizes icons are rendered. Much of the source data carries four or five.
+const PATH_DECIMALS = 2;
+
+// Rewrites each path's data in its shortest form at two decimals with svgo's
+// convertPathData: rounded numbers, relative commands, implicit repeated commands
+// and no redundant separators. The drawing is optimized as a whole so each path
+// keeps its stroke context (e.g. round caps on a zero-length dot), and only the
+// new `d` values are put back into the original markup, so every other attribute
+// and element stays as authored.
+// Steps that redraw a curve within a tolerance (makeArcs, straightCurves,
+// convertToQ, smartArcRounding, removeUseless) stay off, and so does
+// applyTransforms, because the original `transform` attributes are kept.
+function shortenPathData(svg) {
+  const before = [...svg.matchAll(/ d="([^"]*)"/g)];
+  if (before.length === 0) return svg;
+  const optimized = optimize(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${svg}</svg>`, {
+    multipass: true,
+    floatPrecision: PATH_DECIMALS,
+    plugins: [
+      {
+        name: 'convertPathData',
+        params: {
+          floatPrecision: PATH_DECIMALS,
+          applyTransforms: false,
+          makeArcs: false,
+          straightCurves: false,
+          convertToQ: false,
+          smartArcRounding: false,
+          removeUseless: false,
+        },
+      },
+    ],
+  }).data;
+  const after = [...optimized.matchAll(/ d="([^"]*)"/g)];
+  if (after.length !== before.length) return svg;
+  let index = 0;
+  return svg.replace(/ d="([^"]*)"/g, (whole, d) => {
+    const shorter = after[index++][1];
+    return shorter.length < d.length ? ` d="${shorter}"` : whole;
+  });
 }
 
 function escapeForJS(s) {
@@ -97,7 +141,7 @@ function collectEntry(catKey, rawKey, item, isLogo = false) {
   for (const [wName, wData] of Object.entries(item.weights || {})) {
     const short = W_KEY[wName];
     if (short && wData.code) {
-      weights[short] = rewriteColors(stripSvgWrapper(wData.code));
+      weights[short] = shortenPathData(rewriteColors(stripSvgWrapper(wData.code)));
     }
   }
 
