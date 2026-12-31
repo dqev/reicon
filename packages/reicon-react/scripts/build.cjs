@@ -230,6 +230,42 @@ for (const icon of icons) {
   fs.copyFileSync(path.join(SRC, 'icons', `${icon.pascal}.d.ts`), path.join(DIST, 'icons', `${icon.pascal}.d.ts`));
 }
 
+// ── single-weight modules ──────────────────────────────────────────────────
+// Every module in icons/ carries both drawings, so a page that only shows one
+// weight still downloads the other. `reicon-react/outline` exports each icon
+// drawn in Outline alone (`Heart`), and `reicon-react/filled` each icon drawn in
+// Filled alone (`HeartFilled`). Neither takes `weight`. The drawing sits under
+// the factory's default key, so `strokeWidth` adjusts it exactly as it adjusts
+// that weight in the two-weight module. An icon without a drawing in a weight
+// (brand logos have only Outline) is left out of that weight's module.
+const SINGLE_WEIGHTS = [
+  { dir: 'outline', key: 'O', suffix: '' },
+  { dir: 'filled', key: 'F', suffix: 'Filled' },
+];
+for (const { dir, key, suffix } of SINGLE_WEIGHTS) {
+  fs.mkdirSync(path.join(DIST, dir), { recursive: true });
+  const barrel = [];
+  for (const icon of icons) {
+    const drawing = icon.weights[key];
+    if (!drawing) continue;
+    const name = icon.pascal + suffix;
+    fs.writeFileSync(
+      path.join(DIST, dir, `${icon.pascal}.js`),
+      `'use client';\nimport createIcon from '../createIcon.js';\n\nconst ${name} = createIcon('${icon.pascal}', {\n  O: \`${escapeForJS(drawing)}\`,\n});\n\nexport { ${name} };\nexport default ${name};\n`,
+    );
+    fs.writeFileSync(
+      path.join(DIST, dir, `${icon.pascal}.d.ts`),
+      `import { SingleWeightIconComponent } from '../createIcon';\n\ndeclare const ${name}: SingleWeightIconComponent;\nexport { ${name} };\nexport default ${name};\n`,
+    );
+    barrel.push(`export { ${name} } from './${icon.pascal}.js';`);
+  }
+  fs.writeFileSync(path.join(DIST, dir, 'index.js'), `// Auto-generated barrel – do not edit\n${barrel.join('\n')}\n`);
+  fs.writeFileSync(
+    path.join(DIST, dir, 'index.d.ts'),
+    `// Auto-generated – do not edit\nexport type { SingleWeightIconComponent, SingleWeightIconProps } from '../createIcon';\n${barrel.join('\n')}\n`,
+  );
+}
+
 // ── package.json ───────────────────────────────────────────────────────────
 const srcPkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf-8'));
 const pkg = {
@@ -254,9 +290,25 @@ const pkg = {
       import: './createIcon.js',
       types: './createIcon.d.ts',
     },
+    './outline': {
+      import: './outline/index.js',
+      types: './outline/index.d.ts',
+    },
+    './outline/*': {
+      import: './outline/*.js',
+      types: './outline/*.d.ts',
+    },
+    './filled': {
+      import: './filled/index.js',
+      types: './filled/index.d.ts',
+    },
+    './filled/*': {
+      import: './filled/*.js',
+      types: './filled/*.d.ts',
+    },
   },
   sideEffects: false,
-  files: ['index.js', 'index.d.ts', 'createIcon.js', 'createIcon.d.ts', 'icons/', 'README.md'],
+  files: ['index.js', 'index.d.ts', 'createIcon.js', 'createIcon.d.ts', 'icons/', 'outline/', 'filled/', 'README.md'],
   peerDependencies: {
     react: '>=16.8.0',
   },
@@ -329,6 +381,17 @@ export default function App() {
     </div>
   );
 }
+\`\`\`
+
+### One weight per import
+
+Each component in \`reicon-react\` contains both drawings, so \`weight\` can switch between them. If a page shows an icon in only one weight, import it from \`reicon-react/outline\` or \`reicon-react/filled\`. These modules contain one drawing each and take no \`weight\` prop. Brand logos have only an Outline drawing, so they are only in \`reicon-react/outline\`.
+
+\`\`\`tsx
+import { Home } from 'reicon-react/outline';
+import { HomeFilled } from 'reicon-react/filled';
+// or one module per icon:
+import Search3 from 'reicon-react/outline/Search3';
 \`\`\`
 
 ## Component Props
