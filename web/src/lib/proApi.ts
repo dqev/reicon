@@ -23,6 +23,9 @@ export const RASTER_PRO_VARIANTS = new Set<ProVariant>([
 ]);
 
 export const PRO_PRICING_URL = 'https://pro.reicon.dev/pricing';
+export const PRO_LOGIN_URL = 'https://pro.reicon.dev/login';
+export const PRO_TEAM_MAILTO =
+  'mailto:hello@reicon.dev?subject=Reicon%20Pro%20Team%20License';
 
 export interface PreviewCategoryMeta {
   cols: number;

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { HighlightItem } from './Highlight';
 import { IconTooltipTrigger } from './IconTooltip';
 import ProWebpPreview from './ProWebpPreview';
+import { useProModal } from './ProModalContext';
 import { isProVariant } from '@/lib/proApi';
 
 interface IconCardProps {
@@ -14,6 +15,7 @@ interface IconCardProps {
 
 function IconCard({ name, category, weight = 'outline', size = 40 }: IconCardProps) {
   const isPro = isProVariant(weight);
+  const { openProModal } = useProModal();
 
   return (
     <HighlightItem
@@ -23,6 +25,14 @@ function IconCard({ name, category, weight = 'outline', size = 40 }: IconCardPro
       <IconTooltipTrigger label={name} side="bottom" sideOffset={14}>
         <Link
           to={`/icon/${name}${weight ? `?weight=${weight}` : ''}`}
+          onClick={
+            isPro
+              ? (e) => {
+                  e.preventDefault();
+                  openProModal({ variant: weight, iconName: name, source: 'icon-card' });
+                }
+              : undefined
+          }
           className="cv-auto group flex items-center justify-center w-full h-full aspect-square overflow-hidden bg-[#181818] hover:bg-[#1c1c1c] border border-white/[0.06] rounded-2xl sm:rounded-[18px] transition-all duration-150 cursor-pointer"
           aria-label={isPro ? `${name} (${weight} Pro)` : name}
         >

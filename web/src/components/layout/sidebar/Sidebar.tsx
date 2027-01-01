@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { subscribeIcons } from '@/utils/iconDataLoader';
 import { loadIconData } from '@/lib/icon-data';
 import { PRO_VARIANTS, formatVariantLabel } from '@/lib/proApi';
+import { useProModal } from '@/components/ui/ProModalContext';
 import './sidebar.css';
 
 const SIDEBAR_SCROLL_KEY = 'reicon_sidebar_scroll';
@@ -115,6 +116,7 @@ function Sidebar({
   collapsed = false,
 }: SidebarProps) {
   const [uiCategories, setUiCategories] = useState<string[]>(DEFAULT_UI_CATEGORIES);
+  const { openProModal } = useProModal();
   const desktopScrollRef = useRef<HTMLDivElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -238,7 +240,13 @@ function Sidebar({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onStyleChange(item.value)}
+                onClick={() => {
+                  onStyleChange(item.value);
+                  if (item.isPro) {
+                    onClose?.();
+                    openProModal({ variant: item.value, source: 'sidebar' });
+                  }
+                }}
                 className={`sidebar-tool-btn ${isChecked ? 'active' : ''}`}
               >
                 <span className="w-4 h-4 flex items-center justify-center shrink-0">

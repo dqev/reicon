@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
 import { HexColorPicker } from 'react-colorful';
 import { EXPORT_SIZES } from './utils';
-import { formatVariantLabel, isProVariant, PRO_PRICING_URL } from '@/lib/proApi';
+import { formatVariantLabel, isProVariant } from '@/lib/proApi';
+import { useProModal } from '@/components/ui/ProModalContext';
 
 interface IconActionsProps {
   pascalName: string;
@@ -29,6 +30,8 @@ export default function IconActions({
   onCopy, onCopySvg, onDownloadSvg, onDownloadPng, onDownloadWebp,
   onSetExportSize, onSetUseCustomColor, onSetCustomColor, onSetIsColorPickerOpen,
 }: IconActionsProps) {
+  const { openProModal } = useProModal();
+
   if (isProVariant(activeWeight)) {
     const variantLabel = formatVariantLabel(activeWeight);
     return (
@@ -53,13 +56,14 @@ export default function IconActions({
           </div>
         </div>
 
-        <a
-          href={PRO_PRICING_URL}
-          className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-[#9B8AFB] hover:bg-[#a899fc] text-white text-xs sm:text-[13px] font-medium transition-colors no-underline"
+        <button
+          type="button"
+          onClick={() => openProModal({ variant: activeWeight, iconName: name, source: 'icon-detail-actions' })}
+          className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-[#9B8AFB] hover:bg-[#a899fc] text-white text-xs sm:text-[13px] font-medium transition-colors cursor-pointer"
         >
-          <span>Unlock Pro ($19)</span>
+          <span>Unlock Pro ($9)</span>
           <span aria-hidden="true">→</span>
-        </a>
+        </button>
       </div>
     );
   }

@@ -6,6 +6,7 @@ import Footer from './components/layout/Footer';
 import PromoBanner from './components/layout/PromoBanner';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import { ThemeProvider } from './components/layout/ThemeContext';
+import { ProModalProvider } from './components/ui/ProModalContext';
 import { lazyWithRetry } from './lib/lazyWithRetry';
 import HomePage from './pages/home/Home';
 
@@ -102,12 +103,14 @@ function Layout() {
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <SmoothScroll>
-          <ScrollToTop />
-          <Layout />
-        </SmoothScroll>
-      </BrowserRouter>
+      <ProModalProvider>
+        <BrowserRouter>
+          <SmoothScroll>
+            <ScrollToTop />
+            <Layout />
+          </SmoothScroll>
+        </BrowserRouter>
+      </ProModalProvider>
     </ThemeProvider>
   );
 }

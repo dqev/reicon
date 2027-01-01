@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { EASE } from './utils';
 import ProWebpPreview from '@/components/ui/ProWebpPreview';
+import { useProModal } from '@/components/ui/ProModalContext';
 import { PRO_VARIANTS, isProVariant, type IconVariant } from '@/lib/proApi';
 
 const AVAILABLE_WEIGHTS: readonly IconVariant[] = [
@@ -30,6 +31,7 @@ export default function IconPreview({
   onSetActiveWeight, onSetPreviewSize, onReset,
 }: IconPreviewProps) {
   const isPro = isProVariant(activeWeight);
+  const { openProModal } = useProModal();
 
   return (
     <motion.div
@@ -125,7 +127,12 @@ export default function IconPreview({
               return (
                 <button
                   key={w}
-                  onClick={() => onSetActiveWeight(w)}
+                  onClick={() => {
+                    onSetActiveWeight(w);
+                    if (pro) {
+                      openProModal({ variant: w, iconName: name, source: 'icon-detail-weight' });
+                    }
+                  }}
                   className={`px-3 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer flex items-center justify-between gap-1.5 ${
                     isSelected
                       ? 'bg-[#9B8AFB] text-white border border-[#9B8AFB]'

@@ -1771,3 +1771,32 @@ re-icon {
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.72));
   pointer-events: none;
 }
+
+@keyframes pro-modal-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.pro-modal-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: pro-modal-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.pro-modal-marquee:hover .pro-modal-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pro-modal-marquee {
+    overflow-x: auto;
+  }
+  .pro-modal-marquee-track {
+    animation: none;
+  }
+}
