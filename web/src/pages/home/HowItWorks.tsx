@@ -83,7 +83,7 @@ export default function HowItWorks() {
         {STEPS.map((step) => (
           <div
             key={step.num}
-            className="flex flex-col gap-3 p-6 sm:p-7 rounded-[20px] bg-[#161616] card-inset"
+            className="flex flex-col gap-3 p-6 sm:p-7 rounded-[24px] bg-[#1a1a1a] card-inset"
           >
             {/* Number badge */}
             <span className="inline-flex items-center justify-center w-[26px] h-[26px] rounded-full bg-[#9B8AFB] text-white text-[11px] font-semibold leading-none shrink-0 self-start mb-1">

@@ -13,7 +13,7 @@ export default function VscodeDocs({ markdownContent, copiedField, onCopy }: Pro
     <section id="vscode" data-section className="mb-16 scroll-mt-24">
       <SectionHeader
         id="vscode"
-        title="VSCode"
+        title="VS Code"
         level="h2"
         markdownContent={markdownContent}
         icon={<VscodeIcon size={30} />}
@@ -75,7 +75,7 @@ export default function VscodeDocs({ markdownContent, copiedField, onCopy }: Pro
         Configure default formats and insert code directly into active files:
       </p>
 
-      <div className="space-y-6 text-[14px] text-text-base/50 leading-relaxed mb-12">
+      <div className="space-y-6 text-[15px] text-white/60 leading-[1.8] mb-12">
         <div className="flex gap-4">
           <div className="w-6 h-6 rounded-full bg-text-base/10 text-text-base font-medium flex items-center justify-center shrink-0 text-xs mt-1">
             1
@@ -143,7 +143,7 @@ export default function VscodeDocs({ markdownContent, copiedField, onCopy }: Pro
         Reicon is published on the <strong>Open VSX Registry</strong> (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">dqev.reicon</code>) for native support in Google Antigravity IDE:
       </p>
 
-      <div className="bg-text-base/3 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 border-0">
+      <div className="bg-[#1a1a1a] card-inset rounded-[24px] p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div className="w-12 h-12 rounded-xl bg-text-base/5 flex items-center justify-center shrink-0">
           <img src="/framework-logos/antigravity.svg" alt="Google Antigravity" className="w-8 h-8 object-contain" />
         </div>

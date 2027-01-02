@@ -12,7 +12,7 @@ export default function Troubleshooting({ markdownContent, copiedField, onCopy }
   return (
     <section id="troubleshooting" data-section className="mb-16 scroll-mt-24">
       <SectionHeader id="troubleshooting" title="Troubleshooting" level="h2" markdownContent={markdownContent} />
-      <p className="text-text-base/50 text-[14px] mb-6 leading-relaxed">
+      <p className="text-white/60 text-[15px] leading-[1.8] mb-6">
         Common issues and their solutions. If you don't find your answer here, open an issue on{' '}
         <a
           href="https://github.com/dqev/reicon/issues"

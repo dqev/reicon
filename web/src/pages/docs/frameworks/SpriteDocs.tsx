@@ -93,14 +93,14 @@ export default function SpriteDocs({ markdownContent, copiedField, onCopy }: Pro
     <section id="sprite-docs" data-section className="mb-16 scroll-mt-24">
       <SectionHeader
         id="sprite-docs"
-        title="Sprite"
+        title="SVG Sprite"
         level="h2"
         markdownContent={markdownContent}
         icon={<SpriteIcon size={30} />}
       />
 
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-6">
-        The official Reicon SVG sprite sheets package (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">reicon-sprite</code>). Ship 2,707+ handcrafted Outline and Filled icons as standard{' '}
+        The official Reicon SVG sprite sheets package (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">reicon-sprite</code>). Ship 2,707+ Outline and Filled icons as standard{' '}
         <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">&lt;symbol&gt;</code> sprite sheets with a lightweight CSS helper - ideal for HTML, HTMX, Rails, Django, Laravel, and any server-rendered app.
       </p>
 
@@ -124,7 +124,7 @@ export default function SpriteDocs({ markdownContent, copiedField, onCopy }: Pro
       <h3 id="sprite-files" data-section className="text-lg font-display font-medium text-text-base mb-4 mt-10 scroll-mt-24">
         Included Files
       </h3>
-      <div className="overflow-x-auto rounded-xl border border-text-base/8 mb-6">
+      <div className="overflow-x-auto rounded-[20px] bg-[#1a1a1a] card-inset mb-6">
         <table className="w-full text-left text-[13px]">
           <thead className="bg-text-base/[0.03] text-text-base/70">
             <tr>
@@ -164,7 +164,7 @@ export default function SpriteDocs({ markdownContent, copiedField, onCopy }: Pro
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-4">
         <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">reicon.css</code> provides inline alignment, <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">currentColor</code> inheritance, and size utility classes:
       </p>
-      <div className="overflow-x-auto rounded-xl border border-text-base/8 mb-4">
+      <div className="overflow-x-auto rounded-[20px] bg-[#1a1a1a] card-inset mb-4">
         <table className="w-full text-left text-[13px]">
           <thead className="bg-text-base/[0.03] text-text-base/70">
             <tr>

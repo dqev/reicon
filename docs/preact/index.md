@@ -1,6 +1,6 @@
 # Using Reicon with Preact
 
-The official Preact package for Reicon. Import handcrafted icons as lightweight Preact components with `forwardRef`, full TypeScript support, and tree-shaking.
+The official Preact package for Reicon. Import icons as lightweight Preact components with `forwardRef`, full TypeScript support, and tree-shaking.
 
 ## What you can accomplish
 - Import icons as lightweight Preact components (`preact >= 10`)

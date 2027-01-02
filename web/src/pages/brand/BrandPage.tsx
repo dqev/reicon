@@ -57,7 +57,7 @@ const UI_FILES = [
   { file: 'copy.svg', name: 'Copy', usage: 'Copy buttons' },
   { file: 'chevronExpandY.svg', name: 'Chevron expand', usage: 'Dropdowns' },
   { file: 'layer.svg', name: 'Layer', usage: 'Pixel-perfect feature' },
-  { file: 'hand-heart.svg', name: 'Hand heart', usage: 'Handcrafted feature' },
+  { file: 'hand-heart.svg', name: 'Hand heart', usage: 'Community feature' },
   { file: 'shield-check.svg', name: 'Shield check', usage: 'Open-source feature' },
 ];
 

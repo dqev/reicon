@@ -16,7 +16,7 @@ export default function ToolsSection({ copiedField, onCopy }: ToolsSectionProps)
         A typical two-step flow for an AI agent to locate and insert a Reicon icon:
       </p>
 
-      <div className="space-y-6 text-[14px] text-text-base/50 leading-relaxed mb-8">
+      <div className="space-y-6 text-[15px] text-white/60 leading-[1.8] mb-8">
         <div className="flex gap-4">
           <div className="w-6 h-6 rounded-full bg-text-base/10 text-text-base font-medium flex items-center justify-center shrink-0 text-xs mt-1">1</div>
           <div className="flex-1">

@@ -53,6 +53,10 @@
   Cache-Control: public, max-age=31536000, immutable
   CDN-Cache-Control: public, max-age=31536000, immutable
 
+/art/*
+  Cache-Control: public, max-age=31536000, immutable
+  CDN-Cache-Control: public, max-age=31536000, immutable
+
 # Sitemaps and robots.txt
 /sitemap.xml
   Content-Type: application/xml

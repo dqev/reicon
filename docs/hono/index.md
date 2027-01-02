@@ -1,6 +1,6 @@
 # Using Reicon with Hono
 
-The official Hono JSX package for Reicon. Import handcrafted icons as Hono JSX components with full TypeScript support, tree-shaking, and zero external runtime dependencies. Works seamlessly in Hono SSR (`hono/jsx`) and client DOM (`hono/jsx/dom`).
+The official Hono JSX package for Reicon. Import icons as Hono JSX components with full TypeScript support, tree-shaking, and zero external runtime dependencies. Works seamlessly in Hono SSR (`hono/jsx`) and client DOM (`hono/jsx/dom`).
 
 ## What you can accomplish
 - Render icons directly inside Hono route handlers (`c.html(...)`) and components

@@ -21,7 +21,6 @@ export interface AgentStory {
   description: string;
   image: string;
   alt: string;
-  chips?: string[];
   link?: { label: string; to: string; external?: boolean };
   reverse?: boolean;
 }
@@ -33,7 +32,6 @@ export const AGENT_STORIES: AgentStory[] = [
       'One stdio MCP server plugs Reicon directly into Claude Code, OpenAI Codex, Antigravity, Windsurf, and VS Code. No account, no API key, and zero external network calls.',
     image: '/agent-cards/mcp-hub.webp',
     alt: 'Claude, Antigravity, OpenAI, and VS Code connected to Reicon MCP',
-    chips: ['npx reicon-mcp', 'MIT licensed', 'Zero config'],
     link: { label: 'MCP setup docs', to: '/docs/mcp' },
   },
   {
@@ -42,7 +40,6 @@ export const AGENT_STORIES: AgentStory[] = [
       'A bundled vector index searches 2,700+ Outline and Filled icons locally in under 1 ms. Typos and synonyms resolve cleanly so your agent never invents missing exports.',
     image: '/agent-cards/agent-chat.webp',
     alt: 'Agent chat searching billing and settings icons in Outline and Filled weights',
-    chips: ['search_icons', 'view_icon', 'apply_icon', 'list_categories'],
     reverse: true,
   },
   {
@@ -51,7 +48,6 @@ export const AGENT_STORIES: AgentStory[] = [
       'Every response includes verified 24×24 geometry, Outline and Filled variants, category tags, and MIT license metadata - ready for components or scripted --file --marker CI edits.',
     image: '/agent-cards/tool-call.webp',
     alt: 'reicon-mcp tool call returning Outline and Filled icon variants and JSON metadata',
-    chips: ['24×24 grid', 'Outline & Filled', 'CLI + MCP'],
     link: { label: 'Inspect server-card.json', to: '/.well-known/mcp/server-card.json', external: true },
   },
   {
@@ -60,7 +56,6 @@ export const AGENT_STORIES: AgentStory[] = [
       'Generate tree-shakeable snippets for React, Vue, Nuxt, Svelte, Angular, Astro, Hono, SolidJS, Preact, Qwik, React Native, Flutter, Compose, SwiftUI, Laravel, Rails, Blazor, and SVG Sprite.',
     image: '/agent-cards/agent-clients.webp',
     alt: 'Coding agents including Claude Code, OpenAI Codex, Antigravity, VS Code, and v0 using Reicon icons in icons.tsx',
-    chips: ['React', 'Vue', 'Svelte', 'SwiftUI', 'Laravel', 'Rails'],
     link: { label: 'Browse all packages', to: '/packages' },
     reverse: true,
   },
@@ -70,7 +65,6 @@ export const AGENT_STORIES: AgentStory[] = [
       'Inspects package.json, composer.json, Gemfile, .csproj, pubspec.yaml, Package.swift, and Gradle files in under 1 ms - then returns the exact package, install command, and installed status automatically.',
     image: '/agent-cards/framework-detect.webp',
     alt: 'Reicon auto-detecting frameworks including React, Vue, Svelte, Astro, Angular, Nuxt, SolidJS, Laravel, Flutter, and SwiftUI',
-    chips: ['detect_framework', 'framework: "auto"', 'npx reicon-mcp detect'],
     link: { label: 'MCP setup docs', to: '/docs/mcp' },
   },
 ];

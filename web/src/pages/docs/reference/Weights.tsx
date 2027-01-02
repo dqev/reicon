@@ -11,19 +11,19 @@ export default function Weights({ markdownContent, copiedField, onCopy }: Props)
   return (
     <section id="weights" data-section className="mb-16 scroll-mt-24">
       <SectionHeader id="weights" title="Icon Weights" level="h2" markdownContent={markdownContent} />
-      <p className="text-white/60 text-[14px] mb-6 leading-relaxed">
+      <p className="text-white/60 text-[15px] leading-[1.8] mb-6">
         Every icon comes in two weights - Outline and Filled.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-4">
-        <div className="bg-[#181818] border border-white/[0.06] rounded-2xl p-6 text-center shadow-none">
+        <div className="bg-[#1a1a1a] card-inset rounded-[24px] p-6 text-center">
           <div className="flex justify-center mb-4">
             <re-icon icon="home" size={48} color="currentColor" />
           </div>
           <span className="text-white/80 text-sm font-medium">Outline</span>
           <p className="text-white/40 text-[12px] mt-1">Default weight</p>
         </div>
-        <div className="bg-[#181818] border border-white/[0.06] rounded-2xl p-6 text-center shadow-none">
+        <div className="bg-[#1a1a1a] card-inset rounded-[24px] p-6 text-center">
           <div className="flex justify-center mb-4">
             <re-icon icon="home" size={48} weight="filled" color="currentColor" />
           </div>

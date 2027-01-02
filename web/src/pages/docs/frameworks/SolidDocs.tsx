@@ -13,7 +13,7 @@ const SOLID_CONFIG: JsxFrameworkConfig = {
   packageName: 'reicon-solid',
   icon: <SolidIcon size={30} />,
   description:
-    'The official SolidJS package for Reicon. Import handcrafted icons as fine-grained reactive Solid components with full TypeScript support, tree-shaking, and SSR compatibility for SolidStart.',
+    'The official SolidJS package for Reicon. Import icons as fine-grained reactive Solid components with full TypeScript support, tree-shaking, and SSR compatibility for SolidStart.',
   capabilities: [
     'Render lightweight SolidJS SVG components with reactive size, color, weight, and strokeWidth props',
     'Works seamlessly on both client rendering and Solid SSR (SolidStart / renderToString)',

@@ -39,7 +39,7 @@ export default function FaqHelmet() {
             'name': 'What is Reicon?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Reicon is a free, open-source icon library built with obsessive precision. Every icon is pixel-perfect and handcrafted - no auto-generation.'
+              'text': 'Reicon is a free, open-source icon library built with obsessive precision. Every icon is designed on a 24x24 grid - no auto-generation.'
             }
           },
           {
@@ -63,7 +63,7 @@ export default function FaqHelmet() {
             'name': 'How many icons does Reicon have?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'Reicon has over 2,700 handcrafted SVG icons, each available in two weights: Outline and Filled. New icons are added regularly.'
+              'text': 'Reicon has over 2,700 SVG icons, each available in two weights: Outline and Filled. New icons are added regularly.'
             }
           },
           {

@@ -27,7 +27,6 @@ describe('ProUpgradeModal', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Open Pro' }));
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
-    expect(screen.getByText('Duotone · PRO')).toBeInTheDocument();
     expect(screen.getByText(/Unlock Duotone for home/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Get Pro Lifetime · \$9/i })).toHaveAttribute(
       'href',

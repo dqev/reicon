@@ -111,7 +111,7 @@ export default function BlazorDocs({ markdownContent, copiedField, onCopy }: Pro
       <h3 id="blazor-parameters" data-section className="text-lg font-display font-medium text-text-base mb-4 mt-10 scroll-mt-24">
         Parameters
       </h3>
-      <div className="overflow-x-auto rounded-xl border border-text-base/8 mb-6">
+      <div className="overflow-x-auto rounded-[20px] bg-[#1a1a1a] card-inset mb-6">
         <table className="w-full text-left text-[13px]">
           <thead className="bg-text-base/[0.03] text-text-base/70">
             <tr>

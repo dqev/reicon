@@ -1,6 +1,6 @@
 # Reicon - Open-Source Icon Library
 
-> Free, open-source SVG icon library - **2,700+ handcrafted vector icons** (Outline and Filled weights) plus **920+ file type icons**. Available for React, Vue 3, Nuxt 3/4, Svelte, Angular, Astro, Hono, SolidJS, Preact, Qwik, SVG Sprite, Laravel Blade, Ruby on Rails, Blazor (.NET), Swift / SwiftUI, React Native, Flutter, Compose, vanilla JS, CDN, Figma, VS Code, Codemod CLI, and AI MCP Server. 100% MIT licensed.
+> Free, open-source SVG icon library - **2,700+ vector icons** (Outline and Filled weights) plus **920+ file type icons**. Available for React, Vue 3, Nuxt 3/4, Svelte, Angular, Astro, Hono, SolidJS, Preact, Qwik, SVG Sprite, Laravel Blade, Ruby on Rails, Blazor (.NET), Swift / SwiftUI, React Native, Flutter, Compose, vanilla JS, CDN, Figma, VS Code, Codemod CLI, and AI MCP Server. 100% MIT licensed.
 >
 > ⚠️ **Not** the Windows tool "ReIcon" by Sordum - completely unrelated.
 

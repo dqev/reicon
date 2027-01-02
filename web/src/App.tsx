@@ -3,7 +3,6 @@ import { useEffect, Suspense } from 'react';
 import SmoothScroll from './components/layout/SmoothScroll';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
-import PromoBanner from './components/layout/PromoBanner';
 import ErrorBoundary from './components/ui/ErrorBoundary';
 import { ThemeProvider } from './components/layout/ThemeContext';
 import { ProModalProvider } from './components/ui/ProModalContext';
@@ -95,7 +94,6 @@ function Layout() {
           {!hideFooter && <Footer />}
         </Suspense>
       </ErrorBoundary>
-      <PromoBanner />
     </div>
   );
 }

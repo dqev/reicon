@@ -16,10 +16,10 @@ function og(filename) {
 // ── Site-wide defaults (used as fallbacks in index.html) ─────────────────────
 export const SITE_DEFAULTS = {
   title: 'Reicon - Open-Source Icon Library for Designers & Developers',
-  description: 'Reicon - Free open-source SVG icons. 2,700+ handcrafted icons for React, Angular, Vue, Nuxt, Svelte, Hono, SolidJS, Preact, Qwik, Flutter, SwiftUI, Laravel, Rails, Blazor, Figma & more.',
+  description: 'Reicon - Free open-source SVG icons. 2,700+ icons for React, Angular, Vue, Nuxt, Svelte, Hono, SolidJS, Preact, Qwik, Flutter, SwiftUI, Laravel, Rails, Blazor, Figma & more.',
   keywords: 'free icon library, open source icons, SVG icons, React icons, Angular icons, Vue icons, Nuxt icons, Svelte icons, Hono icons, SolidJS icons, Preact icons, Qwik icons, SVG sprite, Flutter icons, SwiftUI icons, Laravel Blade icons, Rails icons, Blazor icons, Figma icons, icon codemod, reicon, MIT license',
   ogTitle: 'Reicon - Open-Source Icon Library for Designers & Developers',
-  ogDescription: 'Reicon is a free, open-source vector icon library with 2,700+ handcrafted SVG icons - built for designers and developers. Official packages for React, Angular, Vue, Nuxt, Svelte, Astro, Hono, SolidJS, Preact, Qwik, SVG Sprite, React Native, Flutter, SwiftUI, Laravel, Rails, Blazor, JavaScript, Figma, VS Code, Codemod CLI, and AI MCP agents. MIT licensed.',
+  ogDescription: 'Reicon is a free, open-source vector icon library with 2,700+ SVG icons - built for designers and developers. Official packages for React, Angular, Vue, Nuxt, Svelte, Astro, Hono, SolidJS, Preact, Qwik, SVG Sprite, React Native, Flutter, SwiftUI, Laravel, Rails, Blazor, JavaScript, Figma, VS Code, Codemod CLI, and AI MCP agents. MIT licensed.',
   ogImage: og('og-image.png'),
 };
 
@@ -28,7 +28,7 @@ export const ROUTES = [
   {
     path: '/',
     title: 'Reicon - Open-Source Icon Library for Designers & Developers',
-    description: 'Reicon - Free open-source SVG icons. 2,700+ handcrafted icons for React, Angular, Vue, Nuxt, Svelte, Hono, SolidJS, Preact, Qwik, Flutter, SwiftUI, Laravel, Rails, Blazor, Figma & more.',
+    description: 'Reicon - Free open-source SVG icons. 2,700+ icons for React, Angular, Vue, Nuxt, Svelte, Hono, SolidJS, Preact, Qwik, Flutter, SwiftUI, Laravel, Rails, Blazor, Figma & more.',
     ogImage: og('og-image.png'),
     priority: '1.0',
     changefreq: 'weekly',
@@ -258,6 +258,30 @@ export const ROUTES = [
     changefreq: 'monthly',
   },
   {
+    path: '/blog',
+    title: 'Blog - Reicon',
+    description: 'Guides on UI icon libraries, framework integrations, AI coding agents, and design engineering from Reicon.',
+    ogImage: og('blog.png'),
+    priority: '0.8',
+    changefreq: 'weekly',
+  },
+  {
+    path: '/blog/best-ui-icon-library-2027-react-frameworks',
+    title: 'The Best UI Icon Library in 2027 for React and Modern Frameworks - Reicon',
+    description: 'Looking for the best UI icon library in 2027 for React, Next.js, Vue, Nuxt, Svelte, Qwik, SolidJS, Hono, SwiftUI, Laravel, Rails, or Blazor? Explore all 24 official Reicon packages, migration codemods, and offline MCP search.',
+    ogImage: og('blog.png'),
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/blog/how-to-find-best-icons-with-reicon-mcp',
+    title: 'How to Find the Best Icons with Reicon MCP in AI Agents - Reicon',
+    description: 'Learn how to search and find the right SVG icons using Reicon MCP. Offline semantic search eliminates hallucinated icon names in Cursor, Claude Code, and AI agents.',
+    ogImage: og('blog/1.png'),
+    priority: '0.7',
+    changefreq: 'monthly',
+  },
+  {
     path: '/faq',
     title: 'Reicon FAQ - Reicon',
     description: 'Answers about Reicon: license, framework support, Figma integration, and contributions.',
@@ -315,7 +339,7 @@ export const GLOBAL_JSON_LD = [
     'name': 'Reicon',
     'alternateName': ['Reicon Icons', 'Reicon Icon Library', 'reicon-mcp'],
     'url': SITE,
-    'description': 'Reicon is a free, open-source SVG icon library for designers and developers. Pixel-perfect, handcrafted icons for React, Angular, React Native, Vue, Nuxt, Svelte, Astro, Hono, SolidJS, Preact, Qwik, SVG Sprite, Flutter, SwiftUI, Laravel, Rails, Blazor, Figma, and the web. Includes a migration codemod CLI plus an MCP server and CLI for AI agent icon search and codegen.',
+    'description': 'Reicon is a free, open-source SVG icon library for designers and developers. Pixel-perfect icons for React, Angular, React Native, Vue, Nuxt, Svelte, Astro, Hono, SolidJS, Preact, Qwik, SVG Sprite, Flutter, SwiftUI, Laravel, Rails, Blazor, Figma, and the web. Includes a migration codemod CLI plus an MCP server and CLI for AI agent icon search and codegen.',
     'disambiguatingDescription': 'Reicon (reicon.dev) is an open-source SVG icon library for web designers and developers. It is not the Windows desktop icon restore utility ReIcon by Sordum.org.',
     'applicationCategory': 'DesignApplication',
     'applicationSubCategory': 'Icon Library',
@@ -357,7 +381,7 @@ export const GLOBAL_JSON_LD = [
       {
         '@type': 'Question',
         'name': 'What is Reicon?',
-        'acceptedAnswer': { '@type': 'Answer', 'text': 'Reicon is a free, open-source SVG icon library with 2,700+ handcrafted, pixel-perfect icons in Outline and Filled weights.' },
+        'acceptedAnswer': { '@type': 'Answer', 'text': 'Reicon is a free, open-source SVG icon library with 2,700+ pixel-perfect icons in Outline and Filled weights.' },
       },
       {
         '@type': 'Question',
@@ -393,5 +417,5 @@ export const VOLATILE_ROUTES = new Set([
   '/', '/icons', '/docs', '/docs/react', '/docs/react-native',
   '/docs/vue', '/docs/nuxt', '/docs/svelte', '/docs/astro', '/docs/hono', '/docs/solid', '/docs/preact', '/docs/qwik', '/docs/sprite', '/docs/vanilla', '/docs/angular', '/docs/figma',
   '/docs/vscode', '/docs/mcp', '/docs/codemod', '/docs/svg', '/docs/flutter', '/docs/compose', '/docs/swift', '/docs/laravel', '/docs/rails', '/docs/blazor',
-  '/packages', '/agents', '/sponsor',
+  '/packages', '/agents', '/blog', '/sponsor',
 ]);

@@ -155,7 +155,7 @@ export default function SectionHeader({
 
         {/* Dropdown Menu */}
         {openDropdown && (
-          <div className="absolute right-0 top-full mt-2 w-52 bg-[#1e1e1e] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden p-1.5 flex flex-col gap-0.5 font-sans">
+          <div className="absolute right-0 top-full mt-2 w-52 bg-[#1a1a1a] card-inset-elevated rounded-2xl z-50 overflow-hidden p-1.5 flex flex-col gap-0.5 font-sans">
             {/* Copy Link */}
             <button
               onClick={copyLink}

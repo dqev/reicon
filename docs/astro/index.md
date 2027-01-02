@@ -1,6 +1,6 @@
 # Using Reicon with Astro
 
-The official Astro package for Reicon. Import handcrafted icons as Astro components (`.astro`) with full TypeScript support, tree-shaking, and zero dependencies. Works seamlessly in Astro SSG, SSR, and island architecture.
+The official Astro package for Reicon. Import icons as Astro components (`.astro`) with full TypeScript support, tree-shaking, and zero dependencies. Works seamlessly in Astro SSG, SSR, and island architecture.
 
 ## What you can accomplish
 - Import icons as individual `.astro` components

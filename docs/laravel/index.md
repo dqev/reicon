@@ -1,6 +1,6 @@
 # Using Reicon with Laravel Blade
 
-The official Laravel Blade component package for Reicon (`reicon/reicon-laravel`). Render 2,707+ handcrafted Outline and Filled SVG icons with dynamic `<x-reicon>` or shorthand `<x-reicon::name>` Blade components.
+The official Laravel Blade component package for Reicon (`reicon/reicon-laravel`). Render 2,707+ Outline and Filled SVG icons with dynamic `<x-reicon>` or shorthand `<x-reicon::name>` Blade components.
 
 Supports PHP 8.1+ and Laravel 10, 11, and 12.
 

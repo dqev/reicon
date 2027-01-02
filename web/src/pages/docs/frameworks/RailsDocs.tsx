@@ -66,7 +66,7 @@ export default function RailsDocs({ markdownContent, copiedField, onCopy }: Prop
       />
 
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-6">
-        The official Ruby on Rails helper gem for Reicon (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">reicon-rails</code>). Render 2,707+ handcrafted Outline and Filled icons (5,334 SVGs) directly in ERB views with zero runtime dependencies beyond{' '}
+        The official Ruby on Rails helper gem for Reicon (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">reicon-rails</code>). Render 2,707+ Outline and Filled icons (5,334 SVGs) directly in ERB views with zero runtime dependencies beyond{' '}
         <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">railties &gt;= 6.1</code>. Requires Ruby &gt;= 2.6.0.
       </p>
 
@@ -122,7 +122,7 @@ export default function RailsDocs({ markdownContent, copiedField, onCopy }: Prop
       <h3 id="rails-options" data-section className="text-lg font-display font-medium text-text-base mb-4 mt-10 scroll-mt-24">
         Helper Options
       </h3>
-      <div className="overflow-x-auto rounded-xl border border-text-base/8 mb-4">
+      <div className="overflow-x-auto rounded-[20px] bg-[#1a1a1a] card-inset mb-4">
         <table className="w-full text-left text-[13px]">
           <thead className="bg-text-base/[0.03] text-text-base/70">
             <tr>

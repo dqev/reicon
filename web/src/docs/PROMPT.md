@@ -1,4 +1,4 @@
-You are working with **Reicon** - an MIT-licensed library of 2,676 handcrafted icons in 38 categories, with Outline and Filled weights for every icon. No account, license key, or attribution required.
+You are working with **Reicon** - an MIT-licensed library of 2,676 icons in 38 categories, with Outline and Filled weights for every icon. No account, license key, or attribution required.
 
 Packages: `reicon-react`, `reicon-vue`, `reicon-nuxt`, `reicon-svelte`, `reicon-angular`, `reicon-astro`, `reicon-hono`, `reicon-solid`, `reicon-preact`, `reicon-qwik`, `reicon-sprite`, `reicon-react-native`, `reicon` (vanilla JS), HTML/CDN, Flutter, Jetpack Compose, SwiftUI (`reicon-swift`), Laravel Blade (`reicon-laravel`), Ruby on Rails (`reicon-rails`), Blazor (`Reicon.Blazor`), and Codemod CLI (`reicon-codemod`).
 

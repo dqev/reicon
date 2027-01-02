@@ -1,6 +1,6 @@
 # Using Reicon with SVG Sprites
 
-The official Reicon SVG sprite sheets package (`reicon-sprite`). Ship 2,707+ handcrafted Outline and Filled icons as standard `<symbol>` sprite sheets with a tiny CSS helper - ideal for plain HTML, HTMX, Rails, Django, Laravel, Go templates, and any server-rendered stack.
+The official Reicon SVG sprite sheets package (`reicon-sprite`). Ship 2,707+ Outline and Filled icons as standard `<symbol>` sprite sheets with a tiny CSS helper - ideal for plain HTML, HTMX, Rails, Django, Laravel, Go templates, and any server-rendered stack.
 
 ## What you can accomplish
 - Reference any of 2,707+ icons via standard `<svg><use href="..."></use></svg>`

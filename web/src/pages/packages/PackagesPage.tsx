@@ -7,7 +7,7 @@ import { PACKAGES, TOOLS } from './data';
 
 export default function PackagesPage() {
   return (
-    <div className="flex-1">
+    <div className="flex-1 flex flex-col">
       <Helmet>
         <title>{PAGE_META['/packages'].title}</title>
         <meta name="description" content={PAGE_META['/packages'].description} />
@@ -36,32 +36,36 @@ export default function PackagesPage() {
         })}</script>
       </Helmet>
 
-      <main className="max-w-[1160px] mx-auto w-full flex flex-col flex-1 px-4 sm:px-6 md:px-10 py-12 md:py-16">
-        <div className="w-full">
-          {/* Main Title */}
-          <h1 className="font-sans font-normal text-[22px] sm:text-[26px] text-[#fefefe] tracking-[-0.02em] text-center mb-12 sm:mb-16">
+      <main className="max-w-[1160px] mx-auto w-full flex flex-col flex-1 px-4 sm:px-6 md:px-10 py-10 md:py-14">
+        <header className="mb-10 sm:mb-12">
+          <h1 className="font-display text-[32px] sm:text-[44px] leading-[1.05] tracking-[-0.03em] text-[#fefefe] mb-3">
             Packages
           </h1>
+          <p className="text-[15px] sm:text-[16px] leading-[1.65] text-[#8f8f8f] max-w-[560px] m-0">
+            Official icon libraries, developer plugins, MCP server, and raw SVG downloads.
+          </p>
+        </header>
 
-          {/* Libraries & Frameworks */}
-          <section className="mb-14 md:mb-18">
-            <h2 className="font-sans font-normal text-[18px] sm:text-[20px] text-[#fefefe] tracking-[-0.02em] mb-8 flex items-center gap-4">
-              <span>Libraries &amp; Frameworks</span>
-              <span className="h-[1px] flex-1 bg-white/[0.06]" />
+        <div className="flex flex-col gap-12 sm:gap-14">
+          <section>
+            <h2 className="font-display font-normal text-[19px] sm:text-[21px] text-[#fefefe] tracking-[-0.02em] mb-5 m-0">
+              Libraries &amp; Frameworks
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
-              {PACKAGES.map((pkg) => <PackageCard key={pkg.id} pkg={pkg} />)}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+              {PACKAGES.map((pkg) => (
+                <PackageCard key={pkg.id} pkg={pkg} />
+              ))}
             </div>
           </section>
 
-          {/* Developer Tools */}
           <section>
-            <h2 className="font-sans font-normal text-[18px] sm:text-[20px] text-[#fefefe] tracking-[-0.02em] mb-8 flex items-center gap-4">
-              <span>Developer Tools &amp; Extensions</span>
-              <span className="h-[1px] flex-1 bg-white/[0.06]" />
+            <h2 className="font-display font-normal text-[19px] sm:text-[21px] text-[#fefefe] tracking-[-0.02em] mb-5 m-0">
+              Tools &amp; Assets
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
-              {TOOLS.map((tool) => <ToolCard key={tool.id} tool={tool} />)}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+              {TOOLS.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
               <SvgCard />
             </div>
           </section>

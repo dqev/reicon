@@ -1,6 +1,4 @@
-import SectionHeader from '@/components/docs/SectionHeader';
-import { FrameworkIcon } from '@/components/docs/framework/icons';
-import { FRAMEWORKS } from '@/components/docs/framework/constants';
+import DocsOverview from './DocsOverview';
 
 
 import ReactDocs from './frameworks/ReactDocs';
@@ -158,60 +156,9 @@ export default function DocsContent({
     <main ref={contentRef} className="flex-1 min-w-0 px-0 md:px-6 lg:px-8 xl:px-10 pt-2 md:pt-4 pb-36 lg:pb-12 overflow-x-hidden">
       <div className="w-full max-w-none">
 
-            {/* What is Reicon - shown on base /docs route */}
-            {!fwParam && (
-              <>
-                <section id="what-is-reicon" data-section className="mb-12 scroll-mt-24">
-                  <SectionHeader id="what-is-reicon" title="What is Reicon?" level="h2" markdownContent={vanillaDocs} />
-                  <p className="text-white/60 text-[15px] leading-[1.8] mb-6">
-                    Reicon is a free, open-source SVG icon library featuring <strong>2,700+ handcrafted UI icons</strong>.
-                    The ecosystem offers native packages for <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon</code> (vanilla JS &amp; CDN),{' '}
-                    <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-react</code>,{' '}
-                    <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-angular</code>,{' '}
-                    <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-react-native</code>,{' '}
-                    <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-vue</code>,{' '}
-                    <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-svelte</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-astro</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-hono</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-solid</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-preact</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-qwik</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-sprite</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon_flutter</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-compose</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-swift</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon/reicon-laravel</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-nuxt</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-rails</code>,{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">Reicon.Blazor</code>, and{' '}
-                     <code className="text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">reicon-codemod</code>.
-                  </p>
-                  <p className="text-white/60 text-[15px] leading-[1.8]">
-                    Icons come in Outline and Filled weights with zero external dependencies and full tree-shakeability.
-                  </p>
-                </section>
-              </>
-            )}
-
-            {/* Framework selector grid - shown on base /docs route */}
+            {/* Base /docs overview route */}
             {!fwParam ? (
-              <section className="mb-12">
-                <h2 className="text-xl font-display font-medium text-white mb-6 tracking-tight">Choose an Integration</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {FRAMEWORKS.map((fw) => (
-                    <button
-                      key={fw.id}
-                      onClick={() => switchFramework(fw.id)}
-                      className="flex items-center gap-3.5 px-4.5 py-3.5 rounded-2xl bg-[#181818] hover:bg-[#1e1e1e] border border-white/[0.06] hover:border-white/15 text-left transition-all cursor-pointer group shadow-none"
-                    >
-                      <FrameworkIcon id={fw.id} size={22} className="shrink-0" />
-                      <span className="text-sm font-medium text-white group-hover:text-[#9B8AFB] transition-colors truncate">
-                        {fw.label}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </section>
+              <DocsOverview vanillaDocs={vanillaDocs} switchFramework={switchFramework} />
             ) : (
               framework === 'react' ? (
                 <ReactDocs markdownContent={reactDocs} copiedField={copiedField} onCopy={copyToClipboard} />
@@ -288,7 +235,7 @@ export default function DocsContent({
 
 
         {toastMessage && (
-          <div className="fixed bottom-6 right-6 z-[999] bg-[var(--dropdown-bg)] border border-text-base/8 text-text-base text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+          <div className="fixed bottom-6 right-6 z-[999] bg-[#1a1a1a] card-inset-elevated text-text-base text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>{toastMessage}</span>
           </div>

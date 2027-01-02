@@ -2,7 +2,7 @@ export const FRAMEWORKS = [
     { id: 'vanilla', label: 'Vanilla', icon: 'js', color: '#f7df1e' },
     { id: 'react', label: 'React', icon: 'react', color: '#61DAFB' },
     { id: 'angular', label: 'Angular', icon: 'angular', color: '#DD0031' },
-    { id: 'react-native', label: 'Native', icon: 'react-native', color: '#61DAFB' },
+    { id: 'react-native', label: 'React Native', icon: 'react-native', color: '#61DAFB' },
     { id: 'vue', label: 'Vue', icon: 'vue', color: '#4DBA87' },
     { id: 'nuxt', label: 'Nuxt', icon: 'nuxt', color: '#00DC82' },
     { id: 'svelte', label: 'Svelte', icon: 'svelte', color: '#FF3E00' },
@@ -19,10 +19,10 @@ export const FRAMEWORKS = [
     { id: 'blazor', label: 'Blazor', icon: 'blazor', color: '#512BD4' },
     { id: 'codemod', label: 'Codemod', icon: 'codemod', color: '#9B8AFB' },
     { id: 'figma', label: 'Figma', icon: 'figma', color: '#F24E1E' },
-    { id: 'vscode', label: 'VSCode', icon: 'vscode', color: '#007ACC' },
-    { id: 'mcp', label: 'MCP', icon: 'mcp', color: '#9B8AFB' },
-    { id: 'sprite', label: 'Sprite', icon: 'sprite', color: '#9B8AFB' },
-    { id: 'svg', label: 'SVGs', icon: 'svg', color: '#4285F4' },
+    { id: 'vscode', label: 'VS Code', icon: 'vscode', color: '#007ACC' },
+    { id: 'mcp', label: 'MCP Server', icon: 'mcp', color: '#9B8AFB' },
+    { id: 'sprite', label: 'SVG Sprite', icon: 'sprite', color: '#9B8AFB' },
+    { id: 'svg', label: 'Raw SVGs', icon: 'svg', color: '#4285F4' },
 ] as const;
 
 export type Framework = typeof FRAMEWORKS[number]['id'];

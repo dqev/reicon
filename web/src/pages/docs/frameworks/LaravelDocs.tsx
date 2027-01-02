@@ -60,7 +60,7 @@ export default function LaravelDocs({ markdownContent, copiedField, onCopy }: Pr
       />
 
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-6">
-        The official Laravel Blade component package for Reicon (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">reicon/reicon-laravel</code>). Render 2,707+ handcrafted Outline and Filled SVG icons with dynamic{' '}
+        The official Laravel Blade component package for Reicon (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">reicon/reicon-laravel</code>). Render 2,707+ Outline and Filled SVG icons with dynamic{' '}
         <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">&lt;x-reicon&gt;</code> or shorthand{' '}
         <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">&lt;x-reicon::name&gt;</code> Blade components. Supports PHP 8.1+ and Laravel 10, 11, and 12.
       </p>
@@ -106,7 +106,7 @@ export default function LaravelDocs({ markdownContent, copiedField, onCopy }: Pr
       <h3 id="laravel-props" data-section className="text-lg font-display font-medium text-text-base mb-4 mt-10 scroll-mt-24">
         Props &amp; Attributes
       </h3>
-      <div className="overflow-x-auto rounded-xl border border-text-base/8 mb-4">
+      <div className="overflow-x-auto rounded-[20px] bg-[#1a1a1a] card-inset mb-4">
         <table className="w-full text-left text-[13px]">
           <thead className="bg-text-base/[0.03] text-text-base/70">
             <tr>

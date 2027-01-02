@@ -33,7 +33,7 @@ export default function InstallTabs({ packageName, copiedField, onCopy }: Props)
   const isCopied = copiedField === copyId;
 
   return (
-    <figure className="reicon-cb relative my-0 overflow-hidden rounded-xl bg-white/[0.03] text-sm">
+    <figure className="reicon-cb relative my-0 overflow-hidden rounded-2xl bg-[#1a1a1a] card-inset text-sm">
       {/* Tab row */}
       <div className="relative flex items-center justify-between w-full h-10 pl-5 pr-1.5">
         <div className="flex items-center h-full gap-x-3 sm:gap-x-4 min-w-0 overflow-x-auto pr-2">
@@ -72,7 +72,7 @@ export default function InstallTabs({ packageName, copiedField, onCopy }: Props)
 
       {/* Body - inset card */}
       <div className="px-1.5 pb-1.5">
-        <div className="bg-[#121212] rounded-md">
+        <div className="bg-[#121212] rounded-[10px]">
           {isPrompt ? (
             <pre className="max-h-[360px] overflow-y-auto whitespace-pre-wrap break-words px-5 py-4 text-[13px] font-sans leading-[1.7] text-white/75 focus-visible:outline-none">
               {prompt}

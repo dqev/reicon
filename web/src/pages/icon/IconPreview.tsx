@@ -38,10 +38,10 @@ export default function IconPreview({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: EASE }}
-      className="lg:sticky lg:top-[calc(var(--site-header-height,68px)+1rem)] lg:self-start flex flex-col gap-5 bg-[#181818] border border-white/[0.06] rounded-3xl p-5 md:p-6 shadow-none card-inset"
+      className="lg:sticky lg:top-[calc(var(--site-header-height,68px)+1rem)] lg:self-start flex flex-col gap-5 bg-[#1a1a1a] rounded-[24px] p-5 md:p-6 card-inset"
     >
       <div
-        className="relative w-full aspect-square border border-white/[0.08] rounded-2xl flex items-center justify-center overflow-hidden shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"
+        className="relative w-full aspect-square rounded-2xl flex items-center justify-center overflow-hidden card-inset"
         style={{
           backgroundImage:
             'conic-gradient(rgba(255, 255, 255, 0.05) 90deg, transparent 90deg 180deg, rgba(255, 255, 255, 0.05) 180deg 270deg, transparent 270deg)',
@@ -110,7 +110,7 @@ export default function IconPreview({
         </div>
       </div>
 
-      <div className="bg-[#121212] border border-white/[0.06] rounded-2xl p-4 flex flex-col gap-4 card-inset">
+      <div className="bg-[#141414] rounded-2xl p-4 flex flex-col gap-4 card-inset">
         <div className="flex items-center justify-between">
           <span className="text-[11px] uppercase tracking-[0.1em] text-white/40 font-mono">Customize</span>
           <button onClick={onReset} title="Reset" aria-label="Reset" className="w-7 h-7 flex items-center justify-center rounded-full text-white/40 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer">

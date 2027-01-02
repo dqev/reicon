@@ -36,7 +36,7 @@ export default function IconSearchBar({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden lg:flex items-center justify-center p-2.5 rounded-full bg-white/[0.05] hover:bg-white/[0.09] text-[#9a9a9a] hover:text-[#fbfbfb] transition-all shrink-0 cursor-pointer border border-white/[0.04]"
+            className="hidden lg:flex items-center justify-center p-2.5 rounded-full bg-[#1a1a1a] hover:bg-[#202020] card-inset text-[#9a9a9a] hover:text-[#fbfbfb] transition-all shrink-0 cursor-pointer"
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
@@ -58,7 +58,7 @@ export default function IconSearchBar({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search arrow, user, movie, calendar..."
             aria-label="Search icons"
-            className="w-full bg-white/[0.05] border border-white/[0.04] rounded-full pl-10 pr-9 py-2.5 text-sm text-[#fbfbfb] placeholder:text-[#9a9a9a] outline-none focus:bg-white/[0.09] transition-all"
+            className="w-full bg-[#1a1a1a] card-inset rounded-full pl-10 pr-9 py-2.5 text-sm text-[#fbfbfb] placeholder:text-[#9a9a9a] outline-none focus:bg-[#202020] transition-all"
           />
 
           {searchQuery && (
@@ -80,7 +80,7 @@ export default function IconSearchBar({
 
         <button
           onClick={onFilterClick}
-          className="lg:hidden ml-auto flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/[0.05] hover:bg-white/[0.09] text-[#9a9a9a] hover:text-[#fbfbfb] text-sm font-medium transition-colors shrink-0 cursor-pointer border border-white/[0.04]"
+          className="lg:hidden ml-auto flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1a1a1a] hover:bg-[#202020] card-inset text-[#9a9a9a] hover:text-[#fbfbfb] text-sm font-medium transition-colors shrink-0 cursor-pointer"
           aria-label="Open filters"
         >
           <re-icon icon="filter" size="15" color="currentColor" />
@@ -115,7 +115,7 @@ export default function IconSearchBar({
                   key={item.word}
                   type="button"
                   onClick={() => onSelectPrediction?.(item.word)}
-                  className="px-2.5 py-0.5 rounded-full bg-white/[0.04] hover:bg-white/[0.09] text-[#cfcfcf] hover:text-[#fbfbfb] border border-white/[0.06] transition-all cursor-pointer text-xs max-w-[130px] sm:max-w-none truncate"
+                  className="px-2.5 py-0.5 rounded-full bg-[#1a1a1a] hover:bg-[#202020] card-inset text-[#cfcfcf] hover:text-[#fbfbfb] transition-all cursor-pointer text-xs max-w-[130px] sm:max-w-none truncate"
                 >
                   {item.word}
                 </button>

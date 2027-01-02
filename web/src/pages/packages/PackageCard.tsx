@@ -28,7 +28,7 @@ function PackageVersionChip({ npmPkg, fallback }: { npmPkg?: string; fallback: s
   }, [npmPkg]);
 
   return (
-    <span className="chip" style={{ backgroundColor: 'rgba(255, 255, 255, 0.08)', color: 'rgba(255, 255, 255, 0.8)' }}>
+    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/[0.06] text-white/60 text-[11.5px] font-mono tabular-nums">
       {version}
     </span>
   );
@@ -36,32 +36,33 @@ function PackageVersionChip({ npmPkg, fallback }: { npmPkg?: string; fallback: s
 
 export default function PackageCard({ pkg }: { pkg: PackageItem }) {
   return (
-    <div className="relative flex flex-col justify-between gap-5 p-7 sm:p-8 rounded-[24px] bg-[#1a1a1a] min-h-[260px] transition-all hover:bg-[#202020] card-inset">
+    <div className="group flex flex-col justify-between gap-5 p-5 sm:p-6 rounded-[22px] bg-[#1a1a1a] hover:bg-[#202020] card-inset min-h-[208px] transition-all duration-150 ease-out hover:-translate-y-[0.8px]">
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <Link to={pkg.guideUrl} className="w-12 h-12 flex items-center justify-center shrink-0 hover:scale-105 transition-transform duration-200">
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <Link
+            to={pkg.guideUrl}
+            className="w-9 h-9 [&>svg]:w-full [&>svg]:h-full [&>img]:w-full [&>img]:h-full flex items-center justify-center shrink-0 transition-transform duration-150 ease-out group-hover:scale-[1.02]"
+          >
             {pkg.icon}
           </Link>
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <PackageVersionChip npmPkg={pkg.npmPkg} fallback={pkg.version} />
-          </div>
+          <PackageVersionChip npmPkg={pkg.npmPkg} fallback={pkg.version} />
         </div>
 
-        <h3 className="text-[#ededed] font-medium text-[18px] sm:text-[19px] tracking-[-0.01em] mb-2">
+        <h3 className="text-[#ededed] font-medium text-[16.5px] tracking-[-0.015em] mb-1.5 leading-snug">
           <Link to={pkg.guideUrl} className="hover:underline">
             {pkg.name}
           </Link>
         </h3>
 
-        <p className="text-[#c9c9c9] text-[14px] sm:text-[15px] leading-[1.6] m-0">
+        <p className="text-white/55 text-[13.5px] leading-[1.55] m-0 line-clamp-2">
           {pkg.description}
         </p>
       </div>
 
-      <div className="flex items-center gap-2 pt-2 flex-wrap">
+      <div className="flex items-center gap-3.5 pt-1">
         <Link
           to={pkg.guideUrl}
-          className="bg-[#9B8AFB] hover:bg-[#8B78FA] text-white text-[13px] font-medium px-4 h-8.5 rounded-full transition-colors cursor-pointer inline-flex items-center justify-center border-0"
+          className="inline-flex items-center justify-center px-3.5 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-white text-[12.5px] font-medium transition-colors no-underline"
         >
           Guide
         </Link>
@@ -69,7 +70,7 @@ export default function PackageCard({ pkg }: { pkg: PackageItem }) {
           href={pkg.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-white/[0.06] hover:bg-white/10 text-white/80 hover:text-white text-[13px] font-medium px-4 h-8.5 rounded-full transition-colors cursor-pointer inline-flex items-center justify-center border-0"
+          className="text-[12.5px] font-medium text-white/50 hover:text-white transition-colors"
         >
           Source
         </a>
@@ -78,7 +79,7 @@ export default function PackageCard({ pkg }: { pkg: PackageItem }) {
             href={pkg.npmUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white/[0.06] hover:bg-white/10 text-white/80 hover:text-white text-[13px] font-medium px-4 h-8.5 rounded-full transition-colors cursor-pointer inline-flex items-center justify-center border-0"
+            className="text-[12.5px] font-medium text-white/50 hover:text-white transition-colors"
           >
             {pkg.registryLabel ?? 'npm'}
           </a>

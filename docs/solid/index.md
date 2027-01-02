@@ -1,6 +1,6 @@
 # Using Reicon with SolidJS
 
-The official SolidJS package for Reicon. Import handcrafted icons as fine-grained reactive Solid components with full TypeScript support, tree-shaking, and SSR compatibility (SolidStart & `renderToString`).
+The official SolidJS package for Reicon. Import icons as fine-grained reactive Solid components with full TypeScript support, tree-shaking, and SSR compatibility (SolidStart & `renderToString`).
 
 ## What you can accomplish
 - Render icons as lightweight SolidJS SVG components with reactive props

@@ -35,7 +35,7 @@ export default function IconActions({
   if (isProVariant(activeWeight)) {
     const variantLabel = formatVariantLabel(activeWeight);
     return (
-      <div className="bg-[#181818] border border-white/[0.06] rounded-3xl p-5 md:p-6 flex flex-col gap-4 shadow-none">
+      <div className="bg-[#1a1a1a] card-inset rounded-[24px] p-5 md:p-6 flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -69,7 +69,7 @@ export default function IconActions({
   }
 
   return (
-    <div className="bg-[#181818] border border-white/[0.06] rounded-3xl p-4 md:p-5 flex flex-col gap-3 shadow-none">
+    <div className="bg-[#1a1a1a] card-inset rounded-[24px] p-4 md:p-5 flex flex-col gap-3">
       <div className="flex flex-wrap gap-2">
         {([['Copy JSX', () => onCopy(`<${pascalName} />`, 'jsx'), 'jsx'],
         ['Copy Name', () => onCopy(name || '', 'name'), 'name'],
@@ -132,7 +132,7 @@ export default function IconActions({
             {isColorPickerOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => onSetIsColorPickerOpen(false)} />
-                <div className="absolute right-0 bottom-full mb-2 z-50 bg-[#1e1e1e] border border-white/10 rounded-2xl p-3.5 shadow-2xl flex flex-col gap-2.5 min-w-[200px]" style={{ boxShadow: '0 12px 40px rgba(0,0,0,0.6), 0 0 1px rgba(255,255,255,0.1)' }}>
+                <div className="absolute right-0 bottom-full mb-2 z-50 bg-[#1a1a1a] card-inset-elevated rounded-2xl p-3.5 flex flex-col gap-2.5 min-w-[200px]">
                   <HexColorPicker color={customColor} onChange={onSetCustomColor} />
                   <div className="flex gap-1.5 items-center">
                     <span className="text-[10px] text-white/40 font-mono">HEX</span>

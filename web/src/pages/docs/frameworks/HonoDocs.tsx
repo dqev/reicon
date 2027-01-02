@@ -14,7 +14,7 @@ const HONO_CONFIG: JsxFrameworkConfig = {
   icon: <HonoIcon size={30} />,
   description: (
     <>
-      The official Hono JSX package for Reicon. Import handcrafted icons as Hono JSX components with full TypeScript support, tree-shaking, and zero runtime dependencies across{' '}
+      The official Hono JSX package for Reicon. Import icons as Hono JSX components with full TypeScript support, tree-shaking, and zero runtime dependencies across{' '}
       <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">hono/jsx</code> SSR and{' '}
       <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">hono/jsx/dom</code>.
     </>

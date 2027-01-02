@@ -1,6 +1,6 @@
 # Using Reicon with Qwik
 
-The official Qwik package for Reicon. Import 2,707+ handcrafted icons as lightweight Qwik components with full TypeScript support, tree-shaking, and zero external runtime dependencies.
+The official Qwik package for Reicon. Import 2,707+ icons as lightweight Qwik components with full TypeScript support, tree-shaking, and zero external runtime dependencies.
 
 ## What you can accomplish
 - Render icons directly inside Qwik `component$` definitions

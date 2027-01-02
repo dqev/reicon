@@ -33,7 +33,7 @@ function IconCard({ name, category, weight = 'outline', size = 40 }: IconCardPro
                 }
               : undefined
           }
-          className="cv-auto group flex items-center justify-center w-full h-full aspect-square overflow-hidden bg-[#181818] hover:bg-[#1c1c1c] border border-white/[0.06] rounded-2xl sm:rounded-[18px] transition-all duration-150 cursor-pointer"
+          className="cv-auto group flex items-center justify-center w-full h-full aspect-square overflow-hidden bg-[#1a1a1a] hover:bg-[#202020] card-inset rounded-2xl sm:rounded-[18px] transition-all duration-150 cursor-pointer"
           aria-label={isPro ? `${name} (${weight} Pro)` : name}
         >
           {isPro ? (
@@ -65,7 +65,7 @@ export default memo(IconCard);
 export const IconCardSkeleton = memo(function IconCardSkeleton({ size = 32 }: { size?: number }) {
   return (
     <div
-      className="cv-auto flex items-center justify-center aspect-square bg-text-base/3 border border-text-base/6 rounded-xl"
+      className="cv-auto flex items-center justify-center aspect-square bg-[#1a1a1a] card-inset rounded-2xl sm:rounded-[18px]"
       aria-hidden="true"
     >
       <div

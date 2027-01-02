@@ -279,14 +279,10 @@ export function useDocs() {
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) setDropdownOpen(false);
       if (openDropdownRef.current && !openDropdownRef.current.contains(e.target as Node)) setOpenDropdown(false);
-      if (mobileNavRef.current && !mobileNavRef.current.contains(e.target as Node)) setMobileNavOpen(false);
     };
-    const handleScroll = () => setMobileNavOpen(false);
     document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 

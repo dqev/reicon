@@ -175,16 +175,6 @@ export default function AgentsPage() {
         {/* Hero */}
         <section className="max-w-[1120px] mx-auto px-5 md:px-10 pt-14 sm:pt-20 md:pt-24 pb-10 md:pb-14 text-center">
           <div className="max-w-[740px] mx-auto flex flex-col items-center">
-            <Link to="/docs/mcp" className="hero-badge group mb-4">
-              <span>MCP · CLI · Codemod · Skills</span>
-              <span
-                className="text-white/40 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-white/80"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </Link>
-
             <h1 className="home-hero-title">
               Built for coding agents.
             </h1>
@@ -215,20 +205,17 @@ export default function AgentsPage() {
             </div>
           </div>
 
-          {/* Works with logos */}
-          <div className="mt-12 sm:mt-14 flex flex-col items-center gap-4">
-            <span className="text-[12px] text-[#737373]">Works with</span>
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-8">
-              {AGENT_LOGOS.map((client) => (
-                <span
-                  key={client.name}
-                  className="inline-flex items-center gap-2 text-[13px] font-medium text-[#b5b5b5] opacity-80 hover:opacity-100 transition-opacity duration-200 select-none"
-                >
-                  {client.icon}
-                  <span>{client.name}</span>
-                </span>
-              ))}
-            </div>
+          {/* Supported agent logos */}
+          <div className="mt-12 sm:mt-14 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-8">
+            {AGENT_LOGOS.map((client) => (
+              <span
+                key={client.name}
+                className="inline-flex items-center gap-2 text-[13px] font-medium text-[#b5b5b5] opacity-80 hover:opacity-100 transition-opacity duration-200 select-none"
+              >
+                {client.icon}
+                <span>{client.name}</span>
+              </span>
+            ))}
           </div>
         </section>
 
@@ -267,19 +254,6 @@ export default function AgentsPage() {
                   {story.description}
                 </p>
 
-                {story.chips && (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {story.chips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="inline-flex items-center h-6 px-2.5 rounded-full bg-white/[0.04] text-[11.5px] font-mono text-[#a3a3a3] card-inset"
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
                 {story.link && (
                   <div className="pt-1">
                     {story.link.external ? (
@@ -287,7 +261,7 @@ export default function AgentsPage() {
                         href={story.link.to}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#ededed] hover:text-[#9B8AFB] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#ededed] hover:text-white transition-colors"
                       >
                         <span>{story.link.label}</span>
                         <span aria-hidden="true">→</span>
@@ -295,7 +269,7 @@ export default function AgentsPage() {
                     ) : (
                       <Link
                         to={story.link.to}
-                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#ededed] hover:text-[#9B8AFB] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#ededed] hover:text-white transition-colors"
                       >
                         <span>{story.link.label}</span>
                         <span aria-hidden="true">→</span>
@@ -342,7 +316,7 @@ export default function AgentsPage() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[#a3a3a3] hover:text-[#9B8AFB] transition-colors"
+                    className="font-mono text-[#a3a3a3] hover:text-white transition-colors"
                   >
                     {item.label}
                   </a>
@@ -363,7 +337,7 @@ export default function AgentsPage() {
                 {MIGRATION_STATS.map((s) => (
                   <span key={s.pkg} className="inline-flex items-center gap-1.5">
                     <code className="font-mono text-[#c9c9c9]">{s.pkg}</code>
-                    <span className="font-mono text-[#9B8AFB] tabular-nums">{s.count}</span>
+                    <span className="font-mono text-white/45 tabular-nums">{s.count}</span>
                   </span>
                 ))}
               </div>

@@ -158,7 +158,7 @@ export default function SponsorPage() {
           <div className="mt-12 max-w-[840px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             {/* Hero Wordmark */}
             <div className="flex flex-col items-center">
-              <div className="w-full rounded-[20px] bg-[#161616] card-inset p-3.5">
+              <div className="w-full rounded-[24px] bg-[#1a1a1a] card-inset p-3.5">
                 <div className="aspect-[16/10] w-full rounded-[13px] border border-white/[0.05] bg-[#101010] p-3 flex flex-col justify-between overflow-hidden">
                   <div className="grid grid-cols-[1.15fr_0.85fr] gap-2.5 items-center flex-1">
                     <div className="flex flex-col gap-1.5">
@@ -189,7 +189,7 @@ export default function SponsorPage() {
 
             {/* Homepage Sponsor Card */}
             <div className="flex flex-col items-center">
-              <div className="w-full rounded-[20px] bg-[#161616] card-inset p-3.5">
+              <div className="w-full rounded-[24px] bg-[#1a1a1a] card-inset p-3.5">
                 <div className="aspect-[16/10] w-full rounded-[13px] border border-white/[0.05] bg-[#101010] p-3 grid grid-cols-2 gap-2 overflow-hidden">
                   <div className="rounded-lg bg-white/[0.04] p-2 flex flex-col justify-between">
                     <div className="space-y-1">
@@ -243,7 +243,7 @@ export default function SponsorPage() {
 
             {/* Sponsor Page & README */}
             <div className="flex flex-col items-center">
-              <div className="w-full rounded-[20px] bg-[#161616] card-inset p-3.5">
+              <div className="w-full rounded-[24px] bg-[#1a1a1a] card-inset p-3.5">
                 <div className="aspect-[16/10] w-full rounded-[13px] border border-white/[0.05] bg-[#101010] p-3 flex flex-col justify-between overflow-hidden">
                   <div className="flex items-center justify-between pb-2 border-b border-white/[0.05]">
                     <div className="flex items-center gap-1.5">

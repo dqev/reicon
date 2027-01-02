@@ -23,7 +23,7 @@ export default function AstroDocs({ markdownContent, copiedField, onCopy }: Prop
       />
 
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-6">
-        The official Astro package for Reicon. Import handcrafted icons as Astro components (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">.astro</code>) with full TypeScript support, tree-shaking, and zero dependencies. Works seamlessly in Astro SSG, SSR, and island architecture.
+        The official Astro package for Reicon. Import icons as Astro components (<code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">.astro</code>) with full TypeScript support, tree-shaking, and zero dependencies. Works seamlessly in Astro SSG, SSR, and island architecture.
       </p>
 
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-4">What you can accomplish:</p>

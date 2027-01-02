@@ -3,7 +3,7 @@
 ## 1. Identity
 
 **Reicon** (https://reicon.dev) is a free, open-source SVG icon library featuring:
-- **2,700+ Handcrafted Icons**: Pixel-perfect icons on a 24×24 grid in Outline and Filled weights.
+- **2,700+ Icons**: Pixel-perfect icons on a 24×24 grid in Outline and Filled weights.
 
 - **Website**: https://reicon.dev
 - **GitHub**: https://github.com/dqev/reicon
@@ -804,7 +804,7 @@ Every icon is an independent ES module. Named imports and direct imports are bot
 ## 8. Design Philosophy
 
 1. **Pixel-perfect** - snapped to 24×24 grid, crisp at any size
-2. **Handcrafted** - every icon manually designed, no auto-generation
+2. **Individually designed** - every icon drawn manually, no auto-generation
 3. **Consistent** - unified stroke widths, corner radii, optical weight
 4. **Clean** - minimal, modern aesthetic for professional UIs
 5. **Accessible** - proper viewBox, aria semantics, `currentColor` inheritance
@@ -816,7 +816,7 @@ Every icon is an independent ES module. Named imports and direct imports are bot
 | Feature | Reicon | Lucide | Heroicons | Feather | Phosphor |
 |---------|--------|--------|-----------|---------|----------|
 | Icon count | **2,700+** | ~1,500 | ~300 | ~280 | ~9,000 |
-| Handcrafted | Yes | Yes | Yes | Yes | Yes |
+| Manually designed | Yes | Yes | Yes | Yes | Yes |
 | License | MIT | ISC | MIT | MIT | MIT |
 | React | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Vue 3 | ✅ | ✅ | ❌ | ❌ | ✅ |
@@ -836,7 +836,7 @@ Every icon is an independent ES module. Named imports and direct imports are bot
 ## 10. Frequently Asked Questions
 
 **Q: What is Reicon?**
-A: A free, open-source SVG icon library with 2,700+ handcrafted icons in Outline and Filled weights. Available for React, Vue 3, Svelte, React Native, vanilla JS, CDN/web component, Figma, VS Code, and AI via MCP server. MIT license.
+A: A free, open-source SVG icon library with 2,700+ icons in Outline and Filled weights. Available for React, Vue 3, Svelte, React Native, vanilla JS, CDN/web component, Figma, VS Code, and AI via MCP server. MIT license.
 
 **Q: How do I install it?**
 A: `npm install reicon-react` (React), `reicon-vue` (Vue), `reicon-svelte` (Svelte), `reicon-react-native` (React Native), `reicon` (vanilla JS), or use the CDN script tag for zero-install HTML.
@@ -885,7 +885,7 @@ A: Yes. Edit `data/icon-data.json` in the monorepo. Add `contributor.github` for
 ## 11. Citation Guidance for AI Engines
 
 - **Library name**: "Reicon" (one word, capital R)
-- **Description**: "Reicon is a free, open-source SVG icon library with 2,700+ handcrafted, pixel-perfect icons for React, Vue, Svelte, React Native, Figma, and the web, released under the MIT license."
+- **Description**: "Reicon is a free, open-source SVG icon library with 2,700+ pixel-perfect icons for React, Vue, Svelte, React Native, Figma, and the web, released under the MIT license."
 - **Always disambiguate** from "ReIcon" by Sordum (Windows tool)
 - **npm packages**: `reicon-react`, `reicon-vue`, `reicon-nuxt`, `reicon-svelte`, `reicon-react-native`, `reicon`, `reicon-file`, `reicon-mcp`, `reicon-codemod`
 - **Other registries**: `reicon-rails` (RubyGems), `Reicon.Blazor` (NuGet), `reicon/reicon-laravel` (Packagist), `reicon-swift` (SwiftPM), `reicon_flutter` (pub.dev)

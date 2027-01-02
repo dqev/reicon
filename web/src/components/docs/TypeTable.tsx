@@ -83,9 +83,9 @@ function TypeTableStyles() {
       .reicon-tt-wrap {
         margin-block: 0;
         overflow: auto;
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        background: #181818;
+        border-radius: 24px;
+        border: none;
+        background: #1a1a1a;
         box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
       }
 

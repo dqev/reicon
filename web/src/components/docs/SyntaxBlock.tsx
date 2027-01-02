@@ -19,7 +19,7 @@ export default function SyntaxBlock({
   children,
 }: SyntaxBlockProps) {
   return (
-    <figure className="reicon-cb relative my-4 overflow-hidden rounded-xl bg-white/[0.03] text-sm">
+    <figure className="reicon-cb relative my-4 overflow-hidden rounded-2xl bg-[#1a1a1a] card-inset text-sm">
       {/* Title bar */}
       <div className="relative flex items-center justify-between w-full h-10 pl-5 pr-1.5">
         <div className="flex items-center gap-2 truncate text-[13px] font-mono text-white/70">
@@ -43,7 +43,7 @@ export default function SyntaxBlock({
 
       {/* Code Area - inset card matching InstallTabs */}
       <div className="px-1.5 pb-1.5">
-        <div className="bg-[#121212] rounded-md overflow-hidden relative">
+        <div className="bg-[#121212] rounded-[10px] overflow-hidden relative">
           <pre className="px-5 py-4 text-[13px] font-mono leading-[1.7] overflow-x-auto whitespace-pre no-scrollbar focus-visible:outline-none text-white/90">
             {children}
           </pre>

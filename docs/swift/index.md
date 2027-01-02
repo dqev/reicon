@@ -1,6 +1,6 @@
 # Using Reicon with Swift & SwiftUI
 
-The official Swift & SwiftUI package for Reicon. Import 2,707+ handcrafted icons as native SwiftUI views and `Shape` types backed by parsed vector layers - no WebView or SVG runtime required.
+The official Swift & SwiftUI package for Reicon. Import 2,707+ icons as native SwiftUI views and `Shape` types backed by parsed vector layers - no WebView or SVG runtime required.
 
 Supports iOS 15+, macOS 12+, tvOS 15+, and watchOS 8+ via Swift Package Manager (Swift 5.9+).
 

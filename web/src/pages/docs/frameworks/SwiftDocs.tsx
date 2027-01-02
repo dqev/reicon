@@ -102,7 +102,7 @@ export default function SwiftDocs({ markdownContent, copiedField, onCopy }: Prop
       />
 
       <p className="text-text-base/60 text-[15px] leading-[1.8] mb-6">
-        The official Swift &amp; SwiftUI package for Reicon. Import 2,707+ handcrafted icons as native SwiftUI views and{' '}
+        The official Swift &amp; SwiftUI package for Reicon. Import 2,707+ icons as native SwiftUI views and{' '}
         <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">Shape</code> types backed by parsed vector layers - no WebView or SVG runtime required. Supports iOS 15+, macOS 12+, tvOS 15+, and watchOS 8+.
       </p>
 

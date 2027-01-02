@@ -1,12 +1,18 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useProModal } from '@/components/ui/ProModalContext';
 import Hero from './Hero';
 import Weights from './Weights';
 import HowItWorks from './HowItWorks';
 import Testimonials from './Testimonials';
 import FAQ from './FAQ';
 
+const HOME_PRO_MODAL_DELAY_MS = 8000;
+const HOME_PRO_MODAL_SESSION_KEY = 'reicon_home_pro_modal_shown';
+
 export default function HomePage() {
+  const { isOpen, openProModal } = useProModal();
+
   // Scroll-reveal for sections
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -16,6 +22,35 @@ export default function HomePage() {
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Show Pro modal once per session on the main screen after a delay
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(HOME_PRO_MODAL_SESSION_KEY)) return;
+    } catch {
+      // Ignore storage access errors in restricted environments
+    }
+
+    if (isOpen) {
+      try {
+        window.sessionStorage.setItem(HOME_PRO_MODAL_SESSION_KEY, '1');
+      } catch {
+        // Ignore storage access errors
+      }
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      try {
+        window.sessionStorage.setItem(HOME_PRO_MODAL_SESSION_KEY, '1');
+      } catch {
+        // Ignore storage access errors
+      }
+      openProModal({ source: 'home-delayed' });
+    }, HOME_PRO_MODAL_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [isOpen, openProModal]);
 
   return (
     <main className="flex-1">
@@ -43,7 +78,7 @@ export default function HomePage() {
           "@context": "https://schema.org",
           "@type": "Dataset",
           "name": "Reicon Icon Library",
-          "description": "A free, open-source SVG icon library with 2,700+ handcrafted, pixel-perfect icons in two weights (Outline and Filled).",
+          "description": "A free, open-source SVG icon library with 2,700+ pixel-perfect icons in two weights (Outline and Filled).",
           "url": "https://reicon.dev",
           "license": "https://opensource.org/licenses/MIT",
           "creator": { "@type": "Person", "name": "Dev Chauhan", "url": "https://devc.in" },

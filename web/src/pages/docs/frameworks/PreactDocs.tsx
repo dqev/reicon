@@ -13,7 +13,7 @@ const PREACT_CONFIG: JsxFrameworkConfig = {
   packageName: 'reicon-preact',
   icon: <PreactIcon size={30} />,
   description:
-    'The official Preact package for Reicon. Import handcrafted icons as lightweight Preact components with forwardRef, full TypeScript support, and tree-shaking.',
+    'The official Preact package for Reicon. Import icons as lightweight Preact components with forwardRef, full TypeScript support, and tree-shaking.',
   capabilities: [
     'Import icons as lightweight Preact 10+ components',
     'Forward ref directly to the underlying <svg> DOM element',

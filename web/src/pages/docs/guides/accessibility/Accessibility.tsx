@@ -11,7 +11,7 @@ export default function Accessibility({ markdownContent, copiedField, onCopy }: 
   return (
     <section id="accessibility" data-section className="mb-16 scroll-mt-24">
       <SectionHeader id="accessibility" title="Accessibility" level="h2" markdownContent={markdownContent} />
-      <p className="text-text-base/50 text-[14px] mb-6 leading-relaxed">
+      <p className="text-white/60 text-[15px] leading-[1.8] mb-6">
         Reicon components pass all extra props (including ARIA attributes) directly to the
         underlying <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">{'<svg>'}</code> element. Use these patterns to make your icons accessible.
       </p>

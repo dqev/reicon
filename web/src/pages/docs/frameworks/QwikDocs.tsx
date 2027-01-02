@@ -14,7 +14,7 @@ const QWIK_CONFIG: JsxFrameworkConfig = {
   icon: <QwikIcon size={30} />,
   description: (
     <>
-      The official Qwik package for Reicon. Import 2,707+ handcrafted icons as lightweight Qwik components with full TypeScript support, tree-shaking, and zero runtime dependencies. Requires{' '}
+      The official Qwik package for Reicon. Import 2,707+ icons as lightweight Qwik components with full TypeScript support, tree-shaking, and zero runtime dependencies. Requires{' '}
       <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">@builder.io/qwik &gt;= 1.0.0</code>.
     </>
   ),

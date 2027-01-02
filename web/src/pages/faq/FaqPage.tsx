@@ -50,7 +50,7 @@ const FAQ_ITEMS: FaqItem[] = [
     question: 'How are weights handled?',
     answer: (
       <p>
-        Reicon does not auto-generate weights. Each is handcrafted: <strong>Outline</strong> (clean stroked paths with default 1.5px stroke) and <strong>Filled</strong> (custom solid silhouettes designed to match their outline counterparts).
+        Reicon does not auto-generate weights. Each is individually drawn: <strong>Outline</strong> (clean stroked paths with default 1.5px stroke) and <strong>Filled</strong> (custom solid silhouettes designed to match their outline counterparts).
       </p>
     ),
   },

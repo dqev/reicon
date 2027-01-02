@@ -11,7 +11,7 @@ export default function TypeScriptSection({ markdownContent, copiedField, onCopy
   return (
     <section id="typescript" data-section className="mb-16 scroll-mt-24">
       <SectionHeader id="typescript" title="TypeScript" level="h2" markdownContent={markdownContent} />
-      <p className="text-white/60 text-[14px] mb-6 leading-relaxed">
+      <p className="text-white/60 text-[15px] leading-[1.8] mb-6">
         Reicon ships with full TypeScript support out of the box. All icon components are typed with the following interface:
       </p>
 

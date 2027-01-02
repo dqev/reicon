@@ -14,7 +14,7 @@ export default function SvgDocs({ markdownContent, copiedField, onCopy }: Props)
     <section id="svg-docs" data-section className="mb-16 scroll-mt-24">
       <SectionHeader
         id="svg-docs"
-        title="SVGs"
+        title="Raw SVGs"
         level="h2"
         markdownContent={markdownContent}
         icon={<SvgIcon size={30} />}

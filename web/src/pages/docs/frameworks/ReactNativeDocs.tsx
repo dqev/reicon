@@ -16,7 +16,7 @@ export default function ReactNativeDocs({ markdownContent, copiedField, onCopy }
         <section id="react-native-docs" data-section className="mb-16 scroll-mt-24">
             <SectionHeader
                 id="react-native-docs"
-                title="Native"
+                title="React Native"
                 level="h2"
                 markdownContent={markdownContent}
                 icon={<FaReact className="text-[#61DAFB]" size={30} />}

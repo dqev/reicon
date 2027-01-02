@@ -19,7 +19,7 @@ function ReiconProCard({ id = 0 }: ReiconProCardProps) {
       <button
         type="button"
         onClick={() => openProModal({ source: 'pro-card' })}
-        className="group flex flex-col w-full h-full min-h-[200px] overflow-hidden bg-[#181818] hover:bg-[#1c1c1c] border border-white/[0.06] hover:border-[#9B8AFB]/35 rounded-2xl sm:rounded-[18px] transition-all duration-150 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B8AFB]/60"
+        className="group flex flex-col w-full h-full min-h-[200px] overflow-hidden bg-[#1a1a1a] hover:bg-[#202020] card-inset rounded-2xl sm:rounded-[18px] transition-all duration-150 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9B8AFB]/60"
         aria-label="Reicon Pro - All variants, private package, and MCP for $9 one-time payment"
       >
         <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-[#121212] border-b border-white/[0.06]">

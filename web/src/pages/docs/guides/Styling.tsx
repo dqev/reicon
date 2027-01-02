@@ -12,7 +12,7 @@ export default function Styling({ markdownContent, copiedField, onCopy }: Props)
     <section id="styling" data-section className="mb-16 scroll-mt-24">
       <SectionHeader id="styling" title="Styling & Color" level="h2" markdownContent={markdownContent} />
       
-      <p className="text-text-base/60 text-[15px] leading-[1.8] mb-6">
+      <p className="text-white/60 text-[15px] leading-[1.8] mb-6">
         Reicon icons render as clean, inline SVGs that inherit <code className="text-text-base/70 bg-text-base/6 px-1.5 py-0.5 rounded text-[12px]">currentColor</code> by default. You can customize appearance using props, CSS classes, Tailwind utilities, or inline styles across all framework integrations.
       </p>
 
