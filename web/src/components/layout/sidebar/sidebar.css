@@ -16,6 +16,7 @@
   overflow: visible;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.3s ease, padding 0.3s ease;
 }
+
 #nd-sidebar.is-collapsed {
   width: 0;
   padding: 0;
@@ -25,7 +26,6 @@
   pointer-events: none;
 }
 
-/* ─── Scrollable Sets Area (Scrolls independently behind pinned tools) ─── */
 .sidebar-scrollable-sets {
   flex: 1 1 auto;
   min-height: 0;
@@ -36,11 +36,11 @@
   padding-right: 4px;
   padding-bottom: 12px;
 }
+
 .sidebar-scrollable-sets::-webkit-scrollbar {
   display: none;
 }
 
-/* ─── Fixed Bottom Toolbar for Style & Size ─── */
 .sidebar-fixed-tools {
   flex-shrink: 0;
   max-height: 58%;
@@ -54,6 +54,7 @@
   padding-bottom: 1.5rem;
   box-shadow: 0 -14px 18px -4px rgba(18, 18, 18, 0.96);
 }
+
 .sidebar-fixed-tools::-webkit-scrollbar {
   display: none;
 }
@@ -91,10 +92,12 @@
   transition: color 150ms ease;
   user-select: none;
 }
+
 .sidebar-subcat-btn:hover {
   color: #ffffff;
   background: transparent;
 }
+
 .sidebar-subcat-btn.active {
   color: #9B8AFB;
   font-weight: 500;
@@ -121,7 +124,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: 400;
   color: #8f8f8f;
@@ -132,10 +135,12 @@
   transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms ease, box-shadow 150ms ease;
   user-select: none;
 }
+
 .sidebar-tool-btn:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.04);
 }
+
 .sidebar-tool-btn.active {
   color: #ffffff;
   background: #2a2a2a;
@@ -147,36 +152,83 @@
     inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
     inset 0 0 0 1px rgba(196, 196, 196, 0.1);
 }
+
 .sidebar-tool-btn.active:hover {
   background: #323232;
 }
 
 .reicon-sidebar-backdrop {
-  position: fixed; top: var(--site-header-height, 68px); left: 0; right: 0; bottom: 0; z-index: 200;
-  background: rgba(18, 18, 18, 0.85); backdrop-filter: blur(16px);
+  position: fixed;
+  top: var(--site-header-height, 68px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+
 .reicon-sidebar-drawer {
-  position: fixed; top: var(--site-header-height, 68px); left: 0; bottom: 0; z-index: 201; width: 17rem;
-  background: #121212; border-right: 1px solid rgba(255, 255, 255, 0.04);
-  padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column;
-  overflow: hidden; transform: translateX(-100%);
+  position: fixed;
+  top: var(--site-header-height, 68px);
+  left: 0;
+  bottom: 0;
+  z-index: 201;
+  width: 17rem;
+  background: #121212;
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(-100%);
   transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
-.reicon-sidebar-drawer.is-open { transform: translateX(0); }
+
+.reicon-sidebar-drawer.is-open {
+  transform: translateX(0);
+}
+
 .reicon-sidebar-drawer-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding-bottom: 0.75rem; margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
 }
+
 .reicon-sidebar-close {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05); border: none;
-  color: #767676; cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #767676;
+  cursor: pointer;
   transition: color 0.15s, background-color 0.15s;
 }
-.reicon-sidebar-close:hover { background: rgba(255, 255, 255, 0.09); color: #fbfbfb; }
-@media(min-width:1024px) { .reicon-sidebar-backdrop,.reicon-sidebar-drawer{display:none;} }
-@media(max-width:1023.98px) { #nd-sidebar{display:none;} }
+
+.reicon-sidebar-close:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fbfbfb;
+}
+
+@media(min-width:1024px) {
+
+  .reicon-sidebar-backdrop,
+  .reicon-sidebar-drawer {
+    display: none;
+  }
+}
+
+@media(max-width:1023.98px) {
+  #nd-sidebar {
+    display: none;
+  }
+}

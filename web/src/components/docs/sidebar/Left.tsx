@@ -115,9 +115,9 @@ export default function DocsLeftSidebar({
                         </button>
 
                         {dropdownOpen && (
-                            <div className="absolute top-full left-6 right-1 mt-1.5 bg-[#1a1a1a] card-inset-elevated rounded-2xl overflow-hidden z-50 flex flex-col">
+                            <div className="absolute top-full left-6 right-1 mt-1.5 bg-[#1a1a1a] card-inset-elevated rounded-[16px] overflow-hidden z-50 flex flex-col">
                                 {/* Sticky Search */}
-                                <div className="p-1.5 pb-1 border-b border-white/[0.06] shrink-0">
+                                <div className="p-1.5 pb-0 shrink-0">
                                     <div className="relative">
                                         <Search3
                                             size={13}
@@ -137,14 +137,14 @@ export default function DocsLeftSidebar({
                                             }}
                                             placeholder="Search..."
                                             aria-label="Search frameworks"
-                                            className="w-full rounded-lg bg-[#141414] pl-7 pr-6 py-1.5 text-[12px] text-white placeholder:text-white/35 outline-none focus:bg-[#121212] transition-colors"
+                                            className="w-full rounded-[10px] bg-[#121212] pl-7.5 pr-7 py-1.5 text-[12px] text-white placeholder:text-white/35 outline-none focus:bg-[#0e0e0e] transition-colors"
                                         />
                                         {fwQuery && (
                                             <button
                                                 type="button"
                                                 onClick={() => setFwQuery('')}
                                                 aria-label="Clear search"
-                                                className="absolute right-2 top-1/2 -translate-y-1/2 text-white/35 hover:text-white/80 cursor-pointer"
+                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/35 hover:text-white/80 cursor-pointer"
                                             >
                                                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                                     <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -168,7 +168,7 @@ export default function DocsLeftSidebar({
                                                 role="option"
                                                 aria-selected={framework === fw.id}
                                                 onClick={() => handleSelectFramework(fw.id)}
-                                                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[12px] transition-colors cursor-pointer ${
+                                                className={`w-full flex items-center justify-between px-2.5 py-2 rounded-[10px] text-[12px] transition-colors cursor-pointer ${
                                                     framework === fw.id
                                                         ? 'bg-white/[0.07] text-white'
                                                         : 'text-white/60 hover:bg-white/[0.04] hover:text-white/85'

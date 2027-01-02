@@ -191,7 +191,7 @@ export default function DocsMobileNav({
                                                 <div
                                                     onMouseDown={(e) => e.stopPropagation()}
                                                     onClick={(e) => e.stopPropagation()}
-                                                    className="mt-2 rounded-xl bg-[#1a1a1a] card-inset p-1.5 flex flex-col gap-1"
+                                                    className="mt-2 rounded-[16px] bg-[#1a1a1a] card-inset p-1.5 flex flex-col gap-1.5"
                                                 >
                                                     <div className="relative">
                                                         <Search3
@@ -204,14 +204,14 @@ export default function DocsMobileNav({
                                                             onChange={(e) => setFwQuery(e.target.value)}
                                                             placeholder="Search..."
                                                             aria-label="Search frameworks"
-                                                            className="w-full rounded-lg bg-[#121212] pl-7 pr-7 py-1.5 text-[12.5px] text-white placeholder:text-white/35 outline-none"
+                                                            className="w-full rounded-[10px] bg-[#121212] pl-7.5 pr-7 py-1.5 text-[12.5px] text-white placeholder:text-white/35 outline-none focus:bg-[#0e0e0e] transition-colors"
                                                         />
                                                         {fwQuery && (
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setFwQuery('')}
                                                                 aria-label="Clear search"
-                                                                className="absolute right-2 top-1/2 -translate-y-1/2 text-white/40 hover:text-white cursor-pointer"
+                                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white cursor-pointer"
                                                             >
                                                                 <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                                                     <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -220,7 +220,7 @@ export default function DocsMobileNav({
                                                         )}
                                                     </div>
 
-                                                    <div className="max-h-[220px] overflow-y-auto flex flex-col gap-0.5 pt-0.5">
+                                                    <div className="max-h-[220px] overflow-y-auto flex flex-col gap-0.5">
                                                         {filteredFrameworks.length === 0 ? (
                                                             <p className="py-4 text-center text-[12px] text-white/40 m-0">
                                                                 No frameworks found
@@ -238,7 +238,7 @@ export default function DocsMobileNav({
                                                                             setFwQuery('');
                                                                             setMobileNavOpen(false);
                                                                         }}
-                                                                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-[12.5px] text-left transition-colors cursor-pointer ${
+                                                                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-[10px] text-[12.5px] text-left transition-colors cursor-pointer ${
                                                                             isActive
                                                                                 ? 'bg-white/[0.07] text-white font-medium'
                                                                                 : 'text-white/60 hover:bg-white/[0.04] hover:text-white/90'
